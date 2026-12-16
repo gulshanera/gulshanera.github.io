@@ -211,6 +211,37 @@
             color: var(--text-muted);
         }
 
+        .design-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .design-gallery figure {
+            flex: 1 1 260px;
+            margin: 0;
+        }
+
+        .design-gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background-color: #fcfcfc;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            padding: 6px;
+            display: block;
+        }
+
+        .design-gallery figcaption {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 6px;
+        }
+
         /* Responsive Design */
         @media (max-width: 850px) {
             .site-header { display: flex; flex-direction: column; gap: 15px; padding: 20px; }
@@ -269,16 +300,17 @@
             <h2 class="section-title">Hardware & Prototyping Projects</h2>
 
             <article class="design-card">
-                <img src="assets/image/pem_track.png" alt="Personal Exposure Monitors" class="design-image">
+                <img src="assets/image/pem_hero.jpg" alt="Personal Exposure Monitor hero render" class="design-image">
                 <div class="design-content">
                     <h3 class="design-title">Personal Exposure Monitors</h3>
                     <p style="text-align: justify;" class="design-desc">Developed to empower communities with actionable environmental data, these compact personal exposure monitors offer a new approach to air quality tracking. The portable devices capture high-resolution metrics (PM<sub>2.5</sub> , CO<sub>2</sub>) and precise GPS coordinates to spatially map daily exposure routes. The systems have been engineered with a strong focus on power optimization, enabling reliable all-day operation on a single charge. This work integrates hardware design, embedded systems development, and data acquisition strategies to create robust, portable tools for real-world exposure assessment. The devices are particularly suited for applications such as personal exposure studies, mobile air quality mapping, and community-level monitoring, providing actionable, high-resolution datasets for research and policy support.</p>
+                    <div class="design-gallery">
+                        <figure>
+                            <img src="assets/image/pem_exploded.jpg" alt="PEM exploded view with component callouts">
+                            <figcaption>Exploded view — enclosure, e-paper board, battery &amp; sensor stack</figcaption>
+                        </figure>
+                    </div>
                     <div class="design-tech-stack">
-                        <!-- <span class="tech-tag">Seeed Xiao</span> -->
-                        <!-- <span class="tech-tag">e-Ink Display</span> -->
-                        <!-- <span class="tech-tag">C++</span> -->
-                        <!-- <span class="tech-tag">Sensirion SPS30</span>
-                        <span class="tech-tag">Sensirion SEN64</span> -->
                         <span class="tech-tag">Portable Pollution Monitors</span>
                         <span class="tech-tag">Geotagging</span>
                         <span class="tech-tag">Embedded Electronics</span>
@@ -289,10 +321,16 @@
             </article>
 
             <article class="design-card">
-                <img src="assets/image/outdoor monitor.png" alt="Outdoor PM2.5 Monitor" class="design-image">
+                <img src="assets/image/outdoor_monitor_exploded.jpg" alt="Outdoor PM2.5 Monitor" class="design-image">
                 <div class="design-content">
                     <h3 class="design-title"> Low-Cost PM<sub>2.5</sub> Outdoor Monitor</h3>
                     <p style="text-align: justify;" class="design-desc">Developed to address critical data gaps in urban air quality, this low-cost PM<sub>2.5</sub> monitor serves as the foundational node for scalable environmental sensor networks. This system served as the core platform for evaluating low-cost sensor performance across diverse meteorological conditions in India. The device has been deployed in outdoor environments for over four years, demonstrating robust performance under extreme weather conditions. Integrated with IoT capabilities, it enables real-time data transmission to a centralized monitoring system, supporting continuous, large-scale air quality assessment and research applications.</p>
+                    <div class="design-gallery">
+                        <figure>
+                            <img src="assets/image/outdoor_monitor_usecase.jpg" alt="City-scale deployment concept for the outdoor monitor network">
+                            <figcaption>Use case — city-scale sensor network deployment</figcaption>
+                        </figure>
+                    </div>
                     <div class="design-tech-stack">
                         <span class="tech-tag">Weatherproofing</span>
                         <span class="tech-tag">PCB Fabrication</span>
@@ -303,10 +341,16 @@
             </article>
 
             <article class="design-card">
-                <img src="assets/image/air purifier.png" alt="DIY Smart Air Purifier" class="design-image">
+                <img src="assets/image/air_purifier_hero.jpg" alt="DIY Smart Air Purifier" class="design-image">
                 <div class="design-content">
                     <h3 class="design-title">Open-Source Smart Air Purifier</h3>
                     <p style="text-align: justify;" class="design-desc">Developed as an open-source, low-cost intervention for indoor particulate matter reduction, this smart air purifier democratizes access to clean air technology. Beyond the hardware design, the system serves as an interactive educational platform. Through hands-on community workshops, the project empowers users to build their own devices, simultaneously teaching fundamental fabrication skills and raising critical awareness about indoor air quality.</p>
+                    <div class="design-gallery">
+                        <figure>
+                            <img src="assets/image/air_purifier_exploded.jpg" alt="Air purifier exploded view with component callouts">
+                            <figcaption>Exploded view — top cover, fan, electronics &amp; HEPA cartridge</figcaption>
+                        </figure>
+                    </div>
                     <div class="design-tech-stack">
                         <span class="tech-tag">Product Design</span>
                         <span class="tech-tag">Open-Source Hardware</span>
