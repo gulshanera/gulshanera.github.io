@@ -12,6 +12,7 @@
             --text-muted: #555555;
             --bg-color: #f9f9f9;
             --border-color: #e5e5e5;
+            --panel-bg: #f3f2ef;
         }
 
         body {
@@ -39,7 +40,7 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             position: sticky;
             top: 0;
-            z-index: 1000; 
+            z-index: 1000;
         }
 
         .site-title {
@@ -81,185 +82,127 @@
 
         /* Layout Container */
         .container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-            display: flex;
-            gap: 50px;
-            align-items: flex-start;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
         }
 
-        /* Left Sidebar */
-        .profile-sidebar {
-            flex: 0 0 300px;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 120px; 
-        }
-
-        .profile-image {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin: 0 auto 20px;
-            display: block;
-            border: 4px solid var(--border-color);
-        }
-
-        .profile-name {
-            font-size: 1.75rem;
+        .page-intro {
+            max-width: 760px;
+            margin: 50px auto 40px;
             text-align: center;
-            margin-bottom: 5px;
-            color: var(--text-main);
-            line-height: 1.2;
-        }
-
-        .profile-title {
-            font-size: 0.95rem;
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-
-        .contact-info {
-            border-top: 1px solid var(--border-color);
-            padding-top: 20px;
-            margin-top: 20px;
-            font-size: 0.9rem;
-            word-break: break-word;
-        }
-
-        .contact-item {
-            margin-bottom: 12px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .contact-label { font-weight: 600; min-width: 65px; color: var(--text-main); }
-
-        /* Right Content Area */
-        .profile-content {
-            flex: 1;
         }
 
         .section-title {
-            font-size: 1.75rem;
+            font-size: 2.1rem;
             color: var(--text-main);
-            margin-bottom: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin: 0;
         }
 
         /* Custom Design Portfolio Cards */
         .design-card {
             background: #fff;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 40px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 56px;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.03);
         }
 
-        .design-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
-        }
-
-        .design-image {
+        .design-hero {
             width: 100%;
-            height: 350px;
-            object-fit: cover;
-            border-bottom: 1px solid var(--border-color);
+            height: 460px;
+            object-fit: contain;
+            background: var(--panel-bg);
             display: block;
         }
 
-        .design-content {
-            padding: 25px;
+        .design-thumbgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2px;
+            background: var(--border-color);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
         }
 
+        .design-thumbgrid figure {
+            margin: 0;
+            background: #fff;
+        }
+
+        .design-thumbgrid img {
+            width: 100%;
+            height: 170px;
+            object-fit: contain;
+            background: var(--panel-bg);
+            display: block;
+        }
+
+        .design-thumbgrid figcaption {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 6px 4px 10px;
+        }
+
+        .design-content {
+            padding: 24px 28px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .design-text { flex: 1 1 420px; }
+
         .design-title {
-            font-size: 1.25rem;
-            font-weight: 600;
+            font-size: 1.4rem;
+            font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .design-desc {
-            font-size: 0.95rem;
+            font-size: 0.97rem;
             color: var(--text-muted);
-            margin-bottom: 15px;
+            margin-bottom: 0;
         }
 
         .design-tech-stack {
+            flex: 1 1 220px;
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            align-content: flex-start;
+            justify-content: flex-start;
         }
 
         .tech-tag {
             background-color: var(--bg-color);
             border: 1px solid var(--border-color);
-            padding: 4px 10px;
+            padding: 5px 11px;
             border-radius: 4px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 500;
             color: var(--text-muted);
-        }
-
-        .design-gallery {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 20px 0;
-        }
-
-        .design-gallery figure {
-            flex: 1 1 260px;
-            margin: 0;
-        }
-
-        .design-gallery img {
-            width: 100%;
-            height: 220px;
-            object-fit: contain;
-            background-color: #fcfcfc;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            box-sizing: border-box;
-            padding: 6px;
-            display: block;
-        }
-
-        .design-gallery figcaption {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            text-align: center;
-            margin-top: 6px;
+            white-space: nowrap;
         }
 
         /* Responsive Design */
         @media (max-width: 850px) {
             .site-header { display: flex; flex-direction: column; gap: 15px; padding: 20px; }
             .site-nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
-            .container { flex-direction: column; align-items: center; margin-top: 20px; }
-            .profile-sidebar { flex: none; width: 100%; max-width: 500px; position: static; box-sizing: border-box; }
-            .profile-content { width: 100%; box-sizing: border-box; }
-            .design-image { height: 250px; }
-        }
-        .design-image {
-            width: 100%;
-            height: 350px; 
-            object-fit: contain; /* <-- This is the magic fix! */
-            background-color: #fcfcfc; /* Optional: adds a very subtle gray background behind the render */
-            border-bottom: 1px solid var(--border-color);
-            display: block;
-            padding: 5px; /* Optional: gives the render some breathing room from the edges */
-            box-sizing: border-box; /* Ensures padding doesn't break the width */
+            .design-hero { height: 300px; }
+            .design-thumbgrid img { height: 130px; }
+            .design-content { flex-direction: column; }
         }
     </style>
 </head>
@@ -276,39 +219,41 @@
     </header>
 
     <div class="container">
-        <!-- <aside class="profile-sidebar">
-            <img src="https://via.placeholder.com/200" alt="Gulshan Kumar" class="profile-image">
-            <h1 class="profile-name">Gulshan Kumar</h1>
-            <div class="profile-title">Ph.D. Candidate (Thesis Submitted)<br>Department of Design, IIT Delhi</div>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <span class="contact-label">Email 1:</span>
-                    <span><a href="mailto:Gulshan.kumar@design.iitd.ac.in">Gulshan.kumar@design.iitd.ac.in</a></span>
-                </div>
-                <div class="contact-item">
-                    <span class="contact-label">Email 2:</span>
-                    <span><a href="mailto:gulshanera@gmail.com">gulshanera@gmail.com</a></span>
-                </div>
-                <div class="contact-item">
-                    <span class="contact-label">Website:</span>
-                    <span><a href="https://gulshanera.in">gulshanera.in</a></span>
-                </div>
-            </div>
-        </aside> -->
+        <div class="page-intro">
+            <h2 class="section-title">Hardware &amp; Prototyping Projects</h2>
+            <p class="section-subtitle">Air quality sensors and hardware I've designed, built and deployed in the field — from handheld exposure monitors to open-source air purifiers.</p>
+        </div>
 
-        <main class="profile-content">
-            <h2 class="section-title">Hardware & Prototyping Projects</h2>
+        <main>
 
             <article class="design-card">
-                <img src="assets/image/pem_hero.jpg" alt="Personal Exposure Monitor hero render" class="design-image">
+                <img src="assets/image/pem_hero.jpg" alt="Personal Exposure Monitor hero render" class="design-hero">
+                <div class="design-thumbgrid">
+                    <figure>
+                        <img src="assets/image/pem_front.jpg" alt="PEM front view">
+                        <figcaption>Front</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/pem_display.jpg" alt="PEM e-paper display close-up">
+                        <figcaption>E-paper display</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/pem_side.jpg" alt="PEM side view with buttons">
+                        <figcaption>Side &amp; buttons</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/pem_back.jpg" alt="PEM back view">
+                        <figcaption>Back</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/pem_exploded.jpg" alt="PEM exploded view with component callouts">
+                        <figcaption>Exploded view</figcaption>
+                    </figure>
+                </div>
                 <div class="design-content">
-                    <h3 class="design-title">Personal Exposure Monitors</h3>
-                    <p style="text-align: justify;" class="design-desc">Developed to empower communities with actionable environmental data, these compact personal exposure monitors offer a new approach to air quality tracking. The portable devices capture high-resolution metrics (PM<sub>2.5</sub> , CO<sub>2</sub>) and precise GPS coordinates to spatially map daily exposure routes. The systems have been engineered with a strong focus on power optimization, enabling reliable all-day operation on a single charge. This work integrates hardware design, embedded systems development, and data acquisition strategies to create robust, portable tools for real-world exposure assessment. The devices are particularly suited for applications such as personal exposure studies, mobile air quality mapping, and community-level monitoring, providing actionable, high-resolution datasets for research and policy support.</p>
-                    <div class="design-gallery">
-                        <figure>
-                            <img src="assets/image/pem_exploded.jpg" alt="PEM exploded view with component callouts">
-                            <figcaption>Exploded view — enclosure, e-paper board, battery &amp; sensor stack</figcaption>
-                        </figure>
+                    <div class="design-text">
+                        <h3 class="design-title">Personal Exposure Monitors</h3>
+                        <p class="design-desc">A handheld PM<sub>2.5</sub>/CO<sub>2</sub> monitor with GPS tagging, built for all-day field use on a single charge — for personal exposure studies and mobile air quality mapping.</p>
                     </div>
                     <div class="design-tech-stack">
                         <span class="tech-tag">Portable Pollution Monitors</span>
@@ -321,15 +266,21 @@
             </article>
 
             <article class="design-card">
-                <img src="assets/image/outdoor_monitor_exploded.jpg" alt="Outdoor PM2.5 Monitor" class="design-image">
+                <img src="assets/image/outdoor_monitor_exploded.jpg" alt="Outdoor PM2.5 Monitor" class="design-hero">
+                <div class="design-thumbgrid">
+                    <figure>
+                        <img src="assets/image/outdoor_monitor_pcb.jpg" alt="Outdoor monitor LoRa PCB">
+                        <figcaption>LoRa comms board</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/outdoor_monitor_usecase.jpg" alt="City-scale deployment concept for the outdoor monitor network">
+                        <figcaption>Use case — city sensor network</figcaption>
+                    </figure>
+                </div>
                 <div class="design-content">
-                    <h3 class="design-title"> Low-Cost PM<sub>2.5</sub> Outdoor Monitor</h3>
-                    <p style="text-align: justify;" class="design-desc">Developed to address critical data gaps in urban air quality, this low-cost PM<sub>2.5</sub> monitor serves as the foundational node for scalable environmental sensor networks. This system served as the core platform for evaluating low-cost sensor performance across diverse meteorological conditions in India. The device has been deployed in outdoor environments for over four years, demonstrating robust performance under extreme weather conditions. Integrated with IoT capabilities, it enables real-time data transmission to a centralized monitoring system, supporting continuous, large-scale air quality assessment and research applications.</p>
-                    <div class="design-gallery">
-                        <figure>
-                            <img src="assets/image/outdoor_monitor_usecase.jpg" alt="City-scale deployment concept for the outdoor monitor network">
-                            <figcaption>Use case — city-scale sensor network deployment</figcaption>
-                        </figure>
+                    <div class="design-text">
+                        <h3 class="design-title">Low-Cost PM<sub>2.5</sub> Outdoor Monitor</h3>
+                        <p class="design-desc">A weatherproof outdoor PM<sub>2.5</sub> node with IoT connectivity, deployed for 4+ years as the core platform for evaluating low-cost sensors across India's climates.</p>
                     </div>
                     <div class="design-tech-stack">
                         <span class="tech-tag">Weatherproofing</span>
@@ -341,15 +292,29 @@
             </article>
 
             <article class="design-card">
-                <img src="assets/image/air_purifier_hero.jpg" alt="DIY Smart Air Purifier" class="design-image">
+                <img src="assets/image/air_purifier_hero.jpg" alt="DIY Smart Air Purifier" class="design-hero">
+                <div class="design-thumbgrid">
+                    <figure>
+                        <img src="assets/image/air_purifier_top.jpg" alt="Air purifier top view">
+                        <figcaption>Top view</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/air_purifier_cap.jpg" alt="Air purifier cap detail">
+                        <figcaption>Cap detail</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/air_purifier_internals.jpg" alt="Air purifier internals">
+                        <figcaption>Internals</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/image/air_purifier_exploded.jpg" alt="Air purifier exploded view with component callouts">
+                        <figcaption>Exploded view</figcaption>
+                    </figure>
+                </div>
                 <div class="design-content">
-                    <h3 class="design-title">Open-Source Smart Air Purifier</h3>
-                    <p style="text-align: justify;" class="design-desc">Developed as an open-source, low-cost intervention for indoor particulate matter reduction, this smart air purifier democratizes access to clean air technology. Beyond the hardware design, the system serves as an interactive educational platform. Through hands-on community workshops, the project empowers users to build their own devices, simultaneously teaching fundamental fabrication skills and raising critical awareness about indoor air quality.</p>
-                    <div class="design-gallery">
-                        <figure>
-                            <img src="assets/image/air_purifier_exploded.jpg" alt="Air purifier exploded view with component callouts">
-                            <figcaption>Exploded view — top cover, fan, electronics &amp; HEPA cartridge</figcaption>
-                        </figure>
+                    <div class="design-text">
+                        <h3 class="design-title">Open-Source Smart Air Purifier</h3>
+                        <p class="design-desc">A low-cost, open-source air purifier built around a standard HEPA cartridge — designed so communities can build and maintain their own units through hands-on workshops.</p>
                     </div>
                     <div class="design-tech-stack">
                         <span class="tech-tag">Product Design</span>
@@ -361,10 +326,12 @@
             </article>
 
             <article class="design-card">
-                <img src="assets/image/uagv.png" alt="UAGV Prototype" class="design-image">
+                <img src="assets/image/uagv.png" alt="UAGV Prototype" class="design-hero">
                 <div class="design-content">
-                    <h3 class="design-title">Unmanned Autonomous Ground Vehicle (U.A.G.V.)</h3>
-                    <p class="design-desc">For my M.Tech Thesis, I developed a compact U.A.G.V. equipped with a rocker-bogie mechanism. This mechanical design provided a highly stable platform suitable for tracking applications across uneven terrain.</p>
+                    <div class="design-text">
+                        <h3 class="design-title">Unmanned Autonomous Ground Vehicle (U.A.G.V.)</h3>
+                        <p class="design-desc">For my M.Tech thesis, a compact rocker-bogie U.A.G.V. built as a stable tracking platform for uneven terrain.</p>
+                    </div>
                     <div class="design-tech-stack">
                         <span class="tech-tag">Mechatronics</span>
                         <span class="tech-tag">Mechanical System Design</span>
