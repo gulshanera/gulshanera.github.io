@@ -7,15 +7,16 @@
     <style>
         :root {
             --primary-color: #8C1515;
+            --primary-tint: rgba(140,21,21,0.07);
             --ink: #ffffff;
             --panel: #ffffff;
-            --panel-2: #f6f5f2;
+            --panel-2: #f8f5ef;
             --image-bg: #f0efea;
             --text-main: #2e2d29;
             --text-muted: #555555;
             --bg-color: #f9f9f9;
             --border-color: #e5e5e5;
-            --light-line: rgba(0,0,0,0.08);
+            --light-line: rgba(0,0,0,0.07);
             --light-muted: #6b6b66;
             --light-text: #2e2d29;
         }
@@ -135,12 +136,33 @@
         }
 
         .project-index {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .index-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .index-label {
             color: var(--primary-color);
             font-weight: 700;
             letter-spacing: 2px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            margin-bottom: 16px;
         }
 
         .project-heading {
@@ -149,14 +171,15 @@
             justify-content: space-between;
             align-items: flex-end;
             gap: 24px;
-            margin-bottom: 36px;
+            margin-bottom: 30px;
         }
 
         .project-title {
             color: var(--light-text);
-            font-size: 2.1rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
             max-width: 640px;
         }
 
@@ -169,64 +192,86 @@
         }
 
         .tech-tag {
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            padding: 6px 12px;
+            background-color: var(--primary-tint);
+            padding: 6px 13px;
             border-radius: 20px;
             font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--light-muted);
+            font-weight: 600;
+            color: var(--primary-color);
             white-space: nowrap;
         }
 
         .project-hero {
             width: 100%;
-            max-height: 620px;
+            max-width: 920px;
+            max-height: 560px;
             object-fit: contain;
-            background: var(--image-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            box-shadow: 0 2px 18px rgba(0,0,0,0.04);
+            border-radius: 12px;
             display: block;
-            margin-bottom: 20px;
+            margin: 8px auto 28px;
         }
 
         .project-desc {
             color: var(--light-muted);
-            font-size: 1.02rem;
-            max-width: 820px;
-            margin: 24px 0 40px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            max-width: 780px;
+            margin: 24px 0 8px;
+        }
+
+        .feature-row {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 32px;
+            row-gap: 12px;
+            margin: 22px 0 44px;
+        }
+
+        .feature-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .feature-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            flex-shrink: 0;
         }
 
         .detail-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
+            gap: 36px 28px;
         }
 
         .detail-grid figure {
             margin: 0;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-shadow: 0 2px 14px rgba(0,0,0,0.03);
-            overflow: hidden;
         }
 
         .detail-grid img {
             width: 100%;
-            height: 440px;
+            height: 420px;
             object-fit: contain;
             display: block;
-            background: var(--image-bg);
+            border-radius: 10px;
+            transition: transform 0.25s ease;
+        }
+
+        .detail-grid figure:hover img {
+            transform: translateY(-3px);
         }
 
         .detail-grid figcaption {
             font-size: 0.82rem;
             color: var(--light-muted);
             text-align: center;
-            padding: 14px 10px 18px;
-            border-top: 1px solid var(--border-color);
+            padding-top: 14px;
         }
 
         .detail-grid.single { grid-template-columns: 1fr; }
@@ -235,9 +280,10 @@
         @media (max-width: 850px) {
             .site-header { display: flex; flex-direction: column; gap: 15px; padding: 20px; }
             .site-nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
-            .project-title { font-size: 1.6rem; }
+            .project-title { font-size: 1.7rem; }
             .project-tags { justify-content: flex-start; max-width: 100%; }
             .project-hero { max-height: 340px; }
+            .feature-row { column-gap: 20px; }
             .detail-grid { grid-template-columns: 1fr; }
             .detail-grid img { height: 300px; }
         }
@@ -265,7 +311,7 @@
 
         <section class="project">
             <div class="project-inner">
-                <div class="project-index">01 / 06 — Wearable Sensing</div>
+                <div class="project-index"><span class="index-badge">01</span><span class="index-label">Wearable Sensing</span></div>
                 <div class="project-heading">
                     <h3 class="project-title">Personal Exposure Monitors</h3>
                     <div class="project-tags">
@@ -278,6 +324,11 @@
                 </div>
                 <img src="assets/image/pem_hero.jpg" alt="Personal Exposure Monitor hero render" class="project-hero">
                 <p class="project-desc">A handheld PM<sub>2.5</sub>/CO<sub>2</sub> monitor with GPS tagging and an e-paper display, engineered for all-day field use on a single charge. Built for personal exposure studies, mobile air quality mapping, and community-level monitoring campaigns, it brings together enclosure design, embedded firmware, and low-power sensor integration in one compact unit.</p>
+                <div class="feature-row">
+                    <div class="feature-chip"><span class="feature-dot"></span>Handheld &amp; pocketable</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>GPS-tagged readings</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>All-day battery life</div>
+                </div>
                 <div class="detail-grid">
                     <figure>
                         <img src="assets/image/pem_exploded.jpg" alt="PEM exploded view with component callouts">
@@ -301,7 +352,7 @@
 
         <section class="project">
             <div class="project-inner">
-                <div class="project-index">02 / 06 — Fixed Installation</div>
+                <div class="project-index"><span class="index-badge">02</span><span class="index-label">Fixed Installation</span></div>
                 <div class="project-heading">
                     <h3 class="project-title">Vyoman V1.4 — Wall-Mount Air Quality Monitor</h3>
                     <div class="project-tags">
@@ -313,6 +364,11 @@
                 </div>
                 <img src="assets/image/pemv2_hero.jpg" alt="Vyoman V1.4 wall-mount air quality monitor, two units installed on a wall" class="project-hero">
                 <p class="project-desc">An updated, wall-mountable version of the personal exposure monitor, built with a rugged matte-black enclosure and an orange accent latch for quick access to the electronics. Designed for fixed indoor installations — classrooms, offices, homes — where continuous ambient monitoring is needed alongside the portable handheld units, it shares the same e-paper readout and sensor stack for consistent, comparable data.</p>
+                <div class="feature-row">
+                    <div class="feature-chip"><span class="feature-dot"></span>Wall-mount enclosure</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Matte-black finish</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Shared sensor stack with PEM</div>
+                </div>
                 <div class="detail-grid">
                     <figure>
                         <img src="assets/image/pemv2_detail1.jpg" alt="Vyoman V1.4 single unit, top-down view">
@@ -328,7 +384,7 @@
 
         <section class="project">
             <div class="project-inner">
-                <div class="project-index">03 / 06 — Sensor Networks</div>
+                <div class="project-index"><span class="index-badge">03</span><span class="index-label">Sensor Networks</span></div>
                 <div class="project-heading">
                     <h3 class="project-title">Low-Cost PM<sub>2.5</sub> Outdoor Monitor</h3>
                     <div class="project-tags">
@@ -340,6 +396,11 @@
                 </div>
                 <img src="assets/image/outdoor_monitor_exploded.jpg" alt="Outdoor PM2.5 Monitor" class="project-hero">
                 <p class="project-desc">A weatherproof outdoor PM<sub>2.5</sub> node built around a LoRa communication board, deployed for over four years as the core platform for evaluating low-cost sensor performance across India's diverse climates. The design scales from a single standalone unit to a pole-mounted, multi-node array for city-wide air quality mapping, with real-time data streamed to a central monitoring system.</p>
+                <div class="feature-row">
+                    <div class="feature-chip"><span class="feature-dot"></span>4+ years deployed in the field</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>LoRa connectivity</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Scales to multi-node arrays</div>
+                </div>
                 <div class="detail-grid">
                     <figure>
                         <img src="assets/image/outdoor_monitor_pcb.jpg" alt="Outdoor monitor LoRa PCB">
@@ -367,7 +428,7 @@
 
         <section class="project">
             <div class="project-inner">
-                <div class="project-index">04 / 06 — Open Hardware</div>
+                <div class="project-index"><span class="index-badge">04</span><span class="index-label">Open Hardware</span></div>
                 <div class="project-heading">
                     <h3 class="project-title">Open-Source Smart Air Purifier</h3>
                     <div class="project-tags">
@@ -379,6 +440,11 @@
                 </div>
                 <img src="assets/image/air_purifier_hero.jpg" alt="DIY Smart Air Purifier" class="project-hero">
                 <p class="project-desc">A low-cost, open-source air purifier built around a standard HEPA cartridge, a 120&nbsp;mm fan, and simple microcontroller-driven electronics. Designed to be fully reproducible, it doubles as a teaching tool — participants in hands-on community workshops build, wire, and calibrate their own units, while learning fabrication skills and raising awareness about indoor air quality.</p>
+                <div class="feature-row">
+                    <div class="feature-chip"><span class="feature-dot"></span>Standard HEPA cartridge</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Fully reproducible build</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Built in community workshops</div>
+                </div>
                 <div class="detail-grid">
                     <figure>
                         <img src="assets/image/air_purifier_exploded.jpg" alt="Air purifier exploded view with component callouts">
@@ -402,7 +468,7 @@
 
         <section class="project">
             <div class="project-inner">
-                <div class="project-index">05 / 06 — Lab Instrumentation</div>
+                <div class="project-index"><span class="index-badge">05</span><span class="index-label">Lab Instrumentation</span></div>
                 <div class="project-heading">
                     <h3 class="project-title">ColorBox — Benchtop Sample Identifier</h3>
                     <div class="project-tags">
@@ -414,6 +480,11 @@
                 </div>
                 <img src="assets/image/colorbox_hero.jpg" alt="ColorBox benchtop colorimetric sample identifier" class="project-hero">
                 <p class="project-desc">A benchtop colorimetric instrument developed to automate rapid visual classification of environmental samples. A scanning head rides on a precision linear rail above the sample bay, while the control electronics and drive mechanism sit in a compact, ridge-top housing built for repeated lab-bench use.</p>
+                <div class="feature-row">
+                    <div class="feature-chip"><span class="feature-dot"></span>Automated sample scanning</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Precision linear rail</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Compact benchtop footprint</div>
+                </div>
                 <div class="detail-grid">
                     <figure>
                         <img src="assets/image/colorbox_detail1.jpg" alt="ColorBox I/O connector and scanning head detail">
@@ -433,7 +504,7 @@
 
         <section class="project">
             <div class="project-inner">
-                <div class="project-index">06 / 06 — Mechatronics</div>
+                <div class="project-index"><span class="index-badge">06</span><span class="index-label">Mechatronics</span></div>
                 <div class="project-heading">
                     <h3 class="project-title">Unmanned Autonomous Ground Vehicle (U.A.G.V.)</h3>
                     <div class="project-tags">
@@ -445,6 +516,11 @@
                 </div>
                 <img src="assets/image/uagv.png" alt="UAGV Prototype" class="project-hero">
                 <p class="project-desc">For my M.Tech thesis, a compact rocker-bogie U.A.G.V. built from aluminium and 3D-printed parts as a stable, all-terrain tracking platform. The rocker-bogie suspension keeps all wheels in ground contact over uneven terrain, making it well suited to remote environmental monitoring and inspection tasks.</p>
+                <div class="feature-row">
+                    <div class="feature-chip"><span class="feature-dot"></span>Rocker-bogie suspension</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>Aluminium &amp; 3D-printed build</div>
+                    <div class="feature-chip"><span class="feature-dot"></span>All-terrain tracking</div>
+                </div>
             </div>
         </section>
 
