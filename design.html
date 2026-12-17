@@ -996,7 +996,13 @@
                     if (!e.isIntersecting) return;
                     Array.prototype.forEach.call(links, function (a) { a.classList.remove('on'); });
                     var a = map[e.target.id];
-                    if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+                    if (a) {
+                        a.classList.add('on');
+                        /* slide only the menu row sideways; never scroll the page itself */
+                        var ul = a.parentNode.parentNode;
+                        var left = a.parentNode.offsetLeft - (ul.clientWidth - a.parentNode.offsetWidth) / 2;
+                        if (ul.scrollTo) ul.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' }); else ul.scrollLeft = left;
+                    }
                 });
             }, { rootMargin: '-45% 0px -50% 0px' });
             Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
