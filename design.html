@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gulshan Kumar | Product Design</title>
-    <meta name="description" content="Product design portfolio of Gulshan Kumar: air-quality instruments designed end to end, from research and CAD to electronics, CMF and field deployment.">
+    <meta name="description" content="Product design portfolio of Gulshan Kumar: air-quality instruments designed end to end, with 4K renders, colourways, exploded views and field deployment.">
     <link rel="preload" as="image" href="assets/image/design/family_hero.webp" imagesrcset="assets/image/design/family_hero_sm.webp 1200w, assets/image/design/family_hero.webp 2400w" imagesizes="(max-width: 1200px) 100vw, 1160px">
     <style>
         /* ---------- Base (same tokens and type as the homepage) ---------- */
@@ -284,48 +284,6 @@
         .sub-title { font-size: 1.05rem; font-weight: 600; margin: 34px 0 4px; }
         .sub-lead { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 4px; }
 
-        /* ---------- Interactive teardown (PEM) ---------- */
-        .explode-section {
-            display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-            gap: 40px; align-items: start; margin-top: 14px;
-        }
-        .explode-hint {
-            font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        }
-        .explode-toggle {
-            font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--primary-color);
-            background: var(--primary-tint); border: 1px solid transparent; border-radius: 20px;
-            padding: 6px 15px; cursor: pointer; white-space: nowrap;
-        }
-        .explode-toggle:hover { border-color: var(--primary-color); }
-        .explode-stage {
-            position: relative; width: 100%; aspect-ratio: 4 / 3; background: #f0efea;
-            border-radius: 10px; overflow: hidden; cursor: pointer;
-        }
-        .explode-layer { position: absolute; display: block; pointer-events: none; user-select: none; }
-        .explode-stage[data-state="exploded"] .part { pointer-events: auto; cursor: pointer; }
-        .explode-layer.base { left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; opacity: 1; transition: opacity .45s ease; }
-        .explode-layer.part {
-            width: var(--w); left: var(--asl); top: var(--ast); opacity: 0;
-            transition: left .7s cubic-bezier(.22,.61,.36,1), top .7s cubic-bezier(.22,.61,.36,1), opacity .45s ease, filter .25s ease, transform .25s ease;
-        }
-        .explode-stage[data-state="exploded"] .base { opacity: 0; }
-        .explode-stage[data-state="exploded"] .part { left: var(--exl); top: var(--ext); opacity: 1; }
-        .explode-layer.part.is-focus { filter: drop-shadow(0 10px 20px rgba(33,29,25,0.3)); transform: scale(1.07); z-index: 5; }
-        .explode-layer.part.is-dim { opacity: 0.4 !important; }
-        .explode-legend { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-color); }
-        .explode-legend li { border-bottom: 1px solid var(--border-color); }
-        .explode-legend button {
-            width: 100%; display: flex; align-items: baseline; gap: 14px; background: none; border: none;
-            text-align: left; padding: 11px 6px; cursor: pointer; font: inherit; color: var(--text-main);
-            border-radius: 6px; transition: background .15s ease;
-        }
-        .explode-legend button:hover, .explode-legend li.is-active button { background: var(--primary-tint); }
-        .explode-legend .n { font-size: 0.75rem; color: var(--primary-color); font-weight: 700; flex-shrink: 0; width: 20px; }
-        .explode-legend .t { font-weight: 600; font-size: 0.9rem; flex-shrink: 0; }
-        .explode-legend .s { color: var(--text-muted); font-size: 0.82rem; }
-
         /* ---------- CMF studies ---------- */
         .studies { margin-top: 30px; padding: 40px; scroll-margin-top: calc(var(--hdr) + 60px); }
         .studies-grid { columns: 3 300px; column-gap: 14px; margin-top: 8px; }
@@ -390,6 +348,36 @@
             .lightbox { padding: 20px 10px 60px; }
             .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
         }
+
+        /* ---------- v2 case studies ---------- */
+        .tagline { font-size: 1.05rem; color: var(--text-main); margin: -6px 0 24px; font-weight: 500; letter-spacing: -0.1px; }
+        .frame { background: #ecebe9; }
+        .panel.white-bg { background: #fff; }
+        .viewer .tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+        .viewer .tabs::-webkit-scrollbar { display: none; }
+        .tabs button { white-space: nowrap; }
+        .mosaic {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px;
+        }
+        .mosaic figure { margin: 0; }
+        .mosaic figure.big { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+        .mosaic .thumb { aspect-ratio: 16 / 10; }
+        .mosaic figure.big .thumb { aspect-ratio: auto; flex: 1; min-height: 0; }
+        .mosaic figcaption { font-size: 0.8rem; color: var(--text-muted); padding-top: 8px; }
+        .sub-title { border-top: 1px solid var(--border-color); padding-top: 26px; margin-top: 36px; }
+        .thumb { background: #ecebe9; }
+        @media (max-width: 1000px) {
+            .p-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 850px) {
+            .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .strip, .strip.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .mosaic figure.big { grid-column: span 2; grid-row: auto; }
+            .mosaic figure.big .thumb { aspect-ratio: 16 / 10; flex: none; }
+            .tagline { font-size: 0.98rem; }
+            .swatches { bottom: 6px; gap: 6px; padding: 4px 8px; }
+            .swatches button { width: 16px; height: 16px; }
+        }
     </style>
 </head>
 <body>
@@ -422,8 +410,8 @@
                      alt="Five products from the portfolio together: the open-source air purifier with handheld and desktop air-quality monitors and the ColorBox instrument">
             </div>
             <div class="stat-row">
-                <div class="stat"><b>8</b><span>hardware products, concept to prototype</span></div>
-                <div class="stat"><b>23</b><span>colourway &amp; finish studies</span></div>
+                <div class="stat"><b>9</b><span>hardware products, concept to prototype</span></div>
+                <div class="stat"><b>100+</b><span>4K product renders, CMF &amp; scene studies</span></div>
                 <div class="stat"><b>4+ yrs</b><span>continuous outdoor field deployment</span></div>
                 <div class="stat"><b>Open source</b><span>air purifier, rebuilt in community workshops</span></div>
             </div>
@@ -433,12 +421,13 @@
     <!-- ============ Product index ============ -->
     <nav class="index-bar" aria-label="Products on this page">
         <ul>
-            <li><a href="#pem-scd30">Exposure Monitor (CO₂)</a></li>
+            <li><a href="#pocket-clip">Pocket-Clip Monitor</a></li>
             <li><a href="#pem-sen6x">Exposure Monitor (SEN6x)</a></li>
+            <li><a href="#pem-scd30">Exposure Monitor (CO₂)</a></li>
             <li><a href="#xiao-oled">XIAO OLED Monitor</a></li>
             <li><a href="#air-purifier">Air Purifier</a></li>
             <li><a href="#outdoor">Outdoor Monitor</a></li>
-            <li><a href="#vyoman">Vyoman V1.4</a></li>
+            <li><a href="#vyoman">Vyoman Wall-Mount</a></li>
             <li><a href="#colorbox">ColorBox</a></li>
             <li><a href="#uagv">UAGV</a></li>
             <li><a href="#studies">CMF &amp; Render Studies</a></li>
@@ -460,328 +449,212 @@
             </ol>
         </section>
 
-        <!-- ============ 01 PEM SCD30 ============ -->
-        <section class="card product reveal" id="pem-scd30">
-            <div class="p-head"><span class="p-num">01</span><span class="label">Wearable sensing · handheld</span></div>
-            <h2 class="section-title">Personal Exposure Monitor — CO₂ edition</h2>
+        <!-- ============ 01 pocket-clip ============ -->
+        <section class="card product reveal" id="pocket-clip">
+            <div class="p-head"><span class="p-num">01</span><span class="label">Wearable sensing · clip-on</span></div>
+            <h2 class="section-title">Vyoman V1.4 — Pocket-Clip Exposure Monitor</h2>
+            <p class="tagline">Personal exposure, measured where you breathe.</p>
             <div class="p-grid">
                 <div class="viewer" data-viewer>
-                    <div class="tabs" role="tablist">
-                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
-                        <button role="tab" aria-selected="false" data-tab="cw">Colourways</button>
-                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
-                    </div>
+                    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cw">Colourways</button><button role="tab" aria-selected="false" data-tab="scr">Screen</button><button role="tab" aria-selected="false" data-tab="exp">Exploded</button><button role="tab" aria-selected="false" data-tab="kn">Flat lay</button></div>
                     <div class="frame">
-                        <div class="panel on" data-panel="anim" style="background:#fff">
-                            <video muted loop playsinline preload="none" poster="assets/image/design/scd30_poster.webp" data-src="assets/video/scd30_explode.mp4" aria-label="Animated exploded view of the CO₂ exposure monitor"></video>
-                            <button class="vid-ctrl" type="button">Pause</button>
+                        <div class="panel on" data-panel="cw">
+                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/clip_hero_charcoal_orange.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor in Charcoal · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/clip_hero_white_orange.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor in Warm white · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/clip_hero_teal_coral.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor in Teal · coral" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/clip_hero_mustard_char.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor in Mustard · charcoal" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/clip_hero_coral_cream.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor in Coral · cream" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/clip_hero_navy_orange.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor in Gloss navy · orange" width="1800" height="1350"></div>
+                            <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Mustard · charcoal" aria-pressed="false" style="background:#cf9a2c"></button><button type="button" title="Coral · cream" aria-pressed="false" style="background:#d6705e"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><span class="cw-name">Charcoal · orange</span></div>
                         </div>
-                        <div class="panel" data-panel="cw">
-                            <div class="cw-stack">
-                                <img class="on" src="assets/image/design/scd30_signature.webp" alt="CO₂ exposure monitor, signature black and red" loading="lazy">
-                                <img data-lazy="assets/image/design/scd30_onyx.webp" alt="CO₂ exposure monitor, onyx">
-                                <img data-lazy="assets/image/design/scd30_fog.webp" alt="CO₂ exposure monitor, fog">
-                                <img data-lazy="assets/image/design/scd30_arctic.webp" alt="CO₂ exposure monitor, arctic white">
-                                <img data-lazy="assets/image/design/scd30_sage.webp" alt="CO₂ exposure monitor, sage">
-                                <img data-lazy="assets/image/design/scd30_ember.webp" alt="CO₂ exposure monitor, ember">
-                                <img data-lazy="assets/image/design/scd30_navy.webp" alt="CO₂ exposure monitor, navy">
-                            </div>
-                            <div class="swatches">
-                                <button aria-pressed="true" title="Signature" style="background:linear-gradient(135deg,#1d1d1d 50%,#c4302c 50%)"></button>
-                                <button aria-pressed="false" title="Onyx" style="background:#151515"></button>
-                                <button aria-pressed="false" title="Fog" style="background:linear-gradient(135deg,#dcdcd8 50%,#1e1e1e 50%)"></button>
-                                <button aria-pressed="false" title="Arctic" style="background:#f1f1ef"></button>
-                                <button aria-pressed="false" title="Sage" style="background:#a7bfa7"></button>
-                                <button aria-pressed="false" title="Ember" style="background:linear-gradient(135deg,#232323 50%,#e0652e 50%)"></button>
-                                <button aria-pressed="false" title="Navy" style="background:#34507e"></button>
-                                <span class="cw-name">Signature</span>
-                            </div>
-                        </div>
-                        <div class="panel" data-panel="exp">
-                            <img data-lazy="assets/image/design/scd30_exploded.webp" alt="CO₂ exposure monitor, exploded view">
-                        </div>
+                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/clip_front_display_white_orange.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor, screen-forward view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/clip_exploded_charcoal_orange.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor, exploded view"></div>
+                        <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/clip_knolling_charcoal_orange.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor, every part laid out"></div>
                     </div>
                 </div>
                 <div>
-                    <p class="p-desc">A pocket-sized monitor for personal exposure studies, built around a Sensirion SCD30 NDIR CO₂ sensor with a sunlight-readable e-paper display. The two-part shell keeps the sensor's airflow path short, closes with screws into heat-set inserts, and was explored in seven colourways.</p>
-                    <dl class="spec">
-                        <div><dt>Sensing</dt><dd>CO₂ (Sensirion SCD30, NDIR), temperature, humidity</dd></div>
-                        <div><dt>Display</dt><dd>Low-power e-paper, readable outdoors</dd></div>
-                        <div><dt>Enclosure</dt><dd>Two-part printed shell, screwed into heat-set inserts</dd></div>
-                        <div><dt>CMF</dt><dd>7 colourways, from signature black/red to sage and navy</dd></div>
-                    </dl>
-                    <div class="tags">
-                        <span class="tag">Enclosure design</span><span class="tag">Embedded electronics</span><span class="tag">E-paper UI</span><span class="tag">CMF</span>
-                    </div>
+                    <p class="p-desc">A clip-on personal exposure monitor that rides on a backpack strap or a shirt pocket. The SEN6x sensing core of the handheld edition is packed into an upright two-part shell with a steel L-clip on the back, a 1.54-inch e-paper display that stays readable in direct sun, and a short side inlet that keeps the sensor's airflow path clean. The screen shows the real firmware UI: PM<sub>2.5</sub>, CO₂, temperature, humidity, VOC and NOx on a one-second cycle.</p>
+                    <dl class="spec"><div><dt>Sensing</dt><dd>Sensirion SEN6x: PM, CO₂, T, RH, VOC, NOx</dd></div><div><dt>Electronics</dt><dd>ESP32-S3 e-paper board, DS3231 RTC, 2500 mAh Li-Po</dd></div><div><dt>Enclosure</dt><dd>Upright two-part shell, steel pocket clip, M2 screws</dd></div><div><dt>CMF</dt><dd>6 colourways in soft-touch, satin and gloss finishes</dd></div></dl>
+                    <div class="tags"><span class="tag">Wearable</span><span class="tag">Clip-on mount</span><span class="tag">E-paper UI</span><span class="tag">CMF</span></div>
                 </div>
             </div>
-            <div class="strip" data-group="scd30">
-                <figure><button class="thumb" data-full="assets/image/design/scd30_macro_display.webp"><img loading="lazy" src="assets/image/design/scd30_macro_display.webp" alt="E-paper display close-up"></button><figcaption>E-paper display</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/scd30_detail_ports.webp"><img loading="lazy" src="assets/image/design/scd30_detail_ports.webp" alt="Ports and buttons detail"></button><figcaption>Ports &amp; buttons</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/scd30_knolling.webp"><img loading="lazy" src="assets/image/design/scd30_knolling.webp" alt="Knolling of every part"></button><figcaption>Every part, laid out</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/scd30_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/scd30_lineup_colourways.webp" alt="Colourway line-up"></button><figcaption>Colourway line-up</figcaption></figure>
-            </div>
+            <h3 class="sub-title">In context</h3>
+            <div class="mosaic" data-group="pocket-clip-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/clip_wall_mounted_charcoal_orange_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_wall_mounted_charcoal_orange_white_orange.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Wall-mounted pair, plaster"></button><figcaption>Wall-mounted pair, plaster</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_desk_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_desk_charcoal_orange_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: On a walnut desk"></button><figcaption>On a walnut desk</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_pastel_float_teal_mustard_coral_white.webp"><img loading="lazy" src="assets/image/design/v2/clip_pastel_float_teal_mustard_coral_white_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_stripes_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_stripes_white_orange_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Warm white on pinstripe"></button><figcaption>Warm white on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_dark_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_dark_charcoal_orange_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Charcoal, dark studio"></button><figcaption>Charcoal, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/clip_lineup_colourways_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: All six colourways"></button><figcaption>All six colourways</figcaption></figure></div>
+            <h3 class="sub-title">Engineering views</h3>
+            <div class="strip " data-group="pocket-clip-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_exploded_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_exploded_white_orange_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_knolling_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_knolling_charcoal_orange_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_detail_display_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_detail_display_charcoal_orange_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Display close-up"></button><figcaption>Display close-up</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_detail_side_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_detail_side_charcoal_orange_th.webp" alt="Vyoman V1.4 — Pocket-Clip Exposure Monitor: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
         </section>
 
-        <!-- ============ 02 PEM SEN6x ============ -->
+        <!-- ============ 02 pem-sen6x ============ -->
         <section class="card product reveal" id="pem-sen6x">
             <div class="p-head"><span class="p-num">02</span><span class="label">Wearable sensing · handheld</span></div>
             <h2 class="section-title">Personal Exposure Monitor — SEN6x e-paper edition</h2>
+            <p class="tagline">Six pollutants, one module, a screen you can read in sunlight.</p>
             <div class="p-grid">
                 <div class="viewer" data-viewer>
-                    <div class="tabs" role="tablist">
-                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
-                        <button role="tab" aria-selected="false" data-tab="cw">Finishes</button>
-                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
-                    </div>
+                    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cw">Colourways</button><button role="tab" aria-selected="false" data-tab="scr">Screen</button><button role="tab" aria-selected="false" data-tab="exp">Exploded</button><button role="tab" aria-selected="false" data-tab="kn">Flat lay</button><button role="tab" aria-selected="false" data-tab="anim">Animation</button></div>
                     <div class="frame">
-                        <div class="panel on" data-panel="anim" style="background:#fff">
-                            <video muted loop playsinline preload="none" poster="assets/image/design/eink_poster.webp" data-src="assets/video/eink_explode.mp4" aria-label="Animated exploded view of the SEN6x exposure monitor"></video>
-                            <button class="vid-ctrl" type="button">Pause</button>
+                        <div class="panel on" data-panel="cw">
+                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/eink_hero_charcoal_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition in Charcoal · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/eink_hero_white_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition in Warm white · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/eink_hero_teal_coral.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition in Teal · coral" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/eink_hero_mustard_char.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition in Mustard · charcoal" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/eink_hero_coral_cream.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition in Coral · cream" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/eink_hero_navy_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition in Gloss navy · orange" width="1800" height="1350"></div>
+                            <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Mustard · charcoal" aria-pressed="false" style="background:#cf9a2c"></button><button type="button" title="Coral · cream" aria-pressed="false" style="background:#d6705e"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><span class="cw-name">Charcoal · orange</span></div>
                         </div>
-                        <div class="panel" data-panel="cw">
-                            <div class="cw-stack">
-                                <img class="on" data-lazy="assets/image/design/eink_matte_black.webp" alt="SEN6x monitor, matte black">
-                                <img data-lazy="assets/image/design/eink_gloss_white.webp" alt="SEN6x monitor, gloss white">
-                                <img data-lazy="assets/image/design/eink_softtouch_graphite.webp" alt="SEN6x monitor, soft-touch graphite">
-                                <img data-lazy="assets/image/design/eink_textured_sand.webp" alt="SEN6x monitor, textured sand">
-                                <img data-lazy="assets/image/design/eink_anodized_blue.webp" alt="SEN6x monitor, anodised blue">
-                                <img data-lazy="assets/image/design/eink_gloss_sage.webp" alt="SEN6x monitor, gloss sage">
-                            </div>
-                            <div class="swatches">
-                                <button aria-pressed="true" title="Matte black" style="background:#141414"></button>
-                                <button aria-pressed="false" title="Gloss white" style="background:#f3f3f1"></button>
-                                <button aria-pressed="false" title="Soft-touch graphite" style="background:#46474b"></button>
-                                <button aria-pressed="false" title="Textured sand" style="background:#cdbfa5"></button>
-                                <button aria-pressed="false" title="Anodised blue" style="background:#1c2d57"></button>
-                                <button aria-pressed="false" title="Gloss sage" style="background:#94ac94"></button>
-                                <span class="cw-name">Matte black</span>
-                            </div>
-                        </div>
-                        <div class="panel" data-panel="exp">
-                            <img data-lazy="assets/image/design/eink_exploded.webp" alt="SEN6x monitor, exploded view">
+                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/eink_front_display_white_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition, screen-forward view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/eink_exploded_white_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition, exploded view"></div>
+                        <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/eink_knolling_charcoal_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition, every part laid out"></div>
+                        <div class="panel white-bg" data-panel="anim">
+                            <video muted loop playsinline preload="none" data-src="assets/video/eink_explode.mp4" poster="assets/image/design/eink_poster.webp" aria-label="Personal Exposure Monitor — SEN6x e-paper edition, assembly animation"></video>
+                            <button class="vid-ctrl" type="button">Play</button>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <p class="p-desc">The next generation of the handheld monitor: one Sensirion SEN6x module measures particulate matter, CO₂, temperature, humidity, VOC and NOx, shown on an e-paper display with a DS3231 real-time clock for accurate timestamps. Two colour-coded buttons sit beside the SD-card slot, and the shell was studied in six surface finishes, from matte and soft-touch to gloss, textured and anodised.</p>
-                    <dl class="spec">
-                        <div><dt>Sensing</dt><dd>Sensirion SEN6x: PM, CO₂, T, RH, VOC, NOx</dd></div>
-                        <div><dt>Electronics</dt><dd>E-paper board, DS3231 RTC, SD logging, 2000 mAh Li-Po</dd></div>
-                        <div><dt>Enclosure</dt><dd>Screwed two-part shell, colour-coded buttons</dd></div>
-                        <div><dt>CMF</dt><dd>6 finishes: matte, gloss, soft-touch, textured, anodised</dd></div>
-                    </dl>
-                    <div class="tags">
-                        <span class="tag">Multi-pollutant sensing</span><span class="tag">Surface finishes</span><span class="tag">Data logging</span><span class="tag">Design for assembly</span>
-                    </div>
+                    <p class="p-desc">The next generation of the handheld monitor: one Sensirion SEN6x module measures particulate matter, CO₂, temperature, humidity, VOC and NOx, shown on an e-paper display with a DS3231 real-time clock for accurate timestamps. Two colour-coded buttons sit beside the SD-card slot, and the screwed two-part shell is closed with M2 screws into heat-set inserts.</p>
+                    <dl class="spec"><div><dt>Sensing</dt><dd>Sensirion SEN6x: PM, CO₂, T, RH, VOC, NOx</dd></div><div><dt>Electronics</dt><dd>ESP32-S3 e-paper board, DS3231 RTC, SD logging, 2500 mAh Li-Po</dd></div><div><dt>Enclosure</dt><dd>Two-part shell, M2 screws into heat-set inserts</dd></div><div><dt>CMF</dt><dd>6 colourways, colour-coded buttons</dd></div></dl>
+                    <div class="tags"><span class="tag">Multi-pollutant sensing</span><span class="tag">Data logging</span><span class="tag">Design for assembly</span><span class="tag">CMF</span></div>
                 </div>
             </div>
-
-            <h3 class="sub-title">Take it apart</h3>
-            <p class="sub-lead">Click the model or a part name to see how the monitor goes together.</p>
-            <div class="explode-section">
-                <div>
-                    <div class="explode-hint">
-                        <span>Interactive teardown</span>
-                        <button class="explode-toggle" id="pemToggleBtn" aria-pressed="false">Explode view</button>
-                    </div>
-                    <div class="explode-stage" id="pemStage" data-state="assembled" role="button" tabindex="0" aria-label="Toggle exploded view of the Personal Exposure Monitor">
-                        <img class="explode-layer base" src="assets/image/explode/pem-assembled.webp" alt="Personal Exposure Monitor, assembled" draggable="false" loading="lazy">
-                        <img class="explode-layer part" data-part="battery" style="--w:20.375%;--asl:48.237%;--ast:37.917%;--exl:57.312%;--ext:31.583%; transition-delay:0ms;" src="assets/image/explode/pem-part-battery.webp" alt="" draggable="false" loading="lazy">
-                        <img class="explode-layer part" data-part="bottom_shell" style="--w:38.75%;--asl:31.488%;--ast:32.817%;--exl:37.812%;--ext:28.583%; transition-delay:60ms;" src="assets/image/explode/pem-part-bottom_shell.webp" alt="" draggable="false" loading="lazy">
-                        <img class="explode-layer part" data-part="screws" style="--w:9.125%;--asl:44.212%;--ast:35.275%;--exl:47.5%;--ext:8.083%; transition-delay:120ms;" src="assets/image/explode/pem-part-screws.webp" alt="" draggable="false" loading="lazy">
-                        <img class="explode-layer part" data-part="sensor" style="--w:17.5%;--asl:33.181%;--ast:34.067%;--exl:26.25%;--ext:38.5%; transition-delay:180ms;" src="assets/image/explode/pem-part-sensor.webp" alt="" draggable="false" loading="lazy">
-                        <img class="explode-layer part" data-part="pcb" style="--w:19.125%;--asl:46.594%;--ast:40.975%;--exl:43.25%;--ext:43.333%; transition-delay:240ms;" src="assets/image/explode/pem-part-pcb.webp" alt="" draggable="false" loading="lazy">
-                        <img class="explode-layer part" data-part="buttons" style="--w:6.438%;--asl:60.938%;--ast:59.008%;--exl:62.813%;--ext:45%; transition-delay:300ms;" src="assets/image/explode/pem-part-buttons.webp" alt="" draggable="false" loading="lazy">
-                        <img class="explode-layer part" data-part="top_shell" style="--w:38.75%;--asl:29.019%;--ast:34.292%;--exl:18.438%;--ext:41.417%; transition-delay:360ms;" src="assets/image/explode/pem-part-top_shell.webp" alt="" draggable="false" loading="lazy">
-                    </div>
-                    <noscript><img src="assets/image/explode/pem-exploded.webp" alt="Personal Exposure Monitor, exploded view" style="width:100%;border-radius:10px;margin-top:10px;"></noscript>
-                </div>
-                <ol class="explode-legend" id="pemLegend">
-                    <li data-part="screws"><button type="button"><span class="n">01</span><span class="t">M2×20 screws</span><span class="s">Into heat-set inserts</span></button></li>
-                    <li data-part="battery"><button type="button"><span class="n">02</span><span class="t">Li-Po battery</span><span class="s">Sits in the bottom tray</span></button></li>
-                    <li data-part="pcb"><button type="button"><span class="n">03</span><span class="t">E-paper board + DS3231</span><span class="s">ESP32-S3, e-paper, RTC clock</span></button></li>
-                    <li data-part="buttons"><button type="button"><span class="n">04</span><span class="t">Printed buttons</span><span class="s">PWR and BOOT</span></button></li>
-                    <li data-part="bottom_shell"><button type="button"><span class="n">05</span><span class="t">Bottom part</span><span class="s">Battery tray, closes the shell</span></button></li>
-                    <li data-part="sensor"><button type="button"><span class="n">06</span><span class="t">Sensirion SEN6x</span><span class="s">PM, CO₂, T, RH, VOC, NOx</span></button></li>
-                    <li data-part="top_shell"><button type="button"><span class="n">07</span><span class="t">Top part</span><span class="s">Display window, sensor inlet</span></button></li>
-                </ol>
-            </div>
-
-            <div class="strip" data-group="eink">
-                <figure><button class="thumb" data-full="assets/image/design/eink_macro_display.webp"><img loading="lazy" src="assets/image/design/eink_macro_display.webp" alt="E-paper readout close-up"></button><figcaption>E-paper readout</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/eink_detail_ports.webp"><img loading="lazy" src="assets/image/design/eink_detail_ports.webp" alt="Colour-coded buttons beside the SD slot"></button><figcaption>Colour-coded buttons &amp; SD slot</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/eink_finish_textured_sand.webp"><img loading="lazy" src="assets/image/design/eink_finish_textured_sand.webp" alt="Textured sand finish close-up"></button><figcaption>Textured finish close-up</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/eink_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/eink_lineup_colourways.webp" alt="Finish line-up"></button><figcaption>Finish line-up</figcaption></figure>
-            </div>
+            <h3 class="sub-title">In context</h3>
+            <div class="mosaic" data-group="pem-sen6x-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/eink_wall_mounted_charcoal_orange_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_wall_mounted_charcoal_orange_white_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Wall-mounted pair, plaster"></button><figcaption>Wall-mounted pair, plaster</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_desk_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_desk_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: On a walnut desk"></button><figcaption>On a walnut desk</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_pastel_float_teal_mustard_coral_white.webp"><img loading="lazy" src="assets/image/design/v2/eink_pastel_float_teal_mustard_coral_white_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_stripes_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_stripes_white_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Warm white on pinstripe"></button><figcaption>Warm white on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_dark_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_dark_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Charcoal, dark studio"></button><figcaption>Charcoal, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/eink_lineup_colourways_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: All six colourways"></button><figcaption>All six colourways</figcaption></figure></div>
+            <h3 class="sub-title">Engineering views</h3>
+            <div class="strip " data-group="pem-sen6x-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/eink_exploded_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_exploded_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/eink_knolling_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_knolling_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/eink_detail_display_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_detail_display_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Display close-up"></button><figcaption>Display close-up</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/eink_detail_side_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_detail_side_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
         </section>
 
-        <!-- ============ 03 XIAO OLED SEN66 ============ -->
+        <!-- ============ 03 pem-scd30 ============ -->
+        <section class="card product reveal" id="pem-scd30">
+            <div class="p-head"><span class="p-num">03</span><span class="label">Wearable sensing · handheld</span></div>
+            <h2 class="section-title">Personal Exposure Monitor — CO₂ edition</h2>
+            <p class="tagline">True NDIR CO₂ in a pocket-sized, sunlight-readable instrument.</p>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cw">Colourways</button><button role="tab" aria-selected="false" data-tab="scr">Screen</button><button role="tab" aria-selected="false" data-tab="exp">Exploded</button><button role="tab" aria-selected="false" data-tab="kn">Flat lay</button><button role="tab" aria-selected="false" data-tab="anim">Animation</button></div>
+                    <div class="frame">
+                        <div class="panel on" data-panel="cw">
+                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/scd30_hero_charcoal_orange.webp" alt="Personal Exposure Monitor — CO₂ edition in Charcoal · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/scd30_hero_white_orange.webp" alt="Personal Exposure Monitor — CO₂ edition in Warm white · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/scd30_hero_teal_coral.webp" alt="Personal Exposure Monitor — CO₂ edition in Teal · coral" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/scd30_hero_mustard_char.webp" alt="Personal Exposure Monitor — CO₂ edition in Mustard · charcoal" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/scd30_hero_coral_cream.webp" alt="Personal Exposure Monitor — CO₂ edition in Coral · cream" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/scd30_hero_navy_orange.webp" alt="Personal Exposure Monitor — CO₂ edition in Gloss navy · orange" width="1800" height="1350"></div>
+                            <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Mustard · charcoal" aria-pressed="false" style="background:#cf9a2c"></button><button type="button" title="Coral · cream" aria-pressed="false" style="background:#d6705e"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><span class="cw-name">Charcoal · orange</span></div>
+                        </div>
+                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/scd30_front_display_white_orange.webp" alt="Personal Exposure Monitor — CO₂ edition, screen-forward view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/scd30_exploded_white_orange.webp" alt="Personal Exposure Monitor — CO₂ edition, exploded view"></div>
+                        <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/scd30_knolling_charcoal_orange.webp" alt="Personal Exposure Monitor — CO₂ edition, every part laid out"></div>
+                        <div class="panel white-bg" data-panel="anim">
+                            <video muted loop playsinline preload="none" data-src="assets/video/scd30_explode.mp4" poster="assets/image/design/scd30_poster.webp" aria-label="Personal Exposure Monitor — CO₂ edition, assembly animation"></video>
+                            <button class="vid-ctrl" type="button">Play</button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="p-desc">A pocket-sized monitor for personal exposure studies, built around a Sensirion SCD30 NDIR CO₂ sensor with a sunlight-readable e-paper display. A perforated top shell keeps the sensor's airflow path short, the two-part enclosure closes with screws into heat-set inserts, and the CO₂ trend, temperature, humidity and PM readouts sit on a single glanceable screen.</p>
+                    <dl class="spec"><div><dt>Sensing</dt><dd>CO₂ (Sensirion SCD30, NDIR), temperature, humidity</dd></div><div><dt>Display</dt><dd>Low-power e-paper, readable outdoors</dd></div><div><dt>Enclosure</dt><dd>Two-part printed shell, perforated sensor grille, heat-set inserts</dd></div><div><dt>CMF</dt><dd>6 colourways, from charcoal to gloss navy</dd></div></dl>
+                    <div class="tags"><span class="tag">Enclosure design</span><span class="tag">Embedded electronics</span><span class="tag">E-paper UI</span><span class="tag">CMF</span></div>
+                </div>
+            </div>
+            <h3 class="sub-title">In context</h3>
+            <div class="mosaic" data-group="pem-scd30-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/scd30_wall_mounted_charcoal_orange_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_wall_mounted_charcoal_orange_white_orange.webp" alt="Personal Exposure Monitor — CO₂ edition: Wall-mounted pair, plaster"></button><figcaption>Wall-mounted pair, plaster</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/scd30_desk_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_desk_charcoal_orange_th.webp" alt="Personal Exposure Monitor — CO₂ edition: On a walnut desk"></button><figcaption>On a walnut desk</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/scd30_pastel_float_teal_mustard_coral_white.webp"><img loading="lazy" src="assets/image/design/v2/scd30_pastel_float_teal_mustard_coral_white_th.webp" alt="Personal Exposure Monitor — CO₂ edition: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/scd30_stripes_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_stripes_white_orange_th.webp" alt="Personal Exposure Monitor — CO₂ edition: Warm white on pinstripe"></button><figcaption>Warm white on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/scd30_dark_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_dark_charcoal_orange_th.webp" alt="Personal Exposure Monitor — CO₂ edition: Charcoal, dark studio"></button><figcaption>Charcoal, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/scd30_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/scd30_lineup_colourways_th.webp" alt="Personal Exposure Monitor — CO₂ edition: All six colourways"></button><figcaption>All six colourways</figcaption></figure></div>
+            <h3 class="sub-title">Engineering views</h3>
+            <div class="strip " data-group="pem-scd30-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/scd30_exploded_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_exploded_charcoal_orange_th.webp" alt="Personal Exposure Monitor — CO₂ edition: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/scd30_knolling_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_knolling_charcoal_orange_th.webp" alt="Personal Exposure Monitor — CO₂ edition: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/scd30_detail_display_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_detail_display_charcoal_orange_th.webp" alt="Personal Exposure Monitor — CO₂ edition: Display close-up"></button><figcaption>Display close-up</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/scd30_detail_side_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/scd30_detail_side_charcoal_orange_th.webp" alt="Personal Exposure Monitor — CO₂ edition: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
+        </section>
+
+        <!-- ============ 04 xiao-oled ============ -->
         <section class="card product reveal" id="xiao-oled">
-            <div class="p-head"><span class="p-num">03</span><span class="label">Compact sensing · desk &amp; carry</span></div>
+            <div class="p-head"><span class="p-num">04</span><span class="label">Compact sensing · desk & carry</span></div>
             <h2 class="section-title">XIAO OLED Air Monitor — SEN66</h2>
+            <p class="tagline">Everything a multi-pollutant monitor needs, and nothing it doesn't.</p>
             <div class="p-grid">
                 <div class="viewer" data-viewer>
-                    <div class="tabs" role="tablist">
-                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
-                        <button role="tab" aria-selected="false" data-tab="cw">Colourways</button>
-                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
-                    </div>
+                    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cw">Colourways</button><button role="tab" aria-selected="false" data-tab="scr">Screen</button><button role="tab" aria-selected="false" data-tab="exp">Exploded</button><button role="tab" aria-selected="false" data-tab="kn">Flat lay</button><button role="tab" aria-selected="false" data-tab="anim">Animation</button></div>
                     <div class="frame">
-                        <div class="panel on" data-panel="anim" style="background:#fff">
-                            <video muted loop playsinline preload="none" poster="assets/image/design/xiao_poster.webp" data-src="assets/video/xiao_explode.mp4" aria-label="Animated exploded view of the XIAO OLED monitor"></video>
-                            <button class="vid-ctrl" type="button">Pause</button>
+                        <div class="panel on" data-panel="cw">
+                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/xiao_hero_charcoal_orange.webp" alt="XIAO OLED Air Monitor — SEN66 in Charcoal · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/xiao_hero_white_orange.webp" alt="XIAO OLED Air Monitor — SEN66 in Warm white · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/xiao_hero_teal_coral.webp" alt="XIAO OLED Air Monitor — SEN66 in Teal · coral" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/xiao_hero_sage_cream.webp" alt="XIAO OLED Air Monitor — SEN66 in Sage · cream" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/xiao_hero_navy_orange.webp" alt="XIAO OLED Air Monitor — SEN66 in Gloss navy · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/xiao_hero_graphite_alu.webp" alt="XIAO OLED Air Monitor — SEN66 in Graphite metal" width="1800" height="1350"></div>
+                            <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Sage · cream" aria-pressed="false" style="background:#93a88d"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><button type="button" title="Graphite metal" aria-pressed="false" style="background:#46474b"></button><span class="cw-name">Charcoal · orange</span></div>
                         </div>
-                        <div class="panel" data-panel="cw">
-                            <div class="cw-stack">
-                                <img class="on" data-lazy="assets/image/design/xiao_onyx.webp" alt="XIAO OLED monitor, onyx">
-                                <img data-lazy="assets/image/design/xiao_arctic.webp" alt="XIAO OLED monitor, arctic">
-                                <img data-lazy="assets/image/design/xiao_sage.webp" alt="XIAO OLED monitor, sage">
-                                <img data-lazy="assets/image/design/xiao_ember.webp" alt="XIAO OLED monitor, ember">
-                            </div>
-                            <div class="swatches">
-                                <button aria-pressed="true" title="Onyx" style="background:#151515"></button>
-                                <button aria-pressed="false" title="Arctic" style="background:#efefed"></button>
-                                <button aria-pressed="false" title="Sage" style="background:#a4b9a4"></button>
-                                <button aria-pressed="false" title="Ember" style="background:#e3946b"></button>
-                                <span class="cw-name">Onyx</span>
-                            </div>
-                        </div>
-                        <div class="panel" data-panel="exp">
-                            <img data-lazy="assets/image/design/xiao_exploded.webp" alt="XIAO OLED monitor, exploded view">
+                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/xiao_front_display_white_orange.webp" alt="XIAO OLED Air Monitor — SEN66, screen-forward view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/xiao_exploded_white_orange.webp" alt="XIAO OLED Air Monitor — SEN66, exploded view"></div>
+                        <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/xiao_knolling_charcoal_orange.webp" alt="XIAO OLED Air Monitor — SEN66, every part laid out"></div>
+                        <div class="panel white-bg" data-panel="anim">
+                            <video muted loop playsinline preload="none" data-src="assets/video/xiao_explode.mp4" poster="assets/image/design/xiao_poster.webp" aria-label="XIAO OLED Air Monitor — SEN66, assembly animation"></video>
+                            <button class="vid-ctrl" type="button">Play</button>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <p class="p-desc">A minimal open-frame monitor that puts a Sensirion SEN66 multi-pollutant sensor, a Seeed Studio XIAO microcontroller, an OLED readout, a DS3231 clock and a 2000 mAh cell into the smallest practical package. The skeleton chassis holds every part in place without a full shell, which keeps it light, easy to service and quick to print.</p>
-                    <dl class="spec">
-                        <div><dt>Sensing</dt><dd>Sensirion SEN66: PM, CO₂, T, RH, VOC, NOx</dd></div>
-                        <div><dt>Electronics</dt><dd>Seeed Studio XIAO, OLED display, DS3231 RTC, 2000 mAh Li-Po</dd></div>
-                        <div><dt>Enclosure</dt><dd>Open skeleton frame, tool-light assembly</dd></div>
-                        <div><dt>CMF</dt><dd>4 colourways</dd></div>
-                    </dl>
-                    <div class="tags">
-                        <span class="tag">Miniaturisation</span><span class="tag">Design for service</span><span class="tag">OLED UI</span><span class="tag">XIAO</span>
-                    </div>
+                    <p class="p-desc">A minimal open-frame monitor that puts a Sensirion SEN66 multi-pollutant sensor, a Seeed Studio XIAO microcontroller, an OLED readout, a DS3231 clock and a Li-Po cell into the smallest practical package. The skeleton chassis holds every part in place without a full shell, which keeps it light, easy to service and quick to print.</p>
+                    <dl class="spec"><div><dt>Sensing</dt><dd>Sensirion SEN66: PM, CO₂, T, RH, VOC, NOx</dd></div><div><dt>Electronics</dt><dd>Seeed Studio XIAO, OLED display, GNSS, DS3231 RTC, Li-Po</dd></div><div><dt>Enclosure</dt><dd>Open skeleton frame, tool-light assembly</dd></div><div><dt>CMF</dt><dd>6 colourways incl. graphite metal</dd></div></dl>
+                    <div class="tags"><span class="tag">Miniaturisation</span><span class="tag">Design for service</span><span class="tag">OLED UI</span><span class="tag">CMF</span></div>
                 </div>
             </div>
-            <div class="strip" data-group="xiao">
-                <figure><button class="thumb" data-full="assets/image/design/xiao_macro_display.webp"><img loading="lazy" src="assets/image/design/xiao_macro_display.webp" alt="OLED display close-up"></button><figcaption>OLED readout</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/xiao_detail_ports.webp"><img loading="lazy" src="assets/image/design/xiao_detail_ports.webp" alt="Ports detail"></button><figcaption>Ports detail</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/xiao_knolling.webp"><img loading="lazy" src="assets/image/design/xiao_knolling.webp" alt="Knolling of every part"></button><figcaption>Every part, laid out</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/xiao_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/xiao_lineup_colourways.webp" alt="Colourway line-up"></button><figcaption>Colourway line-up</figcaption></figure>
-            </div>
+            <h3 class="sub-title">In context</h3>
+            <div class="mosaic" data-group="xiao-oled-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/xiao_pair_charcoal_orange_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_pair_charcoal_orange_white_orange.webp" alt="XIAO OLED Air Monitor — SEN66: Charcoal and white, plaster set"></button><figcaption>Charcoal and white, plaster set</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/xiao_desk_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_desk_charcoal_orange_th.webp" alt="XIAO OLED Air Monitor — SEN66: On a walnut desk"></button><figcaption>On a walnut desk</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/xiao_pastel_float_teal_sage_white_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/xiao_pastel_float_teal_sage_white_charcoal_th.webp" alt="XIAO OLED Air Monitor — SEN66: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/xiao_stripes_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_stripes_white_orange_th.webp" alt="XIAO OLED Air Monitor — SEN66: Warm white on pinstripe"></button><figcaption>Warm white on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/xiao_dark_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_dark_charcoal_orange_th.webp" alt="XIAO OLED Air Monitor — SEN66: Charcoal, dark studio"></button><figcaption>Charcoal, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/xiao_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/xiao_lineup_colourways_th.webp" alt="XIAO OLED Air Monitor — SEN66: All six colourways"></button><figcaption>All six colourways</figcaption></figure></div>
+            <h3 class="sub-title">Engineering views</h3>
+            <div class="strip " data-group="xiao-oled-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/xiao_exploded_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_exploded_charcoal_orange_th.webp" alt="XIAO OLED Air Monitor — SEN66: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/xiao_knolling_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_knolling_charcoal_orange_th.webp" alt="XIAO OLED Air Monitor — SEN66: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/xiao_detail_display_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_detail_display_charcoal_orange_th.webp" alt="XIAO OLED Air Monitor — SEN66: Display close-up"></button><figcaption>Display close-up</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/xiao_detail_side_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/xiao_detail_side_charcoal_orange_th.webp" alt="XIAO OLED Air Monitor — SEN66: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
         </section>
 
-        <!-- ============ 04 Air purifier ============ -->
+        <!-- ============ 05 air-purifier ============ -->
         <section class="card product reveal" id="air-purifier">
-            <div class="p-head"><span class="p-num">04</span><span class="label">Open hardware · home</span></div>
+            <div class="p-head"><span class="p-num">05</span><span class="label">Open hardware · home</span></div>
             <h2 class="section-title">Open-Source Smart Air Purifier</h2>
+            <p class="tagline">A purifier anyone can build, wire and calibrate in an afternoon.</p>
             <div class="p-grid">
                 <div class="viewer" data-viewer>
-                    <div class="tabs" role="tablist">
-                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
-                        <button role="tab" aria-selected="false" data-tab="cw">Finishes</button>
-                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
-                    </div>
+                    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cw">Colourways</button><button role="tab" aria-selected="false" data-tab="scr">Screen</button><button role="tab" aria-selected="false" data-tab="exp">Exploded</button><button role="tab" aria-selected="false" data-tab="kn">Flat lay</button><button role="tab" aria-selected="false" data-tab="anim">Animation</button></div>
                     <div class="frame">
-                        <div class="panel on" data-panel="anim" style="background:#fff">
-                            <video muted loop playsinline preload="none" poster="assets/image/design/ap_poster.webp" data-src="assets/video/ap_explode.mp4" aria-label="Animated exploded view of the air purifier"></video>
-                            <button class="vid-ctrl" type="button">Pause</button>
+                        <div class="panel on" data-panel="cw">
+                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/ap_hero_ap_arctic.webp" alt="Open-Source Smart Air Purifier in Arctic" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/ap_hero_ap_charcoal.webp" alt="Open-Source Smart Air Purifier in Charcoal" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/ap_hero_ap_sage.webp" alt="Open-Source Smart Air Purifier in Sage" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/ap_hero_ap_terracotta.webp" alt="Open-Source Smart Air Purifier in Terracotta" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/ap_hero_ap_aluminium.webp" alt="Open-Source Smart Air Purifier in Brushed aluminium" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/ap_hero_ap_ocean.webp" alt="Open-Source Smart Air Purifier in Ocean" width="1800" height="1350"></div>
+                            <div class="swatches"><button type="button" title="Arctic" aria-pressed="true" style="background:#e1dfda"></button><button type="button" title="Charcoal" aria-pressed="false" style="background:#3a3b3e"></button><button type="button" title="Sage" aria-pressed="false" style="background:#a8baa2"></button><button type="button" title="Terracotta" aria-pressed="false" style="background:#c2694a"></button><button type="button" title="Brushed aluminium" aria-pressed="false" style="background:#b9bcc1"></button><button type="button" title="Ocean" aria-pressed="false" style="background:#2b4978"></button><span class="cw-name">Arctic</span></div>
                         </div>
-                        <div class="panel" data-panel="cw">
-                            <div class="cw-stack">
-                                <img class="on" data-lazy="assets/image/design/ap_arctic.webp" alt="Air purifier, arctic white with blue filter">
-                                <img data-lazy="assets/image/design/ap_charcoal.webp" alt="Air purifier, soft-touch charcoal">
-                                <img data-lazy="assets/image/design/ap_sage.webp" alt="Air purifier, sage">
-                                <img data-lazy="assets/image/design/ap_terracotta.webp" alt="Air purifier, textured terracotta">
-                                <img data-lazy="assets/image/design/ap_aluminium.webp" alt="Air purifier, brushed aluminium">
-                                <img data-lazy="assets/image/design/ap_ocean.webp" alt="Air purifier, ocean blue">
-                            </div>
-                            <div class="swatches">
-                                <button aria-pressed="true" title="Arctic" style="background:linear-gradient(135deg,#f1f1ef 50%,#4f7fb0 50%)"></button>
-                                <button aria-pressed="false" title="Charcoal" style="background:#2a2a2a"></button>
-                                <button aria-pressed="false" title="Sage" style="background:linear-gradient(135deg,#9cb49c 50%,#e6e6e3 50%)"></button>
-                                <button aria-pressed="false" title="Terracotta" style="background:linear-gradient(135deg,#a9533a 50%,#e4dcc9 50%)"></button>
-                                <button aria-pressed="false" title="Brushed aluminium" style="background:linear-gradient(135deg,#c2c3c6 50%,#4f7fb0 50%)"></button>
-                                <button aria-pressed="false" title="Ocean" style="background:linear-gradient(135deg,#2f4a80 50%,#e6e6e3 50%)"></button>
-                                <span class="cw-name">Arctic</span>
-                            </div>
-                        </div>
-                        <div class="panel" data-panel="exp">
-                            <img data-lazy="assets/image/design/ap_exploded.webp" alt="Air purifier, exploded view: top cover, fan, electronics, body and HEPA cartridge">
+                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/ap_front_display_ap_charcoal.webp" alt="Open-Source Smart Air Purifier, screen-forward view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/ap_exploded_ap_arctic.webp" alt="Open-Source Smart Air Purifier, exploded view"></div>
+                        <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/ap_knolling_ap_charcoal.webp" alt="Open-Source Smart Air Purifier, every part laid out"></div>
+                        <div class="panel white-bg" data-panel="anim">
+                            <video muted loop playsinline preload="none" data-src="assets/video/ap_explode.mp4" poster="assets/image/design/ap_poster.webp" aria-label="Open-Source Smart Air Purifier, assembly animation"></video>
+                            <button class="vid-ctrl" type="button">Play</button>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <p class="p-desc">A low-cost, open-source purifier built around a standard HEPA cartridge, a 120&nbsp;mm fan and simple microcontroller electronics. The top cap carries a honeycomb exhaust grille and an OLED that shows PM<sub>2.5</sub>, temperature, humidity and fan speed. It doubles as a teaching tool: participants in hands-on community workshops build, wire and calibrate their own units.</p>
-                    <dl class="spec">
-                        <div><dt>Airflow</dt><dd>Radial intake through the HEPA cartridge, 120 mm fan, top exhaust</dd></div>
-                        <div><dt>Interface</dt><dd>OLED readout: PM<sub>2.5</sub>, T, RH, fan speed</dd></div>
-                        <div><dt>Build</dt><dd>Standard parts, fully reproducible, open documentation</dd></div>
-                        <div><dt>CMF</dt><dd>6 finishes, incl. soft-touch, textured and brushed metal</dd></div>
-                    </dl>
-                    <div class="tags">
-                        <span class="tag">Open-source hardware</span><span class="tag">Airflow design</span><span class="tag">Community workshops</span><span class="tag">CMF</span>
-                    </div>
+                    <p class="p-desc">A low-cost, open-source purifier built around a standard HEPA cartridge, a 120 mm fan and simple microcontroller electronics. The top cap carries a honeycomb exhaust grille and an OLED that shows PM<sub>2.5</sub>, temperature, humidity and fan speed. It doubles as a teaching tool: participants in hands-on community workshops build, wire and calibrate their own units.</p>
+                    <dl class="spec"><div><dt>Airflow</dt><dd>Radial intake through the HEPA cartridge, 120 mm fan, top exhaust</dd></div><div><dt>Interface</dt><dd>OLED readout: PM<sub>2.5</sub>, T, RH, fan speed</dd></div><div><dt>Build</dt><dd>Standard parts, fully reproducible, open documentation</dd></div><div><dt>CMF</dt><dd>6 finishes incl. soft-touch, textured and brushed metal</dd></div></dl>
+                    <div class="tags"><span class="tag">Open-source hardware</span><span class="tag">Airflow design</span><span class="tag">Community workshops</span><span class="tag">CMF</span></div>
                 </div>
             </div>
-
-            <h3 class="sub-title">In use</h3>
-            <div class="strip cols-3" data-group="ap-scenes">
-                <figure><button class="thumb" data-full="assets/image/design/ap_scene_living.webp"><img loading="lazy" src="assets/image/design/ap_scene_living.webp" alt="Purifier beside a sofa in a sunlit living room"></button><figcaption>Living room</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/ap_scene_office.webp"><img loading="lazy" src="assets/image/design/ap_scene_office.webp" alt="Purifier in a home office"></button><figcaption>Home office</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/ap_scene_bedroom.webp"><img loading="lazy" src="assets/image/design/ap_scene_bedroom.webp" alt="Purifier in a bedroom at night with the OLED glowing"></button><figcaption>Bedroom at night</figcaption></figure>
-            </div>
-            <div class="strip" data-group="ap">
-                <figure><button class="thumb" data-full="assets/image/design/ap_macro_display.webp"><img loading="lazy" src="assets/image/design/ap_macro_display.webp" alt="OLED readout and honeycomb grille close-up"></button><figcaption>OLED &amp; honeycomb grille</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/ap_top.webp"><img loading="lazy" src="assets/image/design/ap_top.webp" alt="Top view of the cap"></button><figcaption>Top cap</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/ap_knolling.webp"><img loading="lazy" src="assets/image/design/ap_knolling.webp" alt="Knolling of every part"></button><figcaption>Every part, laid out</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/ap_lineup.webp"><img loading="lazy" src="assets/image/design/ap_lineup.webp" alt="Finish line-up"></button><figcaption>Finish line-up</figcaption></figure>
-            </div>
+            <h3 class="sub-title">In context</h3>
+            <div class="mosaic" data-group="air-purifier-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/ap_pair_ap_charcoal_ap_arctic.webp"><img loading="lazy" src="assets/image/design/v2/ap_pair_ap_charcoal_ap_arctic.webp" alt="Open-Source Smart Air Purifier: Charcoal and arctic"></button><figcaption>Charcoal and arctic</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/ap_desk_ap_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/ap_desk_ap_charcoal_th.webp" alt="Open-Source Smart Air Purifier: On warm concrete"></button><figcaption>On warm concrete</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/ap_pastel_float_sage_terracotta_arctic.webp"><img loading="lazy" src="assets/image/design/v2/ap_pastel_float_sage_terracotta_arctic_th.webp" alt="Open-Source Smart Air Purifier: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/ap_stripes_ap_sage.webp"><img loading="lazy" src="assets/image/design/v2/ap_stripes_ap_sage_th.webp" alt="Open-Source Smart Air Purifier: Sage on pinstripe"></button><figcaption>Sage on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/ap_dark_ap_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/ap_dark_ap_charcoal_th.webp" alt="Open-Source Smart Air Purifier: Charcoal, dark studio"></button><figcaption>Charcoal, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/ap_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/ap_lineup_colourways_th.webp" alt="Open-Source Smart Air Purifier: All six finishes"></button><figcaption>All six finishes</figcaption></figure></div>
+            <h3 class="sub-title">Engineering views</h3>
+            <div class="strip " data-group="air-purifier-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/ap_exploded_ap_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/ap_exploded_ap_charcoal_th.webp" alt="Open-Source Smart Air Purifier: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/ap_knolling_ap_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/ap_knolling_ap_charcoal_th.webp" alt="Open-Source Smart Air Purifier: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/ap_detail_display_ap_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/ap_detail_display_ap_charcoal_th.webp" alt="Open-Source Smart Air Purifier: Display close-up"></button><figcaption>Display close-up</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/ap_detail_side_ap_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/ap_detail_side_ap_charcoal_th.webp" alt="Open-Source Smart Air Purifier: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
         </section>
 
-        <!-- ============ 05 Outdoor monitor ============ -->
+        <!-- ============ 06 outdoor ============ -->
         <section class="card product reveal" id="outdoor">
-            <div class="p-head"><span class="p-num">05</span><span class="label">Sensor networks · outdoor</span></div>
+            <div class="p-head"><span class="p-num">06</span><span class="label">Sensor networks · outdoor</span></div>
             <h2 class="section-title">Low-Cost PM<sub>2.5</sub> Outdoor Monitor</h2>
+            <p class="tagline">Four years outdoors, across India's climates, and still measuring.</p>
             <div class="p-grid">
                 <div class="viewer" data-viewer>
-                    <div class="tabs" role="tablist">
-                        <button role="tab" aria-selected="true" data-tab="a">Unit</button>
-                        <button role="tab" aria-selected="false" data-tab="b">Inside</button>
-                        <button role="tab" aria-selected="false" data-tab="c">Deployed</button>
-                    </div>
-                    <div class="frame white">
-                        <div class="panel on" data-panel="a"><img src="assets/image/design/od_box.webp" alt="Outdoor PM2.5 monitor in its weatherproof enclosure with the black sensor vent" loading="lazy"></div>
-                        <div class="panel" data-panel="b"><img data-lazy="assets/image/design/od_open.webp" alt="Outdoor monitor opened, showing the PCB, PM sensor and the vent with the external sensor board"></div>
-                        <div class="panel" data-panel="c"><img data-lazy="assets/image/design/od_pole.webp" alt="Outdoor monitor installed on a pole with a solar panel"></div>
+                    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cw">Colourways</button><button role="tab" aria-selected="false" data-tab="scr">Top</button></div>
+                    <div class="frame">
+                        <div class="panel on" data-panel="cw">
+                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/od_hero_outdoor_white.webp" alt="Low-Cost PM2.5 Outdoor Monitor in UV-stable white" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/od_hero_outdoor_graphite.webp" alt="Low-Cost PM2.5 Outdoor Monitor in Graphite" width="1800" height="1350"></div>
+                            <div class="swatches"><button type="button" title="UV-stable white" aria-pressed="true" style="background:#e3e3e0"></button><button type="button" title="Graphite" aria-pressed="false" style="background:#3d3e41"></button><span class="cw-name">UV-stable white</span></div>
+                        </div>
+                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/od_front_display_outdoor_graphite.webp" alt="Low-Cost PM2.5 Outdoor Monitor, screen-forward view"></div>
                     </div>
                 </div>
                 <div>
                     <p class="p-desc">A weatherproof outdoor PM<sub>2.5</sub> node, deployed for over four years as the core platform for evaluating low-cost sensor performance across India's diverse climates. It is built into a standard weatherproof enclosure with external mounting ears, with a black vent shroud added later to protect the sensor inlet from rain and direct sun while keeping air moving. The design scales from a single unit to pole-mounted, multi-node arrays.</p>
-                    <dl class="spec">
-                        <div><dt>Enclosure</dt><dd>138 × 98 × 68 mm weatherproof box, external mounting ears</dd></div>
-                        <div><dt>Sensor inlet</dt><dd>Add-on black vent shroud with an external sensor board</dd></div>
-                        <div><dt>Deployment</dt><dd>Pole-mounted; 4+ years continuous operation</dd></div>
-                        <div><dt>Use</dt><dd>Low-cost sensor evaluation against reference monitors</dd></div>
-                    </dl>
-                    <div class="tags">
-                        <span class="tag">Weatherproofing</span><span class="tag">PCB design</span><span class="tag">Sensor networks</span><span class="tag">Field deployment</span>
-                    </div>
+                    <dl class="spec"><div><dt>Enclosure</dt><dd>138 × 98 × 68 mm weatherproof box, external mounting ears</dd></div><div><dt>Sensor inlet</dt><dd>Add-on black vent shroud with an external sensor board</dd></div><div><dt>Deployment</dt><dd>Pole-mounted; 4+ years continuous operation</dd></div><div><dt>Use</dt><dd>Low-cost sensor evaluation against reference monitors</dd></div></dl>
+                    <div class="tags"><span class="tag">Weatherproofing</span><span class="tag">PCB design</span><span class="tag">Sensor networks</span><span class="tag">Field deployment</span></div>
                 </div>
             </div>
+            <h3 class="sub-title">In context</h3>
+            <div class="mosaic" data-group="outdoor-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/od_wall_mounted_outdoor_graphite_outdoor_white.webp"><img loading="lazy" src="assets/image/design/v2/od_wall_mounted_outdoor_graphite_outdoor_white.webp" alt="Low-Cost PM2.5 Outdoor Monitor: Wall-mounted, graphite and white"></button><figcaption>Wall-mounted, graphite and white</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/od_desk_outdoor_graphite.webp"><img loading="lazy" src="assets/image/design/v2/od_desk_outdoor_graphite_th.webp" alt="Low-Cost PM2.5 Outdoor Monitor: Graphite on walnut"></button><figcaption>Graphite on walnut</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/od_pastel_float_white_graphite.webp"><img loading="lazy" src="assets/image/design/v2/od_pastel_float_white_graphite_th.webp" alt="Low-Cost PM2.5 Outdoor Monitor: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/od_stripes_outdoor_white.webp"><img loading="lazy" src="assets/image/design/v2/od_stripes_outdoor_white_th.webp" alt="Low-Cost PM2.5 Outdoor Monitor: White on pinstripe"></button><figcaption>White on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/od_dark_outdoor_graphite.webp"><img loading="lazy" src="assets/image/design/v2/od_dark_outdoor_graphite_th.webp" alt="Low-Cost PM2.5 Outdoor Monitor: Graphite, dark studio"></button><figcaption>Graphite, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/od_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/od_lineup_colourways_th.webp" alt="Low-Cost PM2.5 Outdoor Monitor: Both finishes"></button><figcaption>Both finishes</figcaption></figure></div>
+            <h3 class="sub-title">Engineering views</h3>
+            <div class="strip " data-group="outdoor-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/od_hero_outdoor_white.webp"><img loading="lazy" src="assets/image/design/v2/od_hero_outdoor_white_th.webp" alt="Low-Cost PM2.5 Outdoor Monitor: UV-stable white"></button><figcaption>UV-stable white</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/od_detail_side_outdoor_graphite.webp"><img loading="lazy" src="assets/image/design/v2/od_detail_side_outdoor_graphite_th.webp" alt="Low-Cost PM2.5 Outdoor Monitor: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure><figure><button class="thumb contain white" data-full="assets/image/design/od_box.webp"><img loading="lazy" src="assets/image/design/od_box.webp" alt="The real outdoor monitor with its black sensor vent"></button><figcaption>The built unit</figcaption></figure><figure><button class="thumb contain white" data-full="assets/image/design/od_open.webp"><img loading="lazy" src="assets/image/design/od_open.webp" alt="The real outdoor monitor opened, PCB, PM sensor and vent board"></button><figcaption>Inside the built unit</figcaption></figure></div>
+            <h3 class="sub-title">In the field</h3>
+            <p class="sub-lead">Photographs of deployed units: pole-mounted with solar power, vent facing down.</p>
             <div class="strip cols-3" data-group="outdoor">
                 <figure><button class="thumb contain white" data-full="assets/image/design/od_pole.webp"><img loading="lazy" src="assets/image/design/od_pole.webp" alt="Pole installation with solar panel"></button><figcaption>Pole installation</figcaption></figure>
                 <figure><button class="thumb contain white" data-full="assets/image/design/od_pole_close.webp"><img loading="lazy" src="assets/image/design/od_pole_close.webp" alt="Close-up of the unit on the pole, vent facing down"></button><figcaption>Vent faces down</figcaption></figure>
                 <figure><button class="thumb contain white" data-full="assets/image/design/od_pole_under.webp"><img loading="lazy" src="assets/image/design/od_pole_under.webp" alt="View from below the pole installation"></button><figcaption>From below</figcaption></figure>
             </div>
+
         </section>
 
-        <!-- ============ 06 Vyoman V1.4 ============ -->
+        <!-- ============ 07 Vyoman V1.4 ============ -->
         <section class="card product reveal" id="vyoman">
-            <div class="p-head"><span class="p-num">06</span><span class="label">Fixed installation · indoor</span></div>
-            <h2 class="section-title">Vyoman V1.4 — Wall-Mount Air Quality Monitor</h2>
+            <div class="p-head"><span class="p-num">07</span><span class="label">Fixed installation · indoor</span></div>
+            <h2 class="section-title">Vyoman V1.4 — Wall-Mount Edition</h2>
             <div class="p-grid">
                 <div class="viewer" data-viewer>
                     <div class="tabs" role="tablist">
@@ -811,9 +684,9 @@
             </div>
         </section>
 
-        <!-- ============ 07 ColorBox ============ -->
+        <!-- ============ 08 ColorBox ============ -->
         <section class="card product reveal" id="colorbox">
-            <div class="p-head"><span class="p-num">07</span><span class="label">Lab instrumentation</span></div>
+            <div class="p-head"><span class="p-num">08</span><span class="label">Lab instrumentation</span></div>
             <h2 class="section-title">ColorBox — Benchtop Sample Identifier</h2>
             <div class="p-grid">
                 <div class="viewer" data-viewer>
@@ -845,9 +718,9 @@
             </div>
         </section>
 
-        <!-- ============ 08 UAGV ============ -->
+        <!-- ============ 09 UAGV ============ -->
         <section class="card product reveal" id="uagv">
-            <div class="p-head"><span class="p-num">08</span><span class="label">Mechatronics · M.Tech thesis</span></div>
+            <div class="p-head"><span class="p-num">09</span><span class="label">Mechatronics · M.Tech thesis</span></div>
             <h2 class="section-title">Unmanned Autonomous Ground Vehicle</h2>
             <div class="p-grid">
                 <div class="frame white"><div class="panel on"><img src="assets/image/uagv.png" alt="UAGV prototype with rocker-bogie suspension" loading="lazy"></div></div>
@@ -876,7 +749,6 @@
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c10.webp"><img loading="lazy" src="assets/image/design/cmf_c10_th.webp" alt="Flat lay on terrazzo" width="760" height="760"></button><figcaption>Flat lay, terrazzo</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c16.webp"><img loading="lazy" src="assets/image/design/cmf_c16_th.webp" alt="Metal finishes on marble" width="760" height="507"></button><figcaption>Metal finishes on marble</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c12.webp"><img loading="lazy" src="assets/image/design/cmf_c12_th.webp" alt="Blue and orange gel lighting" width="760" height="507"></button><figcaption>Dual colour gels</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/cmf_c35.webp"><img loading="lazy" src="assets/image/design/cmf_c35_th.webp" alt="Handheld monitors in focus with shallow depth of field" width="760" height="507"></button><figcaption>Handhelds, shallow depth of field</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c09.webp"><img loading="lazy" src="assets/image/design/cmf_c09_th.webp" alt="Flat lay on linen in sun" width="760" height="760"></button><figcaption>Flat lay, linen and sun</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c27.webp"><img loading="lazy" src="assets/image/design/cmf_c27_th.webp" alt="Terracotta family on terrazzo plinths" width="760" height="507"></button><figcaption>Terracotta on terrazzo plinths</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c29.webp"><img loading="lazy" src="assets/image/design/cmf_c29_th.webp" alt="Dark products in warm window light" width="760" height="507"></button><figcaption>Dark finishes, warm window light</figcaption></figure>
@@ -889,6 +761,8 @@
                 <figure><button class="thumb" data-full="assets/image/design/family_alt_light.webp"><img loading="lazy" src="assets/image/design/family_alt_light_th.webp" alt="Product family on a light background" width="760" height="537"></button><figcaption>Family, light key</figcaption></figure>
             </div>
         </section>
+    </div>
+
     </div>
 
     <footer class="site-footer">
@@ -1040,44 +914,6 @@
         });
     })();
 
-    /* ---- PEM interactive teardown ---- */
-    (function () {
-        var stage = document.getElementById('pemStage');
-        var toggleBtn = document.getElementById('pemToggleBtn');
-        var legend = document.getElementById('pemLegend');
-        if (!stage || !toggleBtn || !legend) return;
-        var parts = Array.prototype.slice.call(stage.querySelectorAll('.part'));
-        var legendItems = Array.prototype.slice.call(legend.querySelectorAll('li'));
-        function setExploded(on) {
-            stage.dataset.state = on ? 'exploded' : 'assembled';
-            toggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            toggleBtn.textContent = on ? 'Assemble view' : 'Explode view';
-            if (!on) setFocus(null);
-        }
-        function toggleExploded() { setExploded(stage.dataset.state !== 'exploded'); }
-        function setFocus(name) {
-            parts.forEach(function (p) {
-                var match = p.dataset.part === name;
-                p.classList.toggle('is-focus', !!name && match);
-                p.classList.toggle('is-dim', !!name && !match);
-            });
-            legendItems.forEach(function (li) { li.classList.toggle('is-active', !!name && li.dataset.part === name); });
-        }
-        stage.addEventListener('click', toggleExploded);
-        stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExploded(); } });
-        toggleBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleExploded(); });
-        legendItems.forEach(function (li) {
-            var name = li.dataset.part, btn = li.querySelector('button');
-            function focusPart() { if (stage.dataset.state !== 'exploded') setExploded(true); setFocus(name); }
-            btn.addEventListener('mouseenter', focusPart);
-            btn.addEventListener('mouseleave', function () { setFocus(null); });
-            btn.addEventListener('click', focusPart);
-            btn.addEventListener('focus', focusPart);
-        });
-        parts.forEach(function (p) {
-            p.addEventListener('click', function (e) { e.stopPropagation(); setFocus(p.classList.contains('is-focus') ? null : p.dataset.part); });
-        });
-    })();
     </script>
 </body>
 </html>
