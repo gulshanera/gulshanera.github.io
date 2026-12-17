@@ -4,53 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gulshan Kumar | Product Design</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <meta name="description" content="Product design portfolio of Gulshan Kumar: air-quality instruments designed end to end, from research and CAD to electronics, CMF and field deployment.">
+    <link rel="preload" as="image" href="assets/image/design/family_hero.webp" imagesrcset="assets/image/design/family_hero_sm.webp 1200w, assets/image/design/family_hero.webp 2400w" imagesizes="(max-width: 1200px) 100vw, 1160px">
     <style>
+        /* ---------- Base (same tokens and type as the homepage) ---------- */
         :root {
-            --maroon: #8C1515;
-            --maroon-tint: rgba(140,21,21,0.08);
-            --maroon-tint-2: rgba(140,21,21,0.14);
-            --ink: #211d19;
-            --cream: #f7f2e9;
-            --panel: #fbf8f2;
-            --panel-2: #efe7d6;
-            --image-bg: #f0efea;
-            --muted: #6e665a;
-            --line: rgba(33,29,25,0.1);
-            --serif: 'Fraunces', Georgia, serif;
-            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            --mono: 'JetBrains Mono', "SFMono-Regular", Menlo, Consolas, monospace;
+            --primary-color: #8C1515;
+            --primary-tint: rgba(140, 21, 21, 0.07);
+            --text-main: #2e2d29;
+            --text-muted: #555555;
+            --bg-color: #f9f9f9;
+            --border-color: #e5e5e5;
+            --frame: #ebebeb;
+            --hdr: 80px;
         }
 
         * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: var(--sans);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
-            color: var(--ink);
-            background-color: var(--cream);
+            color: var(--text-main);
+            background-color: var(--bg-color);
             margin: 0;
             padding: 0;
         }
 
-        h1, h2, h3 { font-weight: 700; margin-top: 0; }
-        a { color: var(--maroon); text-decoration: none; }
+        h1, h2, h3 { font-weight: 600; margin-top: 0; }
+        a { color: var(--primary-color); text-decoration: none; }
         a:hover { text-decoration: underline; }
+        img, video { display: block; max-width: 100%; }
 
-        em.accent {
-            font-family: var(--serif);
-            font-style: italic;
-            font-weight: 500;
-            color: var(--maroon);
-        }
-
-        /* ---------- Header (matches homepage navbar) ---------- */
+        /* ---------- Header (identical to homepage) ---------- */
         .site-header {
             background-color: #ffffff;
-            border-top: 6px solid var(--maroon);
-            border-bottom: 1px solid var(--border-color, #e5e5e5);
+            border-top: 6px solid var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
             padding: 20px 40px;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -60,509 +50,345 @@
             top: 0;
             z-index: 1000;
         }
-
         .site-title {
-            grid-column: 1;
-            justify-self: start;
-            font-family: var(--sans);
-            font-style: normal;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--ink);
-            text-decoration: none;
-            letter-spacing: -0.5px;
+            grid-column: 1; justify-self: start;
+            font-size: 1.5rem; font-weight: 700; color: var(--text-main);
+            text-decoration: none; letter-spacing: -0.5px;
         }
-
-        .site-title:hover { text-decoration: none; color: var(--maroon); }
-
+        .site-title:hover { text-decoration: none; color: var(--primary-color); }
         .site-nav {
-            grid-column: 2;
-            justify-self: center;
-            display: flex;
-            gap: 30px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
+            grid-column: 2; justify-self: center;
+            display: flex; gap: 30px; list-style: none; margin: 0; padding: 0;
         }
-
         .site-nav a {
-            color: var(--muted);
-            font-family: var(--sans);
-            font-weight: 500;
-            text-decoration: none;
-            font-size: 1rem;
-            letter-spacing: normal;
-            text-transform: none;
-            transition: color 0.2s ease;
-            padding-bottom: 4px;
+            color: var(--text-muted); font-weight: 500; text-decoration: none;
+            font-size: 1rem; transition: color 0.2s ease; padding-bottom: 4px;
         }
-
         .site-nav a:hover, .site-nav a.active {
-            color: var(--maroon);
-            text-decoration: none;
-            border-bottom: 2px solid var(--maroon);
+            color: var(--primary-color); text-decoration: none;
+            border-bottom: 2px solid var(--primary-color);
         }
 
-        /* ---------- Hero / intro ---------- */
-        .hero-band {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 72px 32px 54px;
-        }
-
-        .hero-eyebrow {
-            font-family: var(--mono);
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            font-size: 0.72rem;
-            color: var(--maroon);
-            font-weight: 600;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .hero-eyebrow::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--maroon);
-            display: inline-block;
-        }
-
-        .hero-band h1 {
-            font-size: clamp(2.1rem, 4.6vw, 3.6rem);
-            line-height: 1.12;
-            letter-spacing: -1px;
-            max-width: 880px;
-            margin-bottom: 20px;
-        }
-
-        .hero-band h1 em.accent { font-size: 1.02em; }
-
-        .hero-lead {
-            color: var(--muted);
-            font-size: 1.05rem;
-            max-width: 600px;
-            margin: 0 0 40px;
-        }
-
-        .fact-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .fact {
-            padding: 22px 26px 22px 0;
-            border-right: 1px solid var(--line);
-        }
-
-        .fact:last-child { border-right: none; padding-right: 0; }
-        .fact:not(:first-child) { padding-left: 26px; }
-
-        .fact .fact-num {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: var(--maroon);
-            letter-spacing: 1.5px;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .fact .fact-title {
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 6px;
-        }
-
-        .fact .fact-desc {
-            color: var(--muted);
-            font-size: 0.86rem;
-            line-height: 1.5;
-        }
-
-        /* ---------- Case-study sections ---------- */
-        .project {
-            background: var(--panel);
-            padding: 56px 0 60px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .project:nth-child(even) { background: var(--panel-2); }
-
-        .project-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 32px;
-        }
-
-        .project-index {
-            display: flex;
-            align-items: baseline;
-            gap: 16px;
-            margin-bottom: 26px;
-        }
-
-        .index-badge {
-            font-family: var(--mono);
-            font-weight: 600;
-            font-size: 0.82rem;
-            color: var(--maroon);
-            letter-spacing: 1px;
-            flex-shrink: 0;
-        }
-
-        .index-label {
-            color: var(--muted);
-            font-family: var(--mono);
-            font-weight: 500;
-            letter-spacing: 2px;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .project-index .rule {
-            flex: 1;
-            height: 1px;
-            background: var(--line);
-        }
-
-        /* Hero row: image + copy side by side */
-        .project-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-            gap: 44px;
-            align-items: center;
-            margin-bottom: 36px;
-        }
-
-        .project-media {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .project-hero {
-            width: 100%;
-            max-height: 360px;
-            object-fit: contain;
-            border-radius: 12px;
-            display: block;
-            background: var(--image-bg);
-        }
-
-        .project-copy {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-title {
-            color: var(--ink);
-            font-size: 1.95rem;
-            font-weight: 800;
-            letter-spacing: -0.7px;
-            line-height: 1.15;
-            margin-bottom: 16px;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-
-        .tech-tag {
-            background-color: transparent;
-            border: 1px solid var(--line);
-            padding: 5px 13px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-family: var(--mono);
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            color: var(--muted);
-            white-space: nowrap;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .tech-tag:hover { border-color: var(--maroon); color: var(--maroon); }
-
-        .project-desc {
-            color: var(--muted);
-            font-size: 0.98rem;
-            line-height: 1.65;
-            margin: 0 0 18px;
-        }
-
-        .feature-row {
-            display: flex;
-            flex-wrap: wrap;
-            column-gap: 24px;
-            row-gap: 10px;
-            margin: 0;
-        }
-
-        .feature-chip {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--ink);
-        }
-
-        .feature-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--maroon);
-            flex-shrink: 0;
-        }
-
-        .detail-grid {
-            display: grid;
-            gap: 22px 24px;
-        }
-
-        .detail-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-        .detail-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-
-        .detail-grid figure { margin: 0; }
-
-        .detail-grid img {
-            width: 100%;
-            height: 250px;
-            object-fit: contain;
-            display: block;
+        /* ---------- Layout ---------- */
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .card {
+            background: #fff;
             border-radius: 8px;
-            background: var(--image-bg);
-            transition: transform 0.25s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
 
-        .detail-grid figure.wide { grid-column: 1 / -1; }
-        .detail-grid figure.wide img { height: 460px; }
-        .detail-grid figure:hover img { transform: translateY(-3px); }
-
-        .detail-grid figcaption {
-            font-size: 0.72rem;
-            font-family: var(--mono);
-            letter-spacing: 0.4px;
-            color: var(--muted);
-            text-align: center;
-            padding-top: 10px;
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -2px; left: 0;
+            width: 60px; height: 2px; background-color: var(--primary-color);
         }
 
-        .detail-grid.single { grid-template-columns: 1fr; }
-        .detail-grid.single img { max-width: 440px; height: 260px; margin: 0 auto; }
+        .label {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--primary-color);
+        }
 
-        /* ---------- Interactive explode widget ---------- */
-        .explode-section {
+        /* ---------- Hero ---------- */
+        .hero { margin-top: 40px; overflow: hidden; position: relative; }
+        /* headline sits on the empty backdrop either side of the purifier */
+        .hero-text {
+            position: absolute; top: 0; left: 0; right: 0; z-index: 2;
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            grid-template-columns: 31% 1fr 29%;
+            gap: 0;
+            align-items: start;
+            padding: 40px 40px 0;
+            pointer-events: none;
+        }
+        .hero-text > * { pointer-events: auto; }
+        .hero-text .hero-lead { grid-column: 3; padding-top: 30px; }
+        .hero h1 {
+            font-size: clamp(1.6rem, 2.7vw, 2.55rem);
+            line-height: 1.14;
+            letter-spacing: -0.8px;
+            margin: 10px 0 0;
+        }
+        .hero h1 span { color: var(--primary-color); }
+        .hero-lead { color: var(--text-muted); font-size: 0.98rem; margin: 0; }
+        .hero-media {
+            position: relative;
+            background: linear-gradient(#e6e4e2, #ebe9e7);
+            overflow: hidden;
+        }
+        .hero-media img {
+            width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; object-position: 50% 18%;
+            animation: heroIn 1.6s cubic-bezier(.2,.7,.2,1) both;
+        }
+        @keyframes heroIn {
+            from { opacity: 0; transform: scale(1.045); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid var(--border-color);
+        }
+        .stat { padding: 22px 26px; border-right: 1px solid var(--border-color); }
+        .stat:last-child { border-right: none; }
+        .stat b { display: block; font-size: 1.6rem; font-weight: 700; line-height: 1.1; color: var(--text-main); }
+        .stat span { font-size: 0.86rem; color: var(--text-muted); }
+
+        /* ---------- Sticky product index ---------- */
+        .index-bar {
+            position: sticky;
+            top: var(--hdr);
+            z-index: 900;
+            margin-top: 24px;
+            background: rgba(249, 249, 249, 0.92);
+            backdrop-filter: saturate(140%) blur(8px);
+            -webkit-backdrop-filter: saturate(140%) blur(8px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .index-bar ul {
+            display: flex; gap: 6px; list-style: none; margin: 0 auto; padding: 10px 20px;
+            max-width: 1200px; overflow-x: auto; scrollbar-width: none;
+        }
+        .index-bar ul::-webkit-scrollbar { display: none; }
+        .index-bar a {
+            display: block; white-space: nowrap;
+            font-size: 0.85rem; font-weight: 500; color: var(--text-muted);
+            padding: 6px 14px; border-radius: 20px; border: 1px solid transparent;
+            transition: color .2s ease, background .2s ease, border-color .2s ease;
+        }
+        .index-bar a:hover { text-decoration: none; color: var(--primary-color); border-color: var(--border-color); background: #fff; }
+        .index-bar a.on { color: #fff; background: var(--primary-color); }
+
+        /* ---------- Process ---------- */
+        .process { margin-top: 30px; padding: 36px 40px; }
+        .steps {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+            list-style: none; margin: 0; padding: 0; counter-reset: step;
+        }
+        .steps li { padding: 4px 18px 4px 0; position: relative; }
+        .steps li + li { padding-left: 18px; border-left: 1px solid var(--border-color); }
+        .steps .n { font-size: 0.75rem; font-weight: 700; color: var(--primary-color); letter-spacing: 0.06em; }
+        .steps .t { display: block; font-weight: 600; font-size: 0.98rem; margin: 2px 0 4px; }
+        .steps .d { font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+
+        /* ---------- Product sections ---------- */
+        .product { margin-top: 30px; padding: 40px; scroll-margin-top: calc(var(--hdr) + 60px); }
+        .p-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+        .p-num { font-size: 0.8rem; font-weight: 700; color: var(--primary-color); letter-spacing: 0.06em; }
+        .p-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
             gap: 40px;
-            margin-top: 10px;
-            margin-bottom: 36px;
             align-items: start;
         }
+        .p-desc { color: var(--text-muted); font-size: 0.98rem; margin: 0 0 18px; text-align: justify; }
+        .spec { margin: 0 0 18px; border-top: 1px solid var(--border-color); }
+        .spec div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border-color); }
+        .spec dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); padding-top: 2px; }
+        .spec dd { margin: 0; font-size: 0.92rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            font-size: 0.75rem; font-weight: 500; color: var(--text-muted);
+            border: 1px solid var(--border-color); border-radius: 20px; padding: 4px 12px;
+            transition: border-color .2s ease, color .2s ease;
+        }
+        .tag:hover { border-color: var(--primary-color); color: var(--primary-color); }
 
+        /* media viewer */
+        .viewer { position: relative; }
+        .tabs {
+            display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 12px;
+            background: #f1f1f1; border-radius: 22px;
+        }
+        .tabs button {
+            font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--text-muted);
+            background: none; border: 0; border-radius: 20px; padding: 6px 16px; cursor: pointer;
+            transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+        }
+        .tabs button:hover { color: var(--text-main); }
+        .tabs button[aria-selected="true"] { background: #fff; color: var(--primary-color); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        .tabs button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+
+        .frame {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--frame);
+        }
+        .frame.white { background: #fff; border: 1px solid var(--border-color); }
+        .panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+        .panel.on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+        .panel > img, .panel > video { width: 100%; height: 100%; object-fit: contain; }
+        .panel.cover > img { object-fit: cover; }
+
+        .cw-stack { position: absolute; inset: 0; }
+        .cw-stack img {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+            opacity: 0; transition: opacity .5s ease;
+        }
+        .cw-stack img.on { opacity: 1; }
+
+        .swatches {
+            position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.92); border: 1px solid var(--border-color);
+            border-radius: 24px; padding: 7px 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .swatches button {
+            width: 22px; height: 22px; border-radius: 50%; cursor: pointer; padding: 0;
+            border: 1px solid rgba(0,0,0,0.15);
+            box-shadow: 0 0 0 2px #fff;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .swatches button:hover { transform: scale(1.12); }
+        .swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary-color); }
+        .swatches .cw-name {
+            font-size: 0.75rem; font-weight: 600; color: var(--text-main);
+            min-width: 120px; padding-left: 6px; white-space: nowrap;
+        }
+
+        .vid-ctrl {
+            position: absolute; right: 12px; bottom: 12px;
+            font: inherit; font-size: 0.75rem; font-weight: 600; color: var(--primary-color);
+            background: rgba(255,255,255,0.95); border: 1px solid var(--border-color); border-radius: 20px;
+            padding: 5px 13px; cursor: pointer;
+        }
+        .vid-ctrl:hover { border-color: var(--primary-color); }
+        .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+
+        /* gallery strip */
+        .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+        .strip.cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .strip figure { margin: 0; }
+        .thumb {
+            position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0;
+            border: 0; border-radius: 8px; overflow: hidden; background: var(--frame); cursor: zoom-in;
+        }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+        .thumb.contain img { object-fit: contain; }
+        .thumb.white { background: #fff; border: 1px solid var(--border-color); }
+        .thumb:hover img { transform: scale(1.04); }
+        .thumb:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+        .strip figcaption { font-size: 0.8rem; color: var(--text-muted); text-align: center; padding-top: 8px; }
+
+        .sub-title { font-size: 1.05rem; font-weight: 600; margin: 34px 0 4px; }
+        .sub-lead { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 4px; }
+
+        /* ---------- Interactive teardown (PEM) ---------- */
+        .explode-section {
+            display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+            gap: 40px; align-items: start; margin-top: 14px;
+        }
         .explode-hint {
-            font-family: var(--mono);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.68rem;
-            color: var(--muted);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
         }
-
         .explode-toggle {
-            font-family: var(--mono);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--maroon);
-            background: var(--maroon-tint);
-            border: 1px solid transparent;
-            border-radius: 20px;
-            padding: 7px 16px;
-            cursor: pointer;
-            transition: background 0.2s ease, border-color 0.2s ease;
-            white-space: nowrap;
+            font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--primary-color);
+            background: var(--primary-tint); border: 1px solid transparent; border-radius: 20px;
+            padding: 6px 15px; cursor: pointer; white-space: nowrap;
         }
-
-        .explode-toggle:hover { background: var(--maroon-tint-2); }
-        .explode-toggle:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
-
+        .explode-toggle:hover { border-color: var(--primary-color); }
         .explode-stage {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            background: var(--image-bg);
-            border-radius: 14px;
-            overflow: hidden;
-            cursor: pointer;
+            position: relative; width: 100%; aspect-ratio: 4 / 3; background: #f0efea;
+            border-radius: 10px; overflow: hidden; cursor: pointer;
         }
-
-        .explode-layer {
-            position: absolute;
-            display: block;
-            pointer-events: none;
-            user-select: none;
-        }
-
-        .explode-stage[data-state="exploded"] .part {
-            pointer-events: auto;
-            cursor: pointer;
-        }
-
-        .explode-layer.base {
-            left: 0; top: 0; width: 100%; height: 100%;
-            object-fit: contain;
-            opacity: 1;
-            transition: opacity 0.45s ease;
-        }
-
+        .explode-layer { position: absolute; display: block; pointer-events: none; user-select: none; }
+        .explode-stage[data-state="exploded"] .part { pointer-events: auto; cursor: pointer; }
+        .explode-layer.base { left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; opacity: 1; transition: opacity .45s ease; }
         .explode-layer.part {
-            width: var(--w);
-            left: var(--asl);
-            top: var(--ast);
-            opacity: 0;
-            transition: left 0.7s cubic-bezier(.22,.61,.36,1), top 0.7s cubic-bezier(.22,.61,.36,1), opacity 0.45s ease, filter 0.25s ease, transform 0.25s ease;
-            transform-origin: center;
+            width: var(--w); left: var(--asl); top: var(--ast); opacity: 0;
+            transition: left .7s cubic-bezier(.22,.61,.36,1), top .7s cubic-bezier(.22,.61,.36,1), opacity .45s ease, filter .25s ease, transform .25s ease;
         }
-
         .explode-stage[data-state="exploded"] .base { opacity: 0; }
-
-        .explode-stage[data-state="exploded"] .part {
-            left: var(--exl);
-            top: var(--ext);
-            opacity: 1;
-        }
-
-        .explode-layer.part.is-focus {
-            filter: drop-shadow(0 10px 20px rgba(33,29,25,0.3));
-            transform: scale(1.07);
-            z-index: 5;
-        }
-
+        .explode-stage[data-state="exploded"] .part { left: var(--exl); top: var(--ext); opacity: 1; }
+        .explode-layer.part.is-focus { filter: drop-shadow(0 10px 20px rgba(33,29,25,0.3)); transform: scale(1.07); z-index: 5; }
         .explode-layer.part.is-dim { opacity: 0.4 !important; }
-
-        /* ---------- Simple closed/exploded image toggle (used where no full CAD breakdown exists) ---------- */
-        .toggle-stage {
-            position: relative;
-            width: 100%;
-            max-height: 360px;
-            aspect-ratio: 4 / 3;
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            background: var(--image-bg);
-        }
-
-        .toggle-img {
-            position: absolute;
-            left: 0; top: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-            transition: opacity 0.5s ease;
-            user-select: none;
-        }
-
-        .toggle-img.closed-img { opacity: 1; }
-        .toggle-img.exploded-img { opacity: 0; }
-        .toggle-stage[data-state="exploded"] .closed-img { opacity: 0; }
-        .toggle-stage[data-state="exploded"] .exploded-img { opacity: 1; }
-
-        .toggle-pill {
-            position: absolute;
-            left: 14px;
-            bottom: 14px;
-            font-family: var(--mono);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-size: 0.68rem;
-            font-weight: 600;
-            color: var(--maroon);
-            background: rgba(255,255,255,0.94);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 6px 14px;
-            pointer-events: none;
-            transition: background 0.2s ease;
-        }
-
-        .toggle-stage:hover .toggle-pill { background: #ffffff; }
-
-        .explode-legend {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            border-top: 1px solid var(--line);
-        }
-
-        .explode-legend li { border-bottom: 1px solid var(--line); }
-
+        .explode-legend { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-color); }
+        .explode-legend li { border-bottom: 1px solid var(--border-color); }
         .explode-legend button {
-            width: 100%;
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-            background: none;
-            border: none;
-            text-align: left;
-            padding: 13px 4px;
-            cursor: pointer;
-            font-family: var(--sans);
-            color: var(--ink);
-            border-radius: 6px;
-            transition: background 0.15s ease;
+            width: 100%; display: flex; align-items: baseline; gap: 14px; background: none; border: none;
+            text-align: left; padding: 11px 6px; cursor: pointer; font: inherit; color: var(--text-main);
+            border-radius: 6px; transition: background .15s ease;
+        }
+        .explode-legend button:hover, .explode-legend li.is-active button { background: var(--primary-tint); }
+        .explode-legend .n { font-size: 0.75rem; color: var(--primary-color); font-weight: 700; flex-shrink: 0; width: 20px; }
+        .explode-legend .t { font-weight: 600; font-size: 0.9rem; flex-shrink: 0; }
+        .explode-legend .s { color: var(--text-muted); font-size: 0.82rem; }
+
+        /* ---------- CMF studies ---------- */
+        .studies { margin-top: 30px; padding: 40px; scroll-margin-top: calc(var(--hdr) + 60px); }
+        .studies-grid { columns: 3 300px; column-gap: 14px; margin-top: 8px; }
+        .studies-grid figure { margin: 0 0 14px; break-inside: avoid; }
+        .studies-grid .thumb { aspect-ratio: auto; }
+        .studies-grid .thumb img { height: auto; }
+        .studies-grid figcaption { font-size: 0.8rem; color: var(--text-muted); padding-top: 6px; }
+
+        /* ---------- Lightbox ---------- */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 2000; display: none;
+            background: rgba(20, 20, 20, 0.92); align-items: center; justify-content: center;
+            padding: 40px 70px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; border-radius: 6px; }
+        .lb-cap { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #ddd; font-size: 0.88rem; }
+        .lb-btn {
+            position: absolute; background: rgba(255,255,255,0.1); color: #fff; border: 0; cursor: pointer;
+            width: 46px; height: 46px; border-radius: 50%; font-size: 1.4rem; line-height: 46px; padding: 0;
+        }
+        .lb-btn:hover { background: rgba(255,255,255,0.22); }
+        .lb-close { top: 18px; right: 18px; }
+        .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+        /* ---------- Footer ---------- */
+        .site-footer { max-width: 1200px; margin: 40px auto 30px; padding: 0 20px; display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.85rem; }
+
+        /* ---------- Scroll reveal ---------- */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .hero-media img { animation: none; }
+            html { scroll-behavior: auto; }
         }
 
-        .explode-legend button:hover, .explode-legend li.is-active button { background: var(--maroon-tint); }
-
-        .explode-legend .n {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: var(--maroon);
-            font-weight: 600;
-            flex-shrink: 0;
-            width: 20px;
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1000px) {
+            .hero-text { position: static; grid-template-columns: 1fr; gap: 14px; padding: 32px 28px 24px; }
+            .hero-text .hero-lead { grid-column: auto; padding-top: 0; }
+            .p-grid, .explode-section { grid-template-columns: 1fr; gap: 26px; }
+            .steps { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
+            .steps li:nth-child(4) { border-left: none; padding-left: 0; }
+            .stat-row { grid-template-columns: repeat(2, 1fr); }
+            .stat:nth-child(2) { border-right: none; }
+            .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border-color); }
         }
-
-        .explode-legend .t { font-weight: 700; font-size: 0.88rem; flex-shrink: 0; }
-        .explode-legend .s { color: var(--muted); font-size: 0.8rem; }
-
-        @media (max-width: 950px) {
-            .project-grid { grid-template-columns: 1fr; gap: 20px; }
-            .project-hero { max-height: 320px; }
-            .toggle-stage { max-height: 320px; }
-            .explode-section { grid-template-columns: 1fr; }
-            .fact-row { grid-template-columns: 1fr; }
-            .fact { border-right: none !important; border-bottom: 1px solid var(--line); padding: 18px 0 !important; }
-            .fact:last-child { border-bottom: none; }
-        }
-
         @media (max-width: 850px) {
-            .site-header { display: flex; flex-direction: column; gap: 15px; padding: 18px 20px; }
+            .site-header { display: flex; flex-direction: column; gap: 15px; padding: 20px; }
             .site-nav { flex-wrap: wrap; justify-content: center; gap: 15px; }
-            .project-title { font-size: 1.6rem; }
-            .detail-grid.cols-2, .detail-grid.cols-3 { grid-template-columns: 1fr; }
-            .detail-grid img { height: 260px; }
-            .detail-grid figure.wide img { height: 320px; }
-            .detail-grid.single img { max-width: 100%; }
+            .hero { margin-top: 20px; }
+            .product, .process, .studies { padding: 26px 22px; }
+            .strip, .strip.cols-3 { grid-template-columns: repeat(2, 1fr); }
+            .steps { grid-template-columns: 1fr 1fr; }
+            .steps li, .steps li + li { border-left: none; padding-left: 0; }
+            .swatches .cw-name { display: none; }
+            .p-desc { text-align: left; }
+            .index-bar { position: static; }
+            .hero-media img { aspect-ratio: auto; }
+            .lightbox { padding: 20px 10px 60px; }
+            .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
         }
     </style>
 </head>
@@ -578,404 +404,672 @@
         </ul>
     </header>
 
-    <div class="hero-band">
-        <div class="hero-eyebrow">Hardware &amp; Prototyping — 2019–2026</div>
-        <h1>Instruments for <em class="accent">measuring the air</em> we breathe, built to survive the field.</h1>
-        <p class="hero-lead">Six hardware platforms spanning handheld exposure monitors, wall-mount sensors, weatherproof outdoor nodes, an open-source air purifier, and benchtop lab instrumentation — designed, enclosed, and deployed end to end.</p>
-        <div class="fact-row">
-            <div class="fact">
-                <span class="fact-num">01</span>
-                <div class="fact-title">Six platforms, one sensor stack</div>
-                <div class="fact-desc">A shared e-paper &amp; PM<sub>2.5</sub>/CO<sub>2</sub> core re-enclosed for handheld, wall-mount and outdoor use.</div>
+    <!-- ============ Hero ============ -->
+    <div class="wrap">
+        <section class="card hero">
+            <div class="hero-text">
+                <div>
+                    <span class="label">Product Design Portfolio · 2019–2026</span>
+                    <h1>Hardware for measuring and cleaning <span>the air we breathe</span>.</h1>
+                </div>
+                <p class="hero-lead">A family of air-quality instruments I designed end to end — from field research and enclosure CAD to electronics, colour-material-finish studies, photoreal visualisation and multi-year field deployment.</p>
             </div>
-            <div class="fact">
-                <span class="fact-num">02</span>
-                <div class="fact-title">4+ years in the field</div>
-                <div class="fact-desc">Outdoor nodes running continuously, evaluated across India's diverse climates.</div>
+            <div class="hero-media">
+                <img src="assets/image/design/family_hero.webp"
+                     srcset="assets/image/design/family_hero_sm.webp 1200w, assets/image/design/family_hero.webp 2400w"
+                     sizes="(max-width: 1200px) 100vw, 1160px"
+                     width="2400" height="1697"
+                     alt="Five products from the portfolio together: the open-source air purifier with handheld and desktop air-quality monitors and the ColorBox instrument">
             </div>
-            <div class="fact">
-                <span class="fact-num">03</span>
-                <div class="fact-title">Open &amp; reproducible</div>
-                <div class="fact-desc">The air purifier is built and rebuilt from scratch in hands-on community workshops.</div>
+            <div class="stat-row">
+                <div class="stat"><b>8</b><span>hardware products, concept to prototype</span></div>
+                <div class="stat"><b>23</b><span>colourway &amp; finish studies</span></div>
+                <div class="stat"><b>4+ yrs</b><span>continuous outdoor field deployment</span></div>
+                <div class="stat"><b>Open source</b><span>air purifier, rebuilt in community workshops</span></div>
             </div>
-        </div>
+        </section>
     </div>
 
-    <main>
+    <!-- ============ Product index ============ -->
+    <nav class="index-bar" aria-label="Products on this page">
+        <ul>
+            <li><a href="#pem-scd30">Exposure Monitor (CO₂)</a></li>
+            <li><a href="#pem-sen6x">Exposure Monitor (SEN6x)</a></li>
+            <li><a href="#xiao-oled">XIAO OLED Monitor</a></li>
+            <li><a href="#air-purifier">Air Purifier</a></li>
+            <li><a href="#outdoor">Outdoor Monitor</a></li>
+            <li><a href="#vyoman">Vyoman V1.4</a></li>
+            <li><a href="#colorbox">ColorBox</a></li>
+            <li><a href="#uagv">UAGV</a></li>
+            <li><a href="#studies">CMF &amp; Render Studies</a></li>
+        </ul>
+    </nav>
 
-        <section class="project">
-            <div class="project-inner">
-                <div class="project-index">
-                    <span class="index-badge">01</span>
-                    <span class="index-label">Wearable Sensing</span>
-                    <span class="rule"></span>
-                </div>
+    <div class="wrap">
 
-                <div class="project-grid">
-                    <div class="project-media">
-                        <img src="assets/image/pem_hero.jpg" alt="Personal Exposure Monitor hero render" class="project-hero">
+        <!-- ============ Process ============ -->
+        <section class="card process reveal">
+            <h2 class="section-title">How I design</h2>
+            <ol class="steps">
+                <li><span class="n">01</span><span class="t">Field research</span><span class="d">Exposure studies and sensor evaluation define what the device must survive.</span></li>
+                <li><span class="n">02</span><span class="t">Industrial design &amp; CAD</span><span class="d">Enclosures, airflow paths, mounting, inserts and serviceability.</span></li>
+                <li><span class="n">03</span><span class="t">Electronics &amp; firmware</span><span class="d">Custom PCBs, ESP32 / XIAO firmware, displays and power budgets.</span></li>
+                <li><span class="n">04</span><span class="t">CMF &amp; visualisation</span><span class="d">Colour, material and finish studies with photoreal renders and animation.</span></li>
+                <li><span class="n">05</span><span class="t">Prototyping</span><span class="d">3D printing, heat-set inserts, PCB assembly and iteration.</span></li>
+                <li><span class="n">06</span><span class="t">Field validation</span><span class="d">Long-term deployment against reference monitors.</span></li>
+            </ol>
+        </section>
+
+        <!-- ============ 01 PEM SCD30 ============ -->
+        <section class="card product reveal" id="pem-scd30">
+            <div class="p-head"><span class="p-num">01</span><span class="label">Wearable sensing · handheld</span></div>
+            <h2 class="section-title">Personal Exposure Monitor — CO₂ edition</h2>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist">
+                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
+                        <button role="tab" aria-selected="false" data-tab="cw">Colourways</button>
+                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
                     </div>
-                    <div class="project-copy">
-                        <h3 class="project-title">Personal <em class="accent">Exposure</em> Monitors</h3>
-                        <div class="project-tags">
-                            <span class="tech-tag">Portable Pollution Monitors</span>
-                            <span class="tech-tag">Geotagging</span>
-                            <span class="tech-tag">Embedded Electronics</span>
-                            <span class="tech-tag">Enclosure Design</span>
-                            <span class="tech-tag">Data Visualization</span>
+                    <div class="frame">
+                        <div class="panel on" data-panel="anim" style="background:#fff">
+                            <video muted loop playsinline preload="none" poster="assets/image/design/scd30_poster.webp" data-src="assets/video/scd30_explode.mp4" aria-label="Animated exploded view of the CO₂ exposure monitor"></video>
+                            <button class="vid-ctrl" type="button">Pause</button>
                         </div>
-                        <p class="project-desc">A handheld PM<sub>2.5</sub>/CO<sub>2</sub> monitor with GPS tagging and an e-paper display, engineered for all-day field use on a single charge. Built for personal exposure studies, mobile air quality mapping, and community-level monitoring campaigns.</p>
-                        <div class="feature-row">
-                            <div class="feature-chip"><span class="feature-dot"></span>Handheld &amp; pocketable</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>GPS-tagged readings</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>All-day battery life</div>
+                        <div class="panel" data-panel="cw">
+                            <div class="cw-stack">
+                                <img class="on" src="assets/image/design/scd30_signature.webp" alt="CO₂ exposure monitor, signature black and red" loading="lazy">
+                                <img data-lazy="assets/image/design/scd30_onyx.webp" alt="CO₂ exposure monitor, onyx">
+                                <img data-lazy="assets/image/design/scd30_fog.webp" alt="CO₂ exposure monitor, fog">
+                                <img data-lazy="assets/image/design/scd30_arctic.webp" alt="CO₂ exposure monitor, arctic white">
+                                <img data-lazy="assets/image/design/scd30_sage.webp" alt="CO₂ exposure monitor, sage">
+                                <img data-lazy="assets/image/design/scd30_ember.webp" alt="CO₂ exposure monitor, ember">
+                                <img data-lazy="assets/image/design/scd30_navy.webp" alt="CO₂ exposure monitor, navy">
+                            </div>
+                            <div class="swatches">
+                                <button aria-pressed="true" title="Signature" style="background:linear-gradient(135deg,#1d1d1d 50%,#c4302c 50%)"></button>
+                                <button aria-pressed="false" title="Onyx" style="background:#151515"></button>
+                                <button aria-pressed="false" title="Fog" style="background:linear-gradient(135deg,#dcdcd8 50%,#1e1e1e 50%)"></button>
+                                <button aria-pressed="false" title="Arctic" style="background:#f1f1ef"></button>
+                                <button aria-pressed="false" title="Sage" style="background:#a7bfa7"></button>
+                                <button aria-pressed="false" title="Ember" style="background:linear-gradient(135deg,#232323 50%,#e0652e 50%)"></button>
+                                <button aria-pressed="false" title="Navy" style="background:#34507e"></button>
+                                <span class="cw-name">Signature</span>
+                            </div>
+                        </div>
+                        <div class="panel" data-panel="exp">
+                            <img data-lazy="assets/image/design/scd30_exploded.webp" alt="CO₂ exposure monitor, exploded view">
                         </div>
                     </div>
                 </div>
-
-                <div class="explode-section">
-                    <div>
-                        <div class="explode-hint">
-                            <span>Click the model — explode the enclosure</span>
-                            <button class="explode-toggle" id="pemToggleBtn" aria-pressed="false">Explode view</button>
-                        </div>
-                        <div class="explode-stage" id="pemStage" data-state="assembled" role="button" tabindex="0" aria-label="Toggle exploded view of the Personal Exposure Monitor">
-                            <img class="explode-layer base" src="assets/image/explode/pem-assembled.webp" alt="Personal Exposure Monitor, assembled" draggable="false">
-                            <img class="explode-layer part" data-part="battery" style="--w:20.375%;--asl:48.237%;--ast:37.917%;--exl:57.312%;--ext:31.583%; transition-delay:0ms;" src="assets/image/explode/pem-part-battery.webp" alt="" draggable="false">
-                            <img class="explode-layer part" data-part="bottom_shell" style="--w:38.75%;--asl:31.488%;--ast:32.817%;--exl:37.812%;--ext:28.583%; transition-delay:60ms;" src="assets/image/explode/pem-part-bottom_shell.webp" alt="" draggable="false">
-                            <img class="explode-layer part" data-part="screws" style="--w:9.125%;--asl:44.212%;--ast:35.275%;--exl:47.5%;--ext:8.083%; transition-delay:120ms;" src="assets/image/explode/pem-part-screws.webp" alt="" draggable="false">
-                            <img class="explode-layer part" data-part="sensor" style="--w:17.5%;--asl:33.181%;--ast:34.067%;--exl:26.25%;--ext:38.5%; transition-delay:180ms;" src="assets/image/explode/pem-part-sensor.webp" alt="" draggable="false">
-                            <img class="explode-layer part" data-part="pcb" style="--w:19.125%;--asl:46.594%;--ast:40.975%;--exl:43.25%;--ext:43.333%; transition-delay:240ms;" src="assets/image/explode/pem-part-pcb.webp" alt="" draggable="false">
-                            <img class="explode-layer part" data-part="buttons" style="--w:6.438%;--asl:60.938%;--ast:59.008%;--exl:62.813%;--ext:45%; transition-delay:300ms;" src="assets/image/explode/pem-part-buttons.webp" alt="" draggable="false">
-                            <img class="explode-layer part" data-part="top_shell" style="--w:38.75%;--asl:29.019%;--ast:34.292%;--exl:18.438%;--ext:41.417%; transition-delay:360ms;" src="assets/image/explode/pem-part-top_shell.webp" alt="" draggable="false">
-                        </div>
-                        <noscript><img src="assets/image/explode/pem-exploded.webp" alt="Personal Exposure Monitor, exploded view" style="width:100%;border-radius:14px;margin-top:10px;"></noscript>
+                <div>
+                    <p class="p-desc">A pocket-sized monitor for personal exposure studies, built around a Sensirion SCD30 NDIR CO₂ sensor with a sunlight-readable e-paper display. The two-part shell keeps the sensor's airflow path short, closes with screws into heat-set inserts, and was explored in seven colourways.</p>
+                    <dl class="spec">
+                        <div><dt>Sensing</dt><dd>CO₂ (Sensirion SCD30, NDIR), temperature, humidity</dd></div>
+                        <div><dt>Display</dt><dd>Low-power e-paper, readable outdoors</dd></div>
+                        <div><dt>Enclosure</dt><dd>Two-part printed shell, screwed into heat-set inserts</dd></div>
+                        <div><dt>CMF</dt><dd>7 colourways, from signature black/red to sage and navy</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Enclosure design</span><span class="tag">Embedded electronics</span><span class="tag">E-paper UI</span><span class="tag">CMF</span>
                     </div>
-                    <ol class="explode-legend" id="pemLegend">
-                        <li data-part="screws"><button type="button"><span class="n">01</span><span class="t">M2×20 screws</span><span class="s">Into heat-set inserts</span></button></li>
-                        <li data-part="battery"><button type="button"><span class="n">02</span><span class="t">2500&nbsp;mAh Li-Po</span><span class="s">Sits in the bottom tray</span></button></li>
-                        <li data-part="pcb"><button type="button"><span class="n">03</span><span class="t">E-paper board + DS3231</span><span class="s">ESP32-S3, 1.54&Prime; e-paper, RTC clock</span></button></li>
-                        <li data-part="buttons"><button type="button"><span class="n">04</span><span class="t">Printed buttons</span><span class="s">PWR and BOOT</span></button></li>
-                        <li data-part="bottom_shell"><button type="button"><span class="n">05</span><span class="t">Bottom part</span><span class="s">Battery tray, closes the shell</span></button></li>
-                        <li data-part="sensor"><button type="button"><span class="n">06</span><span class="t">Sensirion SEN6x</span><span class="s">PM, CO2, T, RH, VOC, NOx</span></button></li>
-                        <li data-part="top_shell"><button type="button"><span class="n">07</span><span class="t">Top part</span><span class="s">Display window, sensor inlet</span></button></li>
-                    </ol>
                 </div>
+            </div>
+            <div class="strip" data-group="scd30">
+                <figure><button class="thumb" data-full="assets/image/design/scd30_macro_display.webp"><img loading="lazy" src="assets/image/design/scd30_macro_display.webp" alt="E-paper display close-up"></button><figcaption>E-paper display</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/scd30_detail_ports.webp"><img loading="lazy" src="assets/image/design/scd30_detail_ports.webp" alt="Ports and buttons detail"></button><figcaption>Ports &amp; buttons</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/scd30_knolling.webp"><img loading="lazy" src="assets/image/design/scd30_knolling.webp" alt="Knolling of every part"></button><figcaption>Every part, laid out</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/scd30_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/scd30_lineup_colourways.webp" alt="Colourway line-up"></button><figcaption>Colourway line-up</figcaption></figure>
+            </div>
+        </section>
 
-                <div class="detail-grid cols-3">
-                    <figure>
-                        <img src="assets/image/pem_front.jpg" alt="PEM front view">
-                        <figcaption>Front</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/pem_display.jpg" alt="PEM e-paper display close-up">
-                        <figcaption>E-paper display close-up</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/pem_side.jpg" alt="PEM side view with buttons">
-                        <figcaption>Side &amp; buttons</figcaption>
-                    </figure>
+        <!-- ============ 02 PEM SEN6x ============ -->
+        <section class="card product reveal" id="pem-sen6x">
+            <div class="p-head"><span class="p-num">02</span><span class="label">Wearable sensing · handheld</span></div>
+            <h2 class="section-title">Personal Exposure Monitor — SEN6x e-paper edition</h2>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist">
+                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
+                        <button role="tab" aria-selected="false" data-tab="cw">Finishes</button>
+                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
+                    </div>
+                    <div class="frame">
+                        <div class="panel on" data-panel="anim" style="background:#fff">
+                            <video muted loop playsinline preload="none" poster="assets/image/design/eink_poster.webp" data-src="assets/video/eink_explode.mp4" aria-label="Animated exploded view of the SEN6x exposure monitor"></video>
+                            <button class="vid-ctrl" type="button">Pause</button>
+                        </div>
+                        <div class="panel" data-panel="cw">
+                            <div class="cw-stack">
+                                <img class="on" data-lazy="assets/image/design/eink_matte_black.webp" alt="SEN6x monitor, matte black">
+                                <img data-lazy="assets/image/design/eink_gloss_white.webp" alt="SEN6x monitor, gloss white">
+                                <img data-lazy="assets/image/design/eink_softtouch_graphite.webp" alt="SEN6x monitor, soft-touch graphite">
+                                <img data-lazy="assets/image/design/eink_textured_sand.webp" alt="SEN6x monitor, textured sand">
+                                <img data-lazy="assets/image/design/eink_anodized_blue.webp" alt="SEN6x monitor, anodised blue">
+                                <img data-lazy="assets/image/design/eink_gloss_sage.webp" alt="SEN6x monitor, gloss sage">
+                            </div>
+                            <div class="swatches">
+                                <button aria-pressed="true" title="Matte black" style="background:#141414"></button>
+                                <button aria-pressed="false" title="Gloss white" style="background:#f3f3f1"></button>
+                                <button aria-pressed="false" title="Soft-touch graphite" style="background:#46474b"></button>
+                                <button aria-pressed="false" title="Textured sand" style="background:#cdbfa5"></button>
+                                <button aria-pressed="false" title="Anodised blue" style="background:#1c2d57"></button>
+                                <button aria-pressed="false" title="Gloss sage" style="background:#94ac94"></button>
+                                <span class="cw-name">Matte black</span>
+                            </div>
+                        </div>
+                        <div class="panel" data-panel="exp">
+                            <img data-lazy="assets/image/design/eink_exploded.webp" alt="SEN6x monitor, exploded view">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="p-desc">The next generation of the handheld monitor: one Sensirion SEN6x module measures particulate matter, CO₂, temperature, humidity, VOC and NOx, shown on an e-paper display with a DS3231 real-time clock for accurate timestamps. Two colour-coded buttons sit beside the SD-card slot, and the shell was studied in six surface finishes, from matte and soft-touch to gloss, textured and anodised.</p>
+                    <dl class="spec">
+                        <div><dt>Sensing</dt><dd>Sensirion SEN6x: PM, CO₂, T, RH, VOC, NOx</dd></div>
+                        <div><dt>Electronics</dt><dd>E-paper board, DS3231 RTC, SD logging, 2000 mAh Li-Po</dd></div>
+                        <div><dt>Enclosure</dt><dd>Screwed two-part shell, colour-coded buttons</dd></div>
+                        <div><dt>CMF</dt><dd>6 finishes: matte, gloss, soft-touch, textured, anodised</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Multi-pollutant sensing</span><span class="tag">Surface finishes</span><span class="tag">Data logging</span><span class="tag">Design for assembly</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-title">Take it apart</h3>
+            <p class="sub-lead">Click the model or a part name to see how the monitor goes together.</p>
+            <div class="explode-section">
+                <div>
+                    <div class="explode-hint">
+                        <span>Interactive teardown</span>
+                        <button class="explode-toggle" id="pemToggleBtn" aria-pressed="false">Explode view</button>
+                    </div>
+                    <div class="explode-stage" id="pemStage" data-state="assembled" role="button" tabindex="0" aria-label="Toggle exploded view of the Personal Exposure Monitor">
+                        <img class="explode-layer base" src="assets/image/explode/pem-assembled.webp" alt="Personal Exposure Monitor, assembled" draggable="false" loading="lazy">
+                        <img class="explode-layer part" data-part="battery" style="--w:20.375%;--asl:48.237%;--ast:37.917%;--exl:57.312%;--ext:31.583%; transition-delay:0ms;" src="assets/image/explode/pem-part-battery.webp" alt="" draggable="false" loading="lazy">
+                        <img class="explode-layer part" data-part="bottom_shell" style="--w:38.75%;--asl:31.488%;--ast:32.817%;--exl:37.812%;--ext:28.583%; transition-delay:60ms;" src="assets/image/explode/pem-part-bottom_shell.webp" alt="" draggable="false" loading="lazy">
+                        <img class="explode-layer part" data-part="screws" style="--w:9.125%;--asl:44.212%;--ast:35.275%;--exl:47.5%;--ext:8.083%; transition-delay:120ms;" src="assets/image/explode/pem-part-screws.webp" alt="" draggable="false" loading="lazy">
+                        <img class="explode-layer part" data-part="sensor" style="--w:17.5%;--asl:33.181%;--ast:34.067%;--exl:26.25%;--ext:38.5%; transition-delay:180ms;" src="assets/image/explode/pem-part-sensor.webp" alt="" draggable="false" loading="lazy">
+                        <img class="explode-layer part" data-part="pcb" style="--w:19.125%;--asl:46.594%;--ast:40.975%;--exl:43.25%;--ext:43.333%; transition-delay:240ms;" src="assets/image/explode/pem-part-pcb.webp" alt="" draggable="false" loading="lazy">
+                        <img class="explode-layer part" data-part="buttons" style="--w:6.438%;--asl:60.938%;--ast:59.008%;--exl:62.813%;--ext:45%; transition-delay:300ms;" src="assets/image/explode/pem-part-buttons.webp" alt="" draggable="false" loading="lazy">
+                        <img class="explode-layer part" data-part="top_shell" style="--w:38.75%;--asl:29.019%;--ast:34.292%;--exl:18.438%;--ext:41.417%; transition-delay:360ms;" src="assets/image/explode/pem-part-top_shell.webp" alt="" draggable="false" loading="lazy">
+                    </div>
+                    <noscript><img src="assets/image/explode/pem-exploded.webp" alt="Personal Exposure Monitor, exploded view" style="width:100%;border-radius:10px;margin-top:10px;"></noscript>
+                </div>
+                <ol class="explode-legend" id="pemLegend">
+                    <li data-part="screws"><button type="button"><span class="n">01</span><span class="t">M2×20 screws</span><span class="s">Into heat-set inserts</span></button></li>
+                    <li data-part="battery"><button type="button"><span class="n">02</span><span class="t">Li-Po battery</span><span class="s">Sits in the bottom tray</span></button></li>
+                    <li data-part="pcb"><button type="button"><span class="n">03</span><span class="t">E-paper board + DS3231</span><span class="s">ESP32-S3, e-paper, RTC clock</span></button></li>
+                    <li data-part="buttons"><button type="button"><span class="n">04</span><span class="t">Printed buttons</span><span class="s">PWR and BOOT</span></button></li>
+                    <li data-part="bottom_shell"><button type="button"><span class="n">05</span><span class="t">Bottom part</span><span class="s">Battery tray, closes the shell</span></button></li>
+                    <li data-part="sensor"><button type="button"><span class="n">06</span><span class="t">Sensirion SEN6x</span><span class="s">PM, CO₂, T, RH, VOC, NOx</span></button></li>
+                    <li data-part="top_shell"><button type="button"><span class="n">07</span><span class="t">Top part</span><span class="s">Display window, sensor inlet</span></button></li>
+                </ol>
+            </div>
+
+            <div class="strip" data-group="eink">
+                <figure><button class="thumb" data-full="assets/image/design/eink_macro_display.webp"><img loading="lazy" src="assets/image/design/eink_macro_display.webp" alt="E-paper readout close-up"></button><figcaption>E-paper readout</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/eink_detail_ports.webp"><img loading="lazy" src="assets/image/design/eink_detail_ports.webp" alt="Colour-coded buttons beside the SD slot"></button><figcaption>Colour-coded buttons &amp; SD slot</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/eink_finish_textured_sand.webp"><img loading="lazy" src="assets/image/design/eink_finish_textured_sand.webp" alt="Textured sand finish close-up"></button><figcaption>Textured finish close-up</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/eink_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/eink_lineup_colourways.webp" alt="Finish line-up"></button><figcaption>Finish line-up</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ============ 03 XIAO OLED SEN66 ============ -->
+        <section class="card product reveal" id="xiao-oled">
+            <div class="p-head"><span class="p-num">03</span><span class="label">Compact sensing · desk &amp; carry</span></div>
+            <h2 class="section-title">XIAO OLED Air Monitor — SEN66</h2>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist">
+                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
+                        <button role="tab" aria-selected="false" data-tab="cw">Colourways</button>
+                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
+                    </div>
+                    <div class="frame">
+                        <div class="panel on" data-panel="anim" style="background:#fff">
+                            <video muted loop playsinline preload="none" poster="assets/image/design/xiao_poster.webp" data-src="assets/video/xiao_explode.mp4" aria-label="Animated exploded view of the XIAO OLED monitor"></video>
+                            <button class="vid-ctrl" type="button">Pause</button>
+                        </div>
+                        <div class="panel" data-panel="cw">
+                            <div class="cw-stack">
+                                <img class="on" data-lazy="assets/image/design/xiao_onyx.webp" alt="XIAO OLED monitor, onyx">
+                                <img data-lazy="assets/image/design/xiao_arctic.webp" alt="XIAO OLED monitor, arctic">
+                                <img data-lazy="assets/image/design/xiao_sage.webp" alt="XIAO OLED monitor, sage">
+                                <img data-lazy="assets/image/design/xiao_ember.webp" alt="XIAO OLED monitor, ember">
+                            </div>
+                            <div class="swatches">
+                                <button aria-pressed="true" title="Onyx" style="background:#151515"></button>
+                                <button aria-pressed="false" title="Arctic" style="background:#efefed"></button>
+                                <button aria-pressed="false" title="Sage" style="background:#a4b9a4"></button>
+                                <button aria-pressed="false" title="Ember" style="background:#e3946b"></button>
+                                <span class="cw-name">Onyx</span>
+                            </div>
+                        </div>
+                        <div class="panel" data-panel="exp">
+                            <img data-lazy="assets/image/design/xiao_exploded.webp" alt="XIAO OLED monitor, exploded view">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="p-desc">A minimal open-frame monitor that puts a Sensirion SEN66 multi-pollutant sensor, a Seeed Studio XIAO microcontroller, an OLED readout, a DS3231 clock and a 2000 mAh cell into the smallest practical package. The skeleton chassis holds every part in place without a full shell, which keeps it light, easy to service and quick to print.</p>
+                    <dl class="spec">
+                        <div><dt>Sensing</dt><dd>Sensirion SEN66: PM, CO₂, T, RH, VOC, NOx</dd></div>
+                        <div><dt>Electronics</dt><dd>Seeed Studio XIAO, OLED display, DS3231 RTC, 2000 mAh Li-Po</dd></div>
+                        <div><dt>Enclosure</dt><dd>Open skeleton frame, tool-light assembly</dd></div>
+                        <div><dt>CMF</dt><dd>4 colourways</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Miniaturisation</span><span class="tag">Design for service</span><span class="tag">OLED UI</span><span class="tag">XIAO</span>
+                    </div>
+                </div>
+            </div>
+            <div class="strip" data-group="xiao">
+                <figure><button class="thumb" data-full="assets/image/design/xiao_macro_display.webp"><img loading="lazy" src="assets/image/design/xiao_macro_display.webp" alt="OLED display close-up"></button><figcaption>OLED readout</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/xiao_detail_ports.webp"><img loading="lazy" src="assets/image/design/xiao_detail_ports.webp" alt="Ports detail"></button><figcaption>Ports detail</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/xiao_knolling.webp"><img loading="lazy" src="assets/image/design/xiao_knolling.webp" alt="Knolling of every part"></button><figcaption>Every part, laid out</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/xiao_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/xiao_lineup_colourways.webp" alt="Colourway line-up"></button><figcaption>Colourway line-up</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ============ 04 Air purifier ============ -->
+        <section class="card product reveal" id="air-purifier">
+            <div class="p-head"><span class="p-num">04</span><span class="label">Open hardware · home</span></div>
+            <h2 class="section-title">Open-Source Smart Air Purifier</h2>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist">
+                        <button role="tab" aria-selected="true" data-tab="anim">Animation</button>
+                        <button role="tab" aria-selected="false" data-tab="cw">Finishes</button>
+                        <button role="tab" aria-selected="false" data-tab="exp">Exploded</button>
+                    </div>
+                    <div class="frame">
+                        <div class="panel on" data-panel="anim" style="background:#fff">
+                            <video muted loop playsinline preload="none" poster="assets/image/design/ap_poster.webp" data-src="assets/video/ap_explode.mp4" aria-label="Animated exploded view of the air purifier"></video>
+                            <button class="vid-ctrl" type="button">Pause</button>
+                        </div>
+                        <div class="panel" data-panel="cw">
+                            <div class="cw-stack">
+                                <img class="on" data-lazy="assets/image/design/ap_arctic.webp" alt="Air purifier, arctic white with blue filter">
+                                <img data-lazy="assets/image/design/ap_charcoal.webp" alt="Air purifier, soft-touch charcoal">
+                                <img data-lazy="assets/image/design/ap_sage.webp" alt="Air purifier, sage">
+                                <img data-lazy="assets/image/design/ap_terracotta.webp" alt="Air purifier, textured terracotta">
+                                <img data-lazy="assets/image/design/ap_aluminium.webp" alt="Air purifier, brushed aluminium">
+                                <img data-lazy="assets/image/design/ap_ocean.webp" alt="Air purifier, ocean blue">
+                            </div>
+                            <div class="swatches">
+                                <button aria-pressed="true" title="Arctic" style="background:linear-gradient(135deg,#f1f1ef 50%,#4f7fb0 50%)"></button>
+                                <button aria-pressed="false" title="Charcoal" style="background:#2a2a2a"></button>
+                                <button aria-pressed="false" title="Sage" style="background:linear-gradient(135deg,#9cb49c 50%,#e6e6e3 50%)"></button>
+                                <button aria-pressed="false" title="Terracotta" style="background:linear-gradient(135deg,#a9533a 50%,#e4dcc9 50%)"></button>
+                                <button aria-pressed="false" title="Brushed aluminium" style="background:linear-gradient(135deg,#c2c3c6 50%,#4f7fb0 50%)"></button>
+                                <button aria-pressed="false" title="Ocean" style="background:linear-gradient(135deg,#2f4a80 50%,#e6e6e3 50%)"></button>
+                                <span class="cw-name">Arctic</span>
+                            </div>
+                        </div>
+                        <div class="panel" data-panel="exp">
+                            <img data-lazy="assets/image/design/ap_exploded.webp" alt="Air purifier, exploded view: top cover, fan, electronics, body and HEPA cartridge">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="p-desc">A low-cost, open-source purifier built around a standard HEPA cartridge, a 120&nbsp;mm fan and simple microcontroller electronics. The top cap carries a honeycomb exhaust grille and an OLED that shows PM<sub>2.5</sub>, temperature, humidity and fan speed. It doubles as a teaching tool: participants in hands-on community workshops build, wire and calibrate their own units.</p>
+                    <dl class="spec">
+                        <div><dt>Airflow</dt><dd>Radial intake through the HEPA cartridge, 120 mm fan, top exhaust</dd></div>
+                        <div><dt>Interface</dt><dd>OLED readout: PM<sub>2.5</sub>, T, RH, fan speed</dd></div>
+                        <div><dt>Build</dt><dd>Standard parts, fully reproducible, open documentation</dd></div>
+                        <div><dt>CMF</dt><dd>6 finishes, incl. soft-touch, textured and brushed metal</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Open-source hardware</span><span class="tag">Airflow design</span><span class="tag">Community workshops</span><span class="tag">CMF</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-title">In use</h3>
+            <div class="strip cols-3" data-group="ap-scenes">
+                <figure><button class="thumb" data-full="assets/image/design/ap_scene_living.webp"><img loading="lazy" src="assets/image/design/ap_scene_living.webp" alt="Purifier beside a sofa in a sunlit living room"></button><figcaption>Living room</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/ap_scene_office.webp"><img loading="lazy" src="assets/image/design/ap_scene_office.webp" alt="Purifier in a home office"></button><figcaption>Home office</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/ap_scene_bedroom.webp"><img loading="lazy" src="assets/image/design/ap_scene_bedroom.webp" alt="Purifier in a bedroom at night with the OLED glowing"></button><figcaption>Bedroom at night</figcaption></figure>
+            </div>
+            <div class="strip" data-group="ap">
+                <figure><button class="thumb" data-full="assets/image/design/ap_macro_display.webp"><img loading="lazy" src="assets/image/design/ap_macro_display.webp" alt="OLED readout and honeycomb grille close-up"></button><figcaption>OLED &amp; honeycomb grille</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/ap_top.webp"><img loading="lazy" src="assets/image/design/ap_top.webp" alt="Top view of the cap"></button><figcaption>Top cap</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/ap_knolling.webp"><img loading="lazy" src="assets/image/design/ap_knolling.webp" alt="Knolling of every part"></button><figcaption>Every part, laid out</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/ap_lineup.webp"><img loading="lazy" src="assets/image/design/ap_lineup.webp" alt="Finish line-up"></button><figcaption>Finish line-up</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ============ 05 Outdoor monitor ============ -->
+        <section class="card product reveal" id="outdoor">
+            <div class="p-head"><span class="p-num">05</span><span class="label">Sensor networks · outdoor</span></div>
+            <h2 class="section-title">Low-Cost PM<sub>2.5</sub> Outdoor Monitor</h2>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist">
+                        <button role="tab" aria-selected="true" data-tab="a">Unit</button>
+                        <button role="tab" aria-selected="false" data-tab="b">Inside</button>
+                        <button role="tab" aria-selected="false" data-tab="c">Deployed</button>
+                    </div>
+                    <div class="frame white">
+                        <div class="panel on" data-panel="a"><img src="assets/image/design/od_box.webp" alt="Outdoor PM2.5 monitor in its weatherproof enclosure with the black sensor vent" loading="lazy"></div>
+                        <div class="panel" data-panel="b"><img data-lazy="assets/image/design/od_open.webp" alt="Outdoor monitor opened, showing the PCB, PM sensor and the vent with the external sensor board"></div>
+                        <div class="panel" data-panel="c"><img data-lazy="assets/image/design/od_pole.webp" alt="Outdoor monitor installed on a pole with a solar panel"></div>
+                    </div>
+                </div>
+                <div>
+                    <p class="p-desc">A weatherproof outdoor PM<sub>2.5</sub> node, deployed for over four years as the core platform for evaluating low-cost sensor performance across India's diverse climates. It is built into a standard weatherproof enclosure with external mounting ears, with a black vent shroud added later to protect the sensor inlet from rain and direct sun while keeping air moving. The design scales from a single unit to pole-mounted, multi-node arrays.</p>
+                    <dl class="spec">
+                        <div><dt>Enclosure</dt><dd>138 × 98 × 68 mm weatherproof box, external mounting ears</dd></div>
+                        <div><dt>Sensor inlet</dt><dd>Add-on black vent shroud with an external sensor board</dd></div>
+                        <div><dt>Deployment</dt><dd>Pole-mounted; 4+ years continuous operation</dd></div>
+                        <div><dt>Use</dt><dd>Low-cost sensor evaluation against reference monitors</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Weatherproofing</span><span class="tag">PCB design</span><span class="tag">Sensor networks</span><span class="tag">Field deployment</span>
+                    </div>
+                </div>
+            </div>
+            <div class="strip cols-3" data-group="outdoor">
+                <figure><button class="thumb contain white" data-full="assets/image/design/od_pole.webp"><img loading="lazy" src="assets/image/design/od_pole.webp" alt="Pole installation with solar panel"></button><figcaption>Pole installation</figcaption></figure>
+                <figure><button class="thumb contain white" data-full="assets/image/design/od_pole_close.webp"><img loading="lazy" src="assets/image/design/od_pole_close.webp" alt="Close-up of the unit on the pole, vent facing down"></button><figcaption>Vent faces down</figcaption></figure>
+                <figure><button class="thumb contain white" data-full="assets/image/design/od_pole_under.webp"><img loading="lazy" src="assets/image/design/od_pole_under.webp" alt="View from below the pole installation"></button><figcaption>From below</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ============ 06 Vyoman V1.4 ============ -->
+        <section class="card product reveal" id="vyoman">
+            <div class="p-head"><span class="p-num">06</span><span class="label">Fixed installation · indoor</span></div>
+            <h2 class="section-title">Vyoman V1.4 — Wall-Mount Air Quality Monitor</h2>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist">
+                        <button role="tab" aria-selected="true" data-tab="a">Closed</button>
+                        <button role="tab" aria-selected="false" data-tab="b">Opened</button>
+                    </div>
+                    <div class="frame white">
+                        <div class="panel on" data-panel="a"><img src="assets/image/vyoman_toggle_closed.jpg" alt="Vyoman V1.4 wall-mount monitor, two units installed on a wall" loading="lazy"></div>
+                        <div class="panel" data-panel="b"><img data-lazy="assets/image/vyoman_toggle_exploded.jpg" alt="Vyoman V1.4 enclosure opened, showing the ESP32 board, SEN6x sensor and battery"></div>
+                    </div>
+                </div>
+                <div>
+                    <p class="p-desc">An updated, wall-mountable version of the personal exposure monitor, with a rugged matte-black enclosure and an orange accent latch for quick access to the electronics. Designed for fixed indoor installations in classrooms, offices and homes, alongside the portable handheld units.</p>
+                    <dl class="spec">
+                        <div><dt>Sensing</dt><dd>Shared sensor stack with the handheld monitor</dd></div>
+                        <div><dt>Enclosure</dt><dd>Wall-mount, matte black, tool-free accent latch</dd></div>
+                        <div><dt>Setting</dt><dd>Classrooms, offices and homes</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Indoor air quality</span><span class="tag">Wall-mount enclosure</span><span class="tag">E-paper display</span>
+                    </div>
+                </div>
+            </div>
+            <div class="strip cols-2" data-group="vyoman">
+                <figure><button class="thumb" data-full="assets/image/pemv2_detail1.jpg"><img loading="lazy" src="assets/image/pemv2_detail1.jpg" alt="Vyoman V1.4 single unit, top-down view"></button><figcaption>Top-down detail</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/pemv2_detail2.jpg"><img loading="lazy" src="assets/image/pemv2_detail2.jpg" alt="Vyoman V1.4 side panel and sensor inlet"></button><figcaption>Side panel &amp; sensor inlet</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ============ 07 ColorBox ============ -->
+        <section class="card product reveal" id="colorbox">
+            <div class="p-head"><span class="p-num">07</span><span class="label">Lab instrumentation</span></div>
+            <h2 class="section-title">ColorBox — Benchtop Sample Identifier</h2>
+            <div class="p-grid">
+                <div class="viewer" data-viewer>
+                    <div class="tabs" role="tablist">
+                        <button role="tab" aria-selected="true" data-tab="a">Closed</button>
+                        <button role="tab" aria-selected="false" data-tab="b">Opened</button>
+                    </div>
+                    <div class="frame white">
+                        <div class="panel on" data-panel="a"><img src="assets/image/colorbox_toggle_closed.jpg" alt="ColorBox benchtop instrument, closed housing" loading="lazy"></div>
+                        <div class="panel" data-panel="b"><img data-lazy="assets/image/colorbox_toggle_exploded.jpg" alt="ColorBox opened, showing Raspberry Pi, relay board and scanning head"></div>
+                    </div>
+                </div>
+                <div>
+                    <p class="p-desc">A benchtop colorimetric instrument that automates rapid visual classification of environmental samples. A scanning head rides on a precision linear rail above the sample bay, while the control electronics sit in a compact, ridge-top housing built for repeated lab-bench use.</p>
+                    <dl class="spec">
+                        <div><dt>Mechanism</dt><dd>Scanning head on a precision linear rail</dd></div>
+                        <div><dt>Electronics</dt><dd>Raspberry Pi controller with relay board</dd></div>
+                        <div><dt>Housing</dt><dd>Compact ridge-top benchtop enclosure</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Instrumentation</span><span class="tag">Optical sensing</span><span class="tag">Mechatronics</span><span class="tag">Lab automation</span>
+                    </div>
+                </div>
+            </div>
+            <div class="strip cols-3" data-group="colorbox">
+                <figure><button class="thumb contain white" data-full="assets/image/colorbox_detail1.jpg"><img loading="lazy" src="assets/image/colorbox_detail1.jpg" alt="ColorBox I/O and scanning head"></button><figcaption>I/O &amp; scanning head</figcaption></figure>
+                <figure><button class="thumb contain white" data-full="assets/image/colorbox_detail2.jpg"><img loading="lazy" src="assets/image/colorbox_detail2.jpg" alt="ColorBox linear rail mechanism"></button><figcaption>Linear rail mechanism</figcaption></figure>
+                <figure><button class="thumb contain white" data-full="assets/image/colorbox_detail3.jpg"><img loading="lazy" src="assets/image/colorbox_detail3.jpg" alt="ColorBox ridge-top housing"></button><figcaption>Ridge-top housing</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ============ 08 UAGV ============ -->
+        <section class="card product reveal" id="uagv">
+            <div class="p-head"><span class="p-num">08</span><span class="label">Mechatronics · M.Tech thesis</span></div>
+            <h2 class="section-title">Unmanned Autonomous Ground Vehicle</h2>
+            <div class="p-grid">
+                <div class="frame white"><div class="panel on"><img src="assets/image/uagv.png" alt="UAGV prototype with rocker-bogie suspension" loading="lazy"></div></div>
+                <div>
+                    <p class="p-desc">For my M.Tech thesis, a compact rocker-bogie U.A.G.V. built from aluminium and 3D-printed parts as a stable, all-terrain tracking platform, well suited to remote environmental monitoring and inspection tasks.</p>
+                    <dl class="spec">
+                        <div><dt>Suspension</dt><dd>Rocker-bogie, all-terrain</dd></div>
+                        <div><dt>Build</dt><dd>Aluminium frame with 3D-printed parts, CNC machining</dd></div>
+                    </dl>
+                    <div class="tags">
+                        <span class="tag">Mechanical system design</span><span class="tag">CNC machining</span><span class="tag">Robotics</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="project">
-            <div class="project-inner">
-                <div class="project-index">
-                    <span class="index-badge">02</span>
-                    <span class="index-label">Fixed Installation</span>
-                    <span class="rule"></span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-media">
-                        <div class="toggle-stage" data-state="closed" role="button" tabindex="0" aria-label="Toggle exploded view of the Vyoman V1.4">
-                            <img class="toggle-img closed-img" src="assets/image/vyoman_toggle_closed.jpg" alt="Vyoman V1.4 wall-mount air quality monitor, two units installed on a wall" draggable="false">
-                            <img class="toggle-img exploded-img" src="assets/image/vyoman_toggle_exploded.jpg" alt="Vyoman V1.4 enclosure opened, showing ESP32 board, SEN6x sensor and battery" draggable="false">
-                            <span class="toggle-pill">Click to explode</span>
-                        </div>
-                    </div>
-                    <div class="project-copy">
-                        <h3 class="project-title">Vyoman V1.4 — <em class="accent">Wall-Mount</em> Air Quality Monitor</h3>
-                        <div class="project-tags">
-                            <span class="tech-tag">Indoor Air Quality</span>
-                            <span class="tech-tag">Wall-Mount Enclosure</span>
-                            <span class="tech-tag">e-Paper Display</span>
-                            <span class="tech-tag">Product Design</span>
-                        </div>
-                        <p class="project-desc">An updated, wall-mountable version of the personal exposure monitor, built with a rugged matte-black enclosure and an orange accent latch for quick access to the electronics. Designed for fixed indoor installations — classrooms, offices, homes — alongside the portable handheld units.</p>
-                        <div class="feature-row">
-                            <div class="feature-chip"><span class="feature-dot"></span>Wall-mount enclosure</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Matte-black finish</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Shared sensor stack with PEM</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="detail-grid cols-2">
-                    <figure>
-                        <img src="assets/image/pemv2_detail1.jpg" alt="Vyoman V1.4 single unit, top-down view">
-                        <figcaption>Top-down detail</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/pemv2_detail2.jpg" alt="Vyoman V1.4 side panel and sensor inlet detail">
-                        <figcaption>Side panel &amp; sensor inlet</figcaption>
-                    </figure>
-                </div>
+        <!-- ============ CMF & render studies ============ -->
+        <section class="card studies reveal" id="studies">
+            <h2 class="section-title">CMF &amp; visualisation studies</h2>
+            <p class="p-desc" style="max-width:760px">The whole family rendered together to test colour, material and finish combinations under different surfaces and light: concrete, marble, terrazzo, travertine and linen; soft studio light, hard sun through leaves and windows, coloured gels and spotlights. All models, procedural materials and lighting were built in Blender and rendered with Cycles.</p>
+            <div class="studies-grid" data-group="studies">
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c06.webp"><img loading="lazy" src="assets/image/design/cmf_c06_th.webp" alt="Family on polished concrete in window light" width="760" height="507"></button><figcaption>Polished concrete, window light</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c18.webp"><img loading="lazy" src="assets/image/design/cmf_c18_th.webp" alt="Family on stone plinths under museum spotlights" width="760" height="950"></button><figcaption>Museum spotlights</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c04.webp"><img loading="lazy" src="assets/image/design/cmf_c04_th.webp" alt="Family on travertine with leaf shadows" width="760" height="507"></button><figcaption>Travertine, sun through leaves</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c02.webp"><img loading="lazy" src="assets/image/design/cmf_c02_th.webp" alt="All-black family on black acrylic" width="760" height="507"></button><figcaption>Noir, black acrylic</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c10.webp"><img loading="lazy" src="assets/image/design/cmf_c10_th.webp" alt="Flat lay on terrazzo" width="760" height="760"></button><figcaption>Flat lay, terrazzo</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c16.webp"><img loading="lazy" src="assets/image/design/cmf_c16_th.webp" alt="Metal finishes on marble" width="760" height="507"></button><figcaption>Metal finishes on marble</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c12.webp"><img loading="lazy" src="assets/image/design/cmf_c12_th.webp" alt="Blue and orange gel lighting" width="760" height="507"></button><figcaption>Dual colour gels</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c35.webp"><img loading="lazy" src="assets/image/design/cmf_c35_th.webp" alt="Handheld monitors in focus with shallow depth of field" width="760" height="507"></button><figcaption>Handhelds, shallow depth of field</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c09.webp"><img loading="lazy" src="assets/image/design/cmf_c09_th.webp" alt="Flat lay on linen in sun" width="760" height="760"></button><figcaption>Flat lay, linen and sun</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c27.webp"><img loading="lazy" src="assets/image/design/cmf_c27_th.webp" alt="Terracotta family on terrazzo plinths" width="760" height="507"></button><figcaption>Terracotta on terrazzo plinths</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c29.webp"><img loading="lazy" src="assets/image/design/cmf_c29_th.webp" alt="Dark products in warm window light" width="760" height="507"></button><figcaption>Dark finishes, warm window light</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c13.webp"><img loading="lazy" src="assets/image/design/cmf_c13_th.webp" alt="Golden hour on sand paper" width="760" height="507"></button><figcaption>Golden hour</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c03.webp"><img loading="lazy" src="assets/image/design/cmf_c03_th.webp" alt="Sage tone-on-tone" width="760" height="507"></button><figcaption>Sage tone-on-tone</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c08.webp"><img loading="lazy" src="assets/image/design/cmf_c08_th.webp" alt="Navy tone-on-tone" width="760" height="507"></button><figcaption>Navy tone-on-tone</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c22.webp"><img loading="lazy" src="assets/image/design/cmf_c22_th.webp" alt="Cream family with window shadows" width="760" height="507"></button><figcaption>Cream, window shadows</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/family_alt_dark.webp"><img loading="lazy" src="assets/image/design/family_alt_dark_th.webp" alt="Product family on a dark background" width="760" height="537"></button><figcaption>Family, dark key</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/cmf_c36.webp"><img loading="lazy" src="assets/image/design/cmf_c36_th.webp" alt="Screens seen from above on linen" width="760" height="507"></button><figcaption>Screens from above</figcaption></figure>
+                <figure><button class="thumb" data-full="assets/image/design/family_alt_light.webp"><img loading="lazy" src="assets/image/design/family_alt_light_th.webp" alt="Product family on a light background" width="760" height="537"></button><figcaption>Family, light key</figcaption></figure>
             </div>
         </section>
+    </div>
 
-        <section class="project">
-            <div class="project-inner">
-                <div class="project-index">
-                    <span class="index-badge">03</span>
-                    <span class="index-label">Sensor Networks</span>
-                    <span class="rule"></span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-media">
-                        <div class="toggle-stage" data-state="closed" role="button" tabindex="0" aria-label="Toggle exploded view of the Outdoor PM2.5 Monitor">
-                            <img class="toggle-img closed-img" src="assets/image/outdoor_toggle_closed.jpg" alt="Low-cost outdoor PM2.5 monitor, closed weatherproof enclosure on pole mount" draggable="false">
-                            <img class="toggle-img exploded-img" src="assets/image/outdoor_toggle_exploded.jpg" alt="Outdoor PM2.5 monitor opened, showing PCB and sensor modules inside the enclosure" draggable="false">
-                            <span class="toggle-pill">Click to explode</span>
-                        </div>
-                    </div>
-                    <div class="project-copy">
-                        <h3 class="project-title">Low-Cost PM<sub>2.5</sub> <em class="accent">Outdoor</em> Monitor</h3>
-                        <div class="project-tags">
-                            <span class="tech-tag">Weatherproofing</span>
-                            <span class="tech-tag">PCB Fabrication</span>
-                            <span class="tech-tag">Sensor Networks</span>
-                            <span class="tech-tag">Air Quality Monitoring</span>
-                        </div>
-                        <p class="project-desc">A weatherproof outdoor PM<sub>2.5</sub> node, deployed for over four years as the core platform for evaluating low-cost sensor performance across India's diverse climates. The design scales from a single standalone unit to a pole-mounted, multi-node array for city-wide air quality mapping.</p>
-                        <div class="feature-row">
-                            <div class="feature-chip"><span class="feature-dot"></span>4+ years deployed in the field</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Compact, ruggedized enclosure</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Scales to multi-node arrays</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="detail-grid single">
-                    <figure>
-                        <img src="assets/image/outdoor_monitor_pcb.jpg" alt="Outdoor monitor onboard sensor and control electronics">
-                        <figcaption>Onboard sensor &amp; control electronics</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
+    <footer class="site-footer">
+        <span>© 2026 Gulshan Kumar</span>
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+    </footer>
 
-        <section class="project">
-            <div class="project-inner">
-                <div class="project-index">
-                    <span class="index-badge">04</span>
-                    <span class="index-label">Open Hardware</span>
-                    <span class="rule"></span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-media">
-                        <div class="toggle-stage" data-state="closed" role="button" tabindex="0" aria-label="Toggle exploded view of the Open-Source Smart Air Purifier">
-                            <img class="toggle-img closed-img" src="assets/image/airpurifier_toggle_closed.jpg" alt="Open-source smart air purifier, assembled cylindrical housing" draggable="false">
-                            <img class="toggle-img exploded-img" src="assets/image/airpurifier_toggle_exploded.jpg" alt="Open-source smart air purifier, exploded view showing top cover, fan, electronics, middle body and HEPA cartridge" draggable="false">
-                            <span class="toggle-pill">Click to explode</span>
-                        </div>
-                    </div>
-                    <div class="project-copy">
-                        <h3 class="project-title">Open-Source Smart <em class="accent">Air Purifier</em></h3>
-                        <div class="project-tags">
-                            <span class="tech-tag">Product Design</span>
-                            <span class="tech-tag">Open-Source Hardware</span>
-                            <span class="tech-tag">Airflow Dynamics</span>
-                            <span class="tech-tag">Community Workshops</span>
-                        </div>
-                        <p class="project-desc">A low-cost, open-source air purifier built around a standard HEPA cartridge, a 120&nbsp;mm fan, and simple microcontroller-driven electronics. It doubles as a teaching tool — participants in hands-on community workshops build, wire, and calibrate their own units.</p>
-                        <div class="feature-row">
-                            <div class="feature-chip"><span class="feature-dot"></span>Standard HEPA cartridge</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Fully reproducible build</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Built in community workshops</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="detail-grid cols-3">
-                    <figure class="wide">
-                        <img src="assets/image/air_purifier_exploded.jpg" alt="Air purifier exploded view with component callouts">
-                        <figcaption>Exploded view — top cover, fan, electronics &amp; HEPA cartridge</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/air_purifier_internals.jpg" alt="Air purifier internals">
-                        <figcaption>Internals — fan, driver &amp; sensor deck</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/air_purifier_top.jpg" alt="Air purifier top view">
-                        <figcaption>Top cover — hex grille &amp; OLED window</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/air_purifier_cap.jpg" alt="Air purifier cap detail">
-                        <figcaption>Cap detail</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section class="project">
-            <div class="project-inner">
-                <div class="project-index">
-                    <span class="index-badge">05</span>
-                    <span class="index-label">Lab Instrumentation</span>
-                    <span class="rule"></span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-media">
-                        <div class="toggle-stage" data-state="closed" role="button" tabindex="0" aria-label="Toggle exploded view of the ColorBox">
-                            <img class="toggle-img closed-img" src="assets/image/colorbox_toggle_closed.jpg" alt="ColorBox benchtop colorimetric sample identifier, closed housing" draggable="false">
-                            <img class="toggle-img exploded-img" src="assets/image/colorbox_toggle_exploded.jpg" alt="ColorBox opened, showing Raspberry Pi, relay board and scanning head inside the acrylic case" draggable="false">
-                            <span class="toggle-pill">Click to explode</span>
-                        </div>
-                    </div>
-                    <div class="project-copy">
-                        <h3 class="project-title">ColorBox — Benchtop <em class="accent">Sample</em> Identifier</h3>
-                        <div class="project-tags">
-                            <span class="tech-tag">Instrumentation</span>
-                            <span class="tech-tag">Optical Sensing</span>
-                            <span class="tech-tag">Mechatronics</span>
-                            <span class="tech-tag">Lab Automation</span>
-                        </div>
-                        <p class="project-desc">A benchtop colorimetric instrument developed to automate rapid visual classification of environmental samples. A scanning head rides on a precision linear rail above the sample bay, while the control electronics sit in a compact, ridge-top housing built for repeated lab-bench use.</p>
-                        <div class="feature-row">
-                            <div class="feature-chip"><span class="feature-dot"></span>Automated sample scanning</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Precision linear rail</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Compact benchtop footprint</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="detail-grid cols-3">
-                    <figure>
-                        <img src="assets/image/colorbox_detail1.jpg" alt="ColorBox I/O connector and scanning head detail">
-                        <figcaption>I/O &amp; scanning head</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/colorbox_detail2.jpg" alt="ColorBox linear rail mechanism detail">
-                        <figcaption>Linear rail mechanism</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/image/colorbox_detail3.jpg" alt="ColorBox ridge-top housing detail">
-                        <figcaption>Ridge-top housing</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section class="project">
-            <div class="project-inner">
-                <div class="project-index">
-                    <span class="index-badge">06</span>
-                    <span class="index-label">Mechatronics</span>
-                    <span class="rule"></span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-media">
-                        <img src="assets/image/uagv.png" alt="UAGV Prototype" class="project-hero">
-                    </div>
-                    <div class="project-copy">
-                        <h3 class="project-title">Unmanned <em class="accent">Autonomous</em> Ground Vehicle</h3>
-                        <div class="project-tags">
-                            <span class="tech-tag">Mechatronics</span>
-                            <span class="tech-tag">Mechanical System Design</span>
-                            <span class="tech-tag">CNC Machining</span>
-                            <span class="tech-tag">Robotics</span>
-                        </div>
-                        <p class="project-desc">For my M.Tech thesis, a compact rocker-bogie U.A.G.V. built from aluminium and 3D-printed parts as a stable, all-terrain tracking platform, well suited to remote environmental monitoring and inspection tasks.</p>
-                        <div class="feature-row">
-                            <div class="feature-chip"><span class="feature-dot"></span>Rocker-bogie suspension</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>Aluminium &amp; 3D-printed build</div>
-                            <div class="feature-chip"><span class="feature-dot"></span>All-terrain tracking</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="lb-btn lb-close" type="button" aria-label="Close">×</button>
+        <button class="lb-btn lb-prev" type="button" aria-label="Previous image">‹</button>
+        <img alt="">
+        <button class="lb-btn lb-next" type="button" aria-label="Next image">›</button>
+        <div class="lb-cap"></div>
+    </div>
 
     <script>
+    (function () {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var header = document.querySelector('.site-header');
+        function setHdr() { document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px'); }
+        setHdr(); window.addEventListener('resize', setHdr);
+
+        function loadLazy(root) {
+            Array.prototype.forEach.call(root.querySelectorAll('img[data-lazy]'), function (img) {
+                img.src = img.getAttribute('data-lazy'); img.removeAttribute('data-lazy');
+            });
+        }
+
+        /* ---- scroll reveal ---- */
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && !reduce) {
+            var ro = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            Array.prototype.forEach.call(reveals, function (el) { ro.observe(el); });
+        } else {
+            Array.prototype.forEach.call(reveals, function (el) { el.classList.add('in'); });
+        }
+
+        /* ---- viewers: tabs, colourway swatches, videos ---- */
+        var videos = [];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-viewer]'), function (v) {
+            var tabs = v.querySelectorAll('.tabs button');
+            var panels = v.querySelectorAll('.panel');
+            var video = v.querySelector('video');
+            Array.prototype.forEach.call(tabs, function (t) {
+                t.addEventListener('click', function () {
+                    var key = t.getAttribute('data-tab');
+                    Array.prototype.forEach.call(tabs, function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+                    Array.prototype.forEach.call(panels, function (p) {
+                        var on = p.getAttribute('data-panel') === key;
+                        p.classList.toggle('on', on);
+                        if (on) loadLazy(p);
+                    });
+                    if (video) { if (key === 'anim' && video.dataset.wanted !== 'no') safePlay(video); else video.pause(); }
+                });
+            });
+            var sw = v.querySelector('.swatches');
+            if (sw) {
+                var imgs = v.querySelectorAll('.cw-stack img');
+                var name = sw.querySelector('.cw-name');
+                Array.prototype.forEach.call(sw.querySelectorAll('button'), function (b, i) {
+                    b.setAttribute('aria-label', b.title);
+                    b.addEventListener('click', function () {
+                        Array.prototype.forEach.call(sw.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+                        Array.prototype.forEach.call(imgs, function (im, j) { im.classList.toggle('on', j === i); });
+                        if (name) name.textContent = b.title;
+                    });
+                    b.addEventListener('mouseenter', function () { loadLazy(v.querySelector('.cw-stack')); }, { once: true });
+                });
+            }
+            if (video) {
+                videos.push(video);
+                var ctrl = video.parentNode.querySelector('.vid-ctrl');
+                if (ctrl) ctrl.addEventListener('click', function () {
+                    if (video.paused) { video.dataset.wanted = 'yes'; safePlay(video); } else { video.dataset.wanted = 'no'; video.pause(); }
+                });
+                video.addEventListener('play', function () { if (ctrl) ctrl.textContent = 'Pause'; });
+                video.addEventListener('pause', function () { if (ctrl) ctrl.textContent = 'Play'; });
+            }
+        });
+        function safePlay(video) {
+            if (!video.src && video.dataset.src) { video.src = video.dataset.src; }
+            var p = video.play(); if (p && p.catch) p.catch(function () {});
+        }
+        if ('IntersectionObserver' in window) {
+            var vo = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    var vid = e.target, panelOn = vid.closest('.panel').classList.contains('on');
+                    if (e.isIntersecting && panelOn && !reduce && vid.dataset.wanted !== 'no') safePlay(vid);
+                    else if (!e.isIntersecting) vid.pause();
+                });
+            }, { threshold: 0.35 });
+            videos.forEach(function (v) { vo.observe(v); });
+        }
+        if (reduce) videos.forEach(function (v) { var c = v.parentNode.querySelector('.vid-ctrl'); if (c) c.textContent = 'Play'; });
+
+        /* ---- sticky index highlight ---- */
+        var links = document.querySelectorAll('.index-bar a');
+        var map = {};
+        Array.prototype.forEach.call(links, function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    Array.prototype.forEach.call(links, function (a) { a.classList.remove('on'); });
+                    var a = map[e.target.id];
+                    if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+        }
+
+        /* ---- lightbox ---- */
+        var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap');
+        var group = [], idx = 0, lastFocus = null;
+        function show(i) {
+            idx = (i + group.length) % group.length;
+            var b = group[idx], im = b.querySelector('img'), fig = b.closest('figure');
+            lbImg.src = b.getAttribute('data-full'); lbImg.alt = im ? im.alt : '';
+            var cap = fig && fig.querySelector('figcaption');
+            lbCap.textContent = (cap ? cap.textContent : '') + (group.length > 1 ? '  ·  ' + (idx + 1) + ' / ' + group.length : '');
+        }
+        function open(b) {
+            var g = b.closest('[data-group]');
+            group = Array.prototype.slice.call((g || document).querySelectorAll('[data-full]'));
+            lastFocus = b; show(group.indexOf(b)); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+            lb.querySelector('.lb-close').focus();
+        }
+        function close() { lb.classList.remove('open'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+        Array.prototype.forEach.call(document.querySelectorAll('[data-full]'), function (b) {
+            b.addEventListener('click', function () { open(b); });
+        });
+        lb.querySelector('.lb-close').addEventListener('click', close);
+        lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+        lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft') show(idx - 1);
+            else if (e.key === 'ArrowRight') show(idx + 1);
+        });
+    })();
+
+    /* ---- PEM interactive teardown ---- */
     (function () {
         var stage = document.getElementById('pemStage');
         var toggleBtn = document.getElementById('pemToggleBtn');
         var legend = document.getElementById('pemLegend');
         if (!stage || !toggleBtn || !legend) return;
-
         var parts = Array.prototype.slice.call(stage.querySelectorAll('.part'));
         var legendItems = Array.prototype.slice.call(legend.querySelectorAll('li'));
-
         function setExploded(on) {
             stage.dataset.state = on ? 'exploded' : 'assembled';
             toggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
             toggleBtn.textContent = on ? 'Assemble view' : 'Explode view';
             if (!on) setFocus(null);
         }
-
-        function toggleExploded() {
-            setExploded(stage.dataset.state !== 'exploded');
-        }
-
+        function toggleExploded() { setExploded(stage.dataset.state !== 'exploded'); }
         function setFocus(name) {
             parts.forEach(function (p) {
                 var match = p.dataset.part === name;
                 p.classList.toggle('is-focus', !!name && match);
                 p.classList.toggle('is-dim', !!name && !match);
             });
-            legendItems.forEach(function (li) {
-                li.classList.toggle('is-active', !!name && li.dataset.part === name);
-            });
+            legendItems.forEach(function (li) { li.classList.toggle('is-active', !!name && li.dataset.part === name); });
         }
-
         stage.addEventListener('click', toggleExploded);
-        stage.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExploded(); }
-        });
-        toggleBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            toggleExploded();
-        });
-
+        stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExploded(); } });
+        toggleBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleExploded(); });
         legendItems.forEach(function (li) {
-            var name = li.dataset.part;
-            var btn = li.querySelector('button');
-            btn.addEventListener('mouseenter', function () {
-                if (stage.dataset.state !== 'exploded') setExploded(true);
-                setFocus(name);
-            });
+            var name = li.dataset.part, btn = li.querySelector('button');
+            function focusPart() { if (stage.dataset.state !== 'exploded') setExploded(true); setFocus(name); }
+            btn.addEventListener('mouseenter', focusPart);
             btn.addEventListener('mouseleave', function () { setFocus(null); });
-            btn.addEventListener('click', function () {
-                if (stage.dataset.state !== 'exploded') setExploded(true);
-                setFocus(name);
-            });
-            btn.addEventListener('focus', function () {
-                if (stage.dataset.state !== 'exploded') setExploded(true);
-                setFocus(name);
-            });
+            btn.addEventListener('click', focusPart);
+            btn.addEventListener('focus', focusPart);
         });
-
         parts.forEach(function (p) {
-            p.addEventListener('click', function (e) {
-                e.stopPropagation();
-                setFocus(p.classList.contains('is-focus') ? null : p.dataset.part);
-            });
-        });
-    })();
-
-    // Simple closed/exploded image toggles (products without a full per-part CAD breakdown)
-    (function () {
-        var stages = Array.prototype.slice.call(document.querySelectorAll('.toggle-stage'));
-        stages.forEach(function (stage) {
-            var pill = stage.querySelector('.toggle-pill');
-            function toggle() {
-                var exploded = stage.dataset.state === 'exploded';
-                stage.dataset.state = exploded ? 'closed' : 'exploded';
-                if (pill) pill.textContent = exploded ? 'Click to explode' : 'Click to close';
-            }
-            stage.addEventListener('click', toggle);
-            stage.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-            });
+            p.addEventListener('click', function (e) { e.stopPropagation(); setFocus(p.classList.contains('is-focus') ? null : p.dataset.part); });
         });
     })();
     </script>
