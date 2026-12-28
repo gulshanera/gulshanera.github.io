@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gulshan Kumar | Product Design</title>
-    <meta name="description" content="Product design portfolio of Gulshan Kumar: air-quality instruments designed end to end, with 4K renders, colourways, exploded views and field deployment.">
-    <link rel="preload" as="image" href="assets/image/design/family_hero.webp" imagesrcset="assets/image/design/family_hero_sm.webp 1200w, assets/image/design/family_hero.webp 2400w" imagesizes="(max-width: 1200px) 100vw, 1160px">
+    <meta name="description" content="Product design portfolio of Gulshan Kumar: a family of air-quality measurement instruments, with 4K renders, colourways, exploded views, an interactive teardown and field deployment.">
+    <link rel="preload" as="image" href="assets/image/design/v2/family_cover.webp" imagesrcset="assets/image/design/v2/family_cover_sm.webp 1200w, assets/image/design/v2/family_cover.webp 2400w" imagesizes="(max-width: 1200px) 100vw, 1160px">
     <style>
         /* ---------- Base (same tokens and type as the homepage) ---------- */
         :root {
@@ -378,6 +378,48 @@
             .swatches { bottom: 6px; gap: 6px; padding: 4px 8px; }
             .swatches button { width: 16px; height: 16px; }
         }
+
+        /* ---------- scroll-driven teardown ---------- */
+        .xs { --accent: var(--primary-color); position: relative; height: 240vh; margin-top: 36px; border-top: 1px solid var(--border-color); }
+        .xs__sticky { position: sticky; top: var(--xs-top, 0px); height: calc(100vh - var(--xs-top, 0px)); display: grid;
+                      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 1fr); gap: 32px; align-items: center; }
+        .xs__stagewrap { position: relative; height: min(86%, 760px); display: flex; align-items: center; justify-content: center; }
+        .xs__stage { position: relative; height: 100%; max-width: 100%; }
+        .xs__canvas { display: block; width: 100%; height: 100%; }
+        .xs__tag { position: absolute; transform: translate(10px, -50%); white-space: nowrap; font-size: 12px; font-weight: 600;
+                   color: var(--accent); opacity: var(--tag, 0); pointer-events: none; transition: opacity .2s; }
+        .xs__tag::before { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+        .xs__tag.left { transform: translate(calc(-100% - 10px), -50%); }
+        .xs__tag.left::before { display: none; }
+        .xs__tag.left::after { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--accent); vertical-align: middle; margin-left: 6px; }
+        .xs.is-focus .xs__tag { opacity: calc(var(--tag, 0) * .25); }
+        .xs.is-focus .xs__tag.is-on { opacity: 1; font-weight: 700; }
+        .xs__eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+        .xs__title { margin: 6px 0 4px; font-size: 22px; }
+        .xs__hint { margin: 0 0 16px; color: var(--text-muted); font-size: 14px; }
+        .xs__list { list-style: none; margin: 0; padding: 0; }
+        .xs__list button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 32px 1fr; width: 100%; padding: 9px 10px;
+                           border-radius: 8px; cursor: pointer; opacity: .45; transition: opacity .25s, background .2s; }
+        .xs__list button.is-out { opacity: 1; }
+        .xs__list button:hover, .xs__list button:focus-visible { background: #f4f1f1; opacity: 1; }
+        .xs__num { color: var(--accent); font-weight: 700; font-size: 13px; grid-row: span 2; }
+        .xs__name { font-weight: 600; font-size: 14px; }
+        .xs__desc { font-size: 12px; color: #777; }
+        .xs__bar { height: 2px; background: #eee; margin-top: 18px; border-radius: 2px; overflow: hidden; }
+        .xs__bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
+        @media (max-width: 760px) {
+            .xs { height: 260vh; }
+            .xs__sticky { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; padding: 8px 0; }
+            .xs__stagewrap { height: 100%; min-height: 0; }
+            .xs__list { display: grid; grid-template-columns: 1fr 1fr; }
+            .xs__list button { padding: 6px 8px; }
+            .xs__desc, .xs__hint { display: none; }
+            .xs__title { font-size: 18px; margin: 2px 0 6px; }
+            .xs__tag { font-size: 10px; }
+            .xs__tag::before { width: 10px; margin-right: 4px; }
+            .xs__tag.left::after { width: 10px; margin-left: 4px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .xs { height: auto; } .xs__sticky { position: static; height: auto; padding: 32px 0; } .xs__stagewrap { height: 70vh; } }
     </style>
 </head>
 <body>
@@ -398,22 +440,22 @@
             <div class="hero-text">
                 <div>
                     <span class="label">Product Design Portfolio · 2019–2026</span>
-                    <h1>Hardware for measuring and cleaning <span>the air we breathe</span>.</h1>
+                    <h1>Design-led solutions for clean air and <span>real-world problems</span>.</h1>
                 </div>
-                <p class="hero-lead">A family of air-quality instruments I designed end to end — from field research and enclosure CAD to electronics, colour-material-finish studies, photoreal visualisation and multi-year field deployment.</p>
+                <p class="hero-lead">Products for health and wellness, each built around one real need. Every design follows the same process: understand the user, explore ideas, design the solution, prototype, test and refine.</p>
             </div>
             <div class="hero-media">
-                <img src="assets/image/design/family_hero.webp"
-                     srcset="assets/image/design/family_hero_sm.webp 1200w, assets/image/design/family_hero.webp 2400w"
+                <img src="assets/image/design/v2/family_cover.webp"
+                     srcset="assets/image/design/v2/family_cover_sm.webp 1200w, assets/image/design/v2/family_cover.webp 2400w"
                      sizes="(max-width: 1200px) 100vw, 1160px"
                      width="2400" height="1697"
-                     alt="Five products from the portfolio together: the open-source air purifier with handheld and desktop air-quality monitors and the ColorBox instrument">
+                     alt="The family of air-quality instruments: smart air purifier, outdoor PM2.5 monitor, ColorBox and four personal monitors">
             </div>
             <div class="stat-row">
-                <div class="stat"><b>9</b><span>hardware products, concept to prototype</span></div>
-                <div class="stat"><b>100+</b><span>4K product renders, CMF &amp; scene studies</span></div>
-                <div class="stat"><b>4+ yrs</b><span>continuous outdoor field deployment</span></div>
-                <div class="stat"><b>Open source</b><span>air purifier, rebuilt in community workshops</span></div>
+                <div class="stat"><b>8</b><span>hardware products, taken from concept to working prototype</span></div>
+                <div class="stat"><b>100+</b><span>4K renders for CMF and scene studies</span></div>
+                <div class="stat"><b>4+ yrs</b><span>of product testing in real-world use</span></div>
+                <div class="stat"><b>Open source</b><span>solutions, shared freely to help the community</span></div>
             </div>
         </section>
     </div>
@@ -437,14 +479,14 @@
 
         <!-- ============ Process ============ -->
         <section class="card process reveal">
-            <h2 class="section-title">How I design</h2>
+            <h2 class="section-title">Design process</h2>
             <ol class="steps">
-                <li><span class="n">01</span><span class="t">Field research</span><span class="d">Exposure studies and sensor evaluation define what the device must survive.</span></li>
-                <li><span class="n">02</span><span class="t">Industrial design &amp; CAD</span><span class="d">Enclosures, airflow paths, mounting, inserts and serviceability.</span></li>
-                <li><span class="n">03</span><span class="t">Electronics &amp; firmware</span><span class="d">Custom PCBs, ESP32 / XIAO firmware, displays and power budgets.</span></li>
-                <li><span class="n">04</span><span class="t">CMF &amp; visualisation</span><span class="d">Colour, material and finish studies with photoreal renders and animation.</span></li>
-                <li><span class="n">05</span><span class="t">Prototyping</span><span class="d">3D printing, heat-set inserts, PCB assembly and iteration.</span></li>
-                <li><span class="n">06</span><span class="t">Field validation</span><span class="d">Long-term deployment against reference monitors.</span></li>
+                <li><span class="n">01</span><span class="t">Literature &amp; research</span></li>
+                <li><span class="n">02</span><span class="t">Electronics &amp; firmware</span></li>
+                <li><span class="n">03</span><span class="t">Product design &amp; CAD</span></li>
+                <li><span class="n">04</span><span class="t">Functional prototyping</span></li>
+                <li><span class="n">05</span><span class="t">Testing &amp; iteration</span></li>
+                <li><span class="n">06</span><span class="t">CMF &amp; visualisation</span></li>
             </ol>
         </section>
 
@@ -466,7 +508,7 @@
                             <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Mustard · charcoal" aria-pressed="false" style="background:#cf9a2c"></button><button type="button" title="Coral · cream" aria-pressed="false" style="background:#d6705e"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><span class="cw-name">Charcoal · orange</span></div>
                         </div>
                         <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/clip_front_display_white_orange.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor, screen-forward view"></div>
-                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/clip_exploded_charcoal_orange.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor, exploded view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/clip_exploded_teal_coral.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor, exploded view"></div>
                         <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/clip_knolling_charcoal_orange.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor, every part laid out"></div>
                     </div>
                 </div>
@@ -479,10 +521,10 @@
             <h3 class="sub-title">In context</h3>
             <div class="mosaic" data-group="pocket-clip-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/clip_wall_mounted_charcoal_orange_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_wall_mounted_charcoal_orange_white_orange.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Wall-mounted pair, plaster"></button><figcaption>Wall-mounted pair, plaster</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_desk_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_desk_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: On a walnut desk"></button><figcaption>On a walnut desk</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_pastel_float_teal_mustard_coral_white.webp"><img loading="lazy" src="assets/image/design/v2/clip_pastel_float_teal_mustard_coral_white_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_stripes_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_stripes_white_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Warm white on pinstripe"></button><figcaption>Warm white on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_dark_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_dark_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Charcoal, dark studio"></button><figcaption>Charcoal, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/clip_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/clip_lineup_colourways_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: All six colourways"></button><figcaption>All six colourways</figcaption></figure></div>
             <h3 class="sub-title">Engineering views</h3>
-            <div class="strip " data-group="pocket-clip-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_exploded_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_exploded_white_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_knolling_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_knolling_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_detail_display_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_detail_display_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Display close-up"></button><figcaption>Display close-up</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_detail_side_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_detail_side_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
+            <div class="strip " data-group="pocket-clip-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_exploded_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_exploded_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_knolling_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_knolling_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_detail_display_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_detail_display_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Display close-up"></button><figcaption>Display close-up</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/clip_detail_side_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_detail_side_charcoal_orange_th.webp" alt="Vyoman V1.4 — Clip-On &amp;amp; Wall-Mount Monitor: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
             <h3 class="sub-title">Second application: wall mount</h3>
             <p class="sub-lead">The same monitor, fixed to a wall in classrooms, offices and homes, with the orange latch giving tool-free access to the electronics.</p>
-            <div class="strip" data-group="pocket-clip-wall"><figure><button class="thumb" data-full="assets/image/vyoman_toggle_closed.jpg"><img loading="lazy" src="assets/image/vyoman_toggle_closed.jpg" alt="Two Vyoman V1.4 units mounted on a wall"></button><figcaption>Wall-mounted pair</figcaption></figure><figure><button class="thumb" data-full="assets/image/vyoman_toggle_exploded.jpg"><img loading="lazy" src="assets/image/vyoman_toggle_exploded.jpg" alt="Vyoman V1.4 opened, showing the ESP32 board, SEN6x sensor and battery"></button><figcaption>Opened for service</figcaption></figure><figure><button class="thumb" data-full="assets/image/pemv2_detail1.jpg"><img loading="lazy" src="assets/image/pemv2_detail1.jpg" alt="Vyoman V1.4 top-down detail"></button><figcaption>Top-down detail</figcaption></figure><figure><button class="thumb" data-full="assets/image/pemv2_detail2.jpg"><img loading="lazy" src="assets/image/pemv2_detail2.jpg" alt="Vyoman V1.4 side panel and sensor inlet"></button><figcaption>Side panel &amp; sensor inlet</figcaption></figure></div>
+            <div class="strip" data-group="pocket-clip-wall"><figure><button class="thumb" data-full="assets/image/vyoman_toggle_closed.jpg"><img loading="lazy" src="assets/image/vyoman_toggle_closed.jpg" alt="Two Vyoman V1.4 units mounted on a wall"></button><figcaption>Wall-mounted pair</figcaption></figure><figure><button class="thumb" data-full="assets/image/design/v2/clip_service_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/clip_service_charcoal_orange_th.webp" alt="Vyoman V1.4 opened for service: front shell and screws off, e-paper board, SEN6x sensor and battery in place"></button><figcaption>Opened for service</figcaption></figure><figure><button class="thumb" data-full="assets/image/pemv2_detail1.jpg"><img loading="lazy" src="assets/image/pemv2_detail1.jpg" alt="Vyoman V1.4 top-down detail"></button><figcaption>Top-down detail</figcaption></figure><figure><button class="thumb" data-full="assets/image/pemv2_detail2.jpg"><img loading="lazy" src="assets/image/pemv2_detail2.jpg" alt="Vyoman V1.4 side panel and sensor inlet"></button><figcaption>Side panel &amp; sensor inlet</figcaption></figure></div>
 
         </section>
 
@@ -504,7 +546,7 @@
                             <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Mustard · charcoal" aria-pressed="false" style="background:#cf9a2c"></button><button type="button" title="Coral · cream" aria-pressed="false" style="background:#d6705e"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><span class="cw-name">Charcoal · orange</span></div>
                         </div>
                         <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/eink_front_display_white_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition, screen-forward view"></div>
-                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/eink_exploded_white_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition, exploded view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/eink_exploded_teal_coral.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition, exploded view"></div>
                         <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/eink_knolling_charcoal_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition, every part laid out"></div>
                     </div>
                 </div>
@@ -514,6 +556,38 @@
                     <div class="tags"><span class="tag">Multi-pollutant sensing</span><span class="tag">Data logging</span><span class="tag">Design for assembly</span><span class="tag">CMF</span></div>
                 </div>
             </div>
+            <section class="xs" id="sen6x-explode" aria-label="Exploded view of the Personal Exposure Monitor, driven by scroll">
+                <div class="xs__sticky">
+                    <div class="xs__stagewrap">
+                        <div class="xs__stage" style="aspect-ratio:1000 / 1300">
+                            <canvas class="xs__canvas" width="1000" height="1300" role="img" aria-label="The monitor coming apart part by part as you scroll"></canvas>
+                            <span class="xs__tag" data-id="01">01 Screws</span>
+                            <span class="xs__tag" data-id="02">02 Battery</span>
+                            <span class="xs__tag" data-id="03">03 E-paper board</span>
+                            <span class="xs__tag" data-id="04">04 Buttons</span>
+                            <span class="xs__tag" data-id="05">05 Bottom part</span>
+                            <span class="xs__tag left" data-id="06">06 SEN6x</span>
+                            <span class="xs__tag" data-id="07">07 Top part</span>
+                        </div>
+                    </div>
+                    <div class="xs__side">
+                        <div class="xs__eyebrow">Interactive teardown</div>
+                        <h3 class="xs__title">Take it apart</h3>
+                        <p class="xs__hint">Scroll to see how the monitor goes together. Tap a part to jump to it.</p>
+                        <ul class="xs__list">
+                            <li><button type="button" data-id="01"><span class="xs__num">01</span><span class="xs__name">M2×20 screws</span><span class="xs__desc">Into heat-set inserts</span></button></li>
+                            <li><button type="button" data-id="02"><span class="xs__num">02</span><span class="xs__name">Li-Po battery</span><span class="xs__desc">Sits in the bottom tray</span></button></li>
+                            <li><button type="button" data-id="03"><span class="xs__num">03</span><span class="xs__name">E-paper board + DS3231</span><span class="xs__desc">ESP32-S3, e-paper, RTC clock</span></button></li>
+                            <li><button type="button" data-id="04"><span class="xs__num">04</span><span class="xs__name">Printed buttons</span><span class="xs__desc">PWR and BOOT</span></button></li>
+                            <li><button type="button" data-id="05"><span class="xs__num">05</span><span class="xs__name">Bottom part</span><span class="xs__desc">Battery tray, closes the shell</span></button></li>
+                            <li><button type="button" data-id="06"><span class="xs__num">06</span><span class="xs__name">Sensirion SEN6x</span><span class="xs__desc">PM, CO₂, T, RH, VOC, NOx</span></button></li>
+                            <li><button type="button" data-id="07"><span class="xs__num">07</span><span class="xs__name">Top part</span><span class="xs__desc">Display window, sensor inlet</span></button></li>
+                        </ul>
+                        <div class="xs__bar"><i></i></div>
+                    </div>
+                </div>
+            </section>
+            <script type="application/json" id="xs-data">{"frames":60,"w":1000,"h":1300,"order":["07","03","06","04","02","01","05"],"start":0.04,"step":0.07,"span":0.4,"base":"assets/image/design/v2/td/td_","anchors":{"07":[[0.6575,0.5741,0.1346],[0.6575,0.5741,0.1346],[0.6575,0.5741,0.1346],[0.6575,0.5741,0.1346],[0.6575,0.5736,0.1346],[0.6575,0.572,0.1345],[0.6576,0.5686,0.1343],[0.6577,0.5627,0.134],[0.6579,0.5535,0.1334],[0.6582,0.5405,0.1327],[0.6587,0.5227,0.1316],[0.6592,0.4995,0.1303],[0.6599,0.47,0.1285],[0.6607,0.4334,0.1264],[0.6618,0.3885,0.1238],[0.6629,0.3407,0.121],[0.6639,0.3001,0.1186],[0.6647,0.2665,0.1166],[0.6653,0.2393,0.1151],[0.6658,0.2181,0.1138],[0.6662,0.2021,0.1129],[0.6664,0.1906,0.1122],[0.6666,0.1828,0.1118],[0.6667,0.1782,0.1115],[0.6668,0.1758,0.1113],[0.6668,0.175,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113],[0.6668,0.1748,0.1113]],"03":[[0.6196,0.5834,0.3401],[0.6196,0.5834,0.3401],[0.6196,0.5834,0.3401],[0.6196,0.5834,0.3401],[0.6196,0.5834,0.3401],[0.6196,0.5834,0.3401],[0.6196,0.5834,0.3401],[0.6196,0.5834,0.3401],[0.6196,0.5831,0.3401],[0.6196,0.582,0.34],[0.6197,0.5797,0.34],[0.6197,0.5756,0.3399],[0.6198,0.5691,0.3397],[0.62,0.5598,0.3394],[0.6202,0.5471,0.3391],[0.6205,0.5305,0.3387],[0.6209,0.5094,0.3381],[0.6213,0.4831,0.3374],[0.6219,0.4512,0.3366],[0.6225,0.416,0.3356],[0.623,0.3865,0.3348],[0.6234,0.3652,0.3341],[0.6238,0.348,0.3336],[0.624,0.3346,0.3332],[0.6243,0.3245,0.3329],[0.6244,0.3172,0.3326],[0.6245,0.3123,0.3325],[0.6246,0.3093,0.3324],[0.6246,0.3077,0.3323],[0.6246,0.3071,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323],[0.6246,0.307,0.3323]],"06":[[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5847,0.1807],[0.4453,0.5846,0.1807],[0.4453,0.584,0.1807],[0.4452,0.5826,0.1806],[0.4452,0.5802,0.1805],[0.4452,0.5764,0.1803],[0.4451,0.5708,0.18],[0.4451,0.5631,0.1796],[0.445,0.553,0.179],[0.4448,0.5401,0.1784],[0.4447,0.5242,0.1775],[0.4445,0.5047,0.1765],[0.4443,0.4826,0.1753],[0.4441,0.4635,0.1743],[0.444,0.4476,0.1735],[0.4439,0.4348,0.1728],[0.4438,0.4248,0.1723],[0.4437,0.4171,0.1719],[0.4436,0.4115,0.1716],[0.4436,0.4077,0.1714],[0.4436,0.4054,0.1712],[0.4436,0.4041,0.1712],[0.4436,0.4036,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711],[0.4436,0.4035,0.1711]],"04":[[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5873,0.6202,0.5125],[0.5874,0.6201,0.5126],[0.5877,0.6195,0.5129],[0.5886,0.6181,0.5137],[0.5901,0.6155,0.5152],[0.5926,0.6113,0.5177],[0.5963,0.6051,0.5213],[0.6014,0.5966,0.5263],[0.6081,0.5854,0.5328],[0.6167,0.5709,0.5413],[0.6275,0.5528,0.5519],[0.6407,0.5305,0.5649],[0.6562,0.5045,0.5801],[0.6701,0.4811,0.5938],[0.6817,0.4617,0.6051],[0.6911,0.4458,0.6144],[0.6986,0.4333,0.6218],[0.7043,0.4236,0.6274],[0.7085,0.4166,0.6315],[0.7114,0.4117,0.6344],[0.7133,0.4086,0.6362],[0.7143,0.4069,0.6372],[0.7147,0.4062,0.6376],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377],[0.7148,0.406,0.6377]],"02":[[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6526,0.3139],[0.6227,0.6523,0.3139],[0.6228,0.6515,0.3139],[0.6228,0.6502,0.3138],[0.6228,0.6479,0.3138],[0.6229,0.6446,0.3137],[0.623,0.64,0.3135],[0.6231,0.6339,0.3133],[0.6232,0.6261,0.3131],[0.6234,0.6163,0.3128],[0.6236,0.6044,0.3124],[0.6239,0.5903,0.312],[0.6241,0.5774,0.3116],[0.6243,0.5667,0.3112],[0.6244,0.5581,0.311],[0.6246,0.5512,0.3108],[0.6247,0.5459,0.3106],[0.6247,0.542,0.3105],[0.6248,0.5394,0.3104],[0.6248,0.5376,0.3103],[0.6248,0.5367,0.3103],[0.6248,0.5362,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103],[0.6248,0.5361,0.3103]],"01":[[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6223,0.2838],[0.4558,0.6224,0.2838],[0.4558,0.6227,0.2838],[0.4558,0.6235,0.2839],[0.4558,0.625,0.2839],[0.4558,0.6277,0.284],[0.4559,0.6315,0.2841],[0.4559,0.637,0.2843],[0.456,0.6442,0.2846],[0.456,0.6534,0.2849],[0.4561,0.6649,0.2854],[0.4562,0.6789,0.2859],[0.4564,0.6954,0.2865],[0.4565,0.711,0.2871],[0.4566,0.7237,0.2875],[0.4567,0.7341,0.2879],[0.4567,0.7423,0.2882],[0.4568,0.7486,0.2884],[0.4568,0.7532,0.2886],[0.4568,0.7564,0.2887],[0.4569,0.7585,0.2888],[0.4569,0.7597,0.2888],[0.4569,0.7603,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889],[0.4569,0.7605,0.2889]],"05":[[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359],[0.657,0.6215,0.1359]]}}</script>
             <h3 class="sub-title">In context</h3>
             <div class="mosaic" data-group="pem-sen6x-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/eink_wall_mounted_charcoal_orange_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_wall_mounted_charcoal_orange_white_orange.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Wall-mounted pair, plaster"></button><figcaption>Wall-mounted pair, plaster</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_desk_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_desk_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: On a walnut desk"></button><figcaption>On a walnut desk</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_pastel_float_teal_mustard_coral_white.webp"><img loading="lazy" src="assets/image/design/v2/eink_pastel_float_teal_mustard_coral_white_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_stripes_white_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_stripes_white_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Warm white on pinstripe"></button><figcaption>Warm white on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_dark_charcoal_orange.webp"><img loading="lazy" src="assets/image/design/v2/eink_dark_charcoal_orange_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: Charcoal, dark studio"></button><figcaption>Charcoal, dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/eink_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/eink_lineup_colourways_th.webp" alt="Personal Exposure Monitor — SEN6x e-paper edition: All six colourways"></button><figcaption>All six colourways</figcaption></figure></div>
             <h3 class="sub-title">Engineering views</h3>
@@ -538,7 +612,7 @@
                             <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Mustard · charcoal" aria-pressed="false" style="background:#cf9a2c"></button><button type="button" title="Coral · cream" aria-pressed="false" style="background:#d6705e"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><span class="cw-name">Charcoal · orange</span></div>
                         </div>
                         <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/scd30_front_display_white_orange.webp" alt="Personal Exposure Monitor — CO₂ edition, screen-forward view"></div>
-                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/scd30_exploded_white_orange.webp" alt="Personal Exposure Monitor — CO₂ edition, exploded view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/scd30_exploded_teal_coral.webp" alt="Personal Exposure Monitor — CO₂ edition, exploded view"></div>
                         <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/scd30_knolling_charcoal_orange.webp" alt="Personal Exposure Monitor — CO₂ edition, every part laid out"></div>
                     </div>
                 </div>
@@ -572,7 +646,7 @@
                             <div class="swatches"><button type="button" title="Charcoal · orange" aria-pressed="true" style="background:#2c2c2e"></button><button type="button" title="Warm white · orange" aria-pressed="false" style="background:#dedbd4"></button><button type="button" title="Teal · coral" aria-pressed="false" style="background:#3f8d7f"></button><button type="button" title="Sage · cream" aria-pressed="false" style="background:#93a88d"></button><button type="button" title="Gloss navy · orange" aria-pressed="false" style="background:#1f386a"></button><button type="button" title="Graphite metal" aria-pressed="false" style="background:#46474b"></button><span class="cw-name">Charcoal · orange</span></div>
                         </div>
                         <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/xiao_front_display_white_orange.webp" alt="XIAO OLED Air Monitor — SEN66, screen-forward view"></div>
-                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/xiao_exploded_white_orange.webp" alt="XIAO OLED Air Monitor — SEN66, exploded view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/xiao_exploded_teal_coral.webp" alt="XIAO OLED Air Monitor — SEN66, exploded view"></div>
                         <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/xiao_knolling_charcoal_orange.webp" alt="XIAO OLED Air Monitor — SEN66, every part laid out"></div>
                     </div>
                 </div>
@@ -606,7 +680,7 @@
                             <div class="swatches"><button type="button" title="Arctic" aria-pressed="true" style="background:#e1dfda"></button><button type="button" title="Charcoal" aria-pressed="false" style="background:#3a3b3e"></button><button type="button" title="Sage" aria-pressed="false" style="background:#a8baa2"></button><button type="button" title="Terracotta" aria-pressed="false" style="background:#c2694a"></button><button type="button" title="Brushed aluminium" aria-pressed="false" style="background:#b9bcc1"></button><button type="button" title="Ocean" aria-pressed="false" style="background:#2b4978"></button><span class="cw-name">Arctic</span></div>
                         </div>
                         <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/ap_front_display_ap_charcoal.webp" alt="Open-Source Smart Air Purifier, screen-forward view"></div>
-                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/ap_exploded_ap_arctic.webp" alt="Open-Source Smart Air Purifier, exploded view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/ap_exploded_ap_terracotta.webp" alt="Open-Source Smart Air Purifier, exploded view"></div>
                         <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/ap_knolling_ap_charcoal.webp" alt="Open-Source Smart Air Purifier, every part laid out"></div>
                     </div>
                 </div>
@@ -672,31 +746,24 @@
                             <button class="vid-ctrl" type="button">Pause</button>
                         </div>
                         <div class="panel" data-panel="cw">
-                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/cb_hero_cb_lab.webp" alt="ColorBox — Benchtop Sample Identifier in Lab white · charcoal" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/cb_hero_cb_charcoal.webp" alt="ColorBox — Benchtop Sample Identifier in Charcoal · orange" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/cb_hero_cb_sage.webp" alt="ColorBox — Benchtop Sample Identifier in Sage · cream" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/cb_hero_cb_navy.webp" alt="ColorBox — Benchtop Sample Identifier in Gloss navy · white" width="1800" height="1350"></div>
-                            <div class="swatches"><button type="button" title="Lab white · charcoal" aria-pressed="true" style="background:#dedbd4"></button><button type="button" title="Charcoal · orange" aria-pressed="false" style="background:#2c2c2e"></button><button type="button" title="Sage · cream" aria-pressed="false" style="background:#93a88d"></button><button type="button" title="Gloss navy · white" aria-pressed="false" style="background:#1f386a"></button><span class="cw-name">Lab white · charcoal</span></div>
+                            <div class="cw-stack"><img class="on" src="assets/image/design/v2/cb_hero_cb_clear.webp" alt="ColorBox — Benchtop Sample Identifier in Clear acrylic · black" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/cb_hero_cb_smoke.webp" alt="ColorBox — Benchtop Sample Identifier in Smoked acrylic · black" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/cb_hero_cb_frost.webp" alt="ColorBox — Benchtop Sample Identifier in Frosted acrylic · graphite" width="1800" height="1350"><img class="" data-lazy="assets/image/design/v2/cb_hero_cb_blue.webp" alt="ColorBox — Benchtop Sample Identifier in Blue-tint acrylic · black" width="1800" height="1350"></div>
+                            <div class="swatches"><button type="button" title="Clear acrylic · black" aria-pressed="true" style="background:linear-gradient(135deg,#e8eef0 0 50%,#1c1c1e 50%)"></button><button type="button" title="Smoked acrylic · black" aria-pressed="false" style="background:linear-gradient(135deg,#6b6c70 0 50%,#1c1c1e 50%)"></button><button type="button" title="Frosted acrylic · graphite" aria-pressed="false" style="background:linear-gradient(135deg,#d3d6d7 0 50%,#3a3b3f 50%)"></button><button type="button" title="Blue-tint acrylic · black" aria-pressed="false" style="background:linear-gradient(135deg,#9fbcdc 0 50%,#1c1c1e 50%)"></button><span class="cw-name">Clear acrylic · black</span></div>
                         </div>
-                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/cb_front_display_cb_charcoal.webp" alt="ColorBox — Benchtop Sample Identifier, screen-forward view"></div>
-                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/cb_exploded_cb_lab.webp" alt="ColorBox — Benchtop Sample Identifier, exploded view"></div>
-                        <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/cb_knolling_cb_charcoal.webp" alt="ColorBox — Benchtop Sample Identifier, every part laid out"></div>
+                        <div class="panel" data-panel="scr"><img data-lazy="assets/image/design/v2/cb_front_display_cb_smoke.webp" alt="ColorBox — Benchtop Sample Identifier, screen-forward view"></div>
+                        <div class="panel" data-panel="exp"><img data-lazy="assets/image/design/v2/cb_exploded_cb_clear.webp" alt="ColorBox — Benchtop Sample Identifier, exploded view"></div>
+                        <div class="panel" data-panel="kn"><img data-lazy="assets/image/design/v2/cb_knolling_cb_clear.webp" alt="ColorBox — Benchtop Sample Identifier, every part laid out"></div>
                     </div>
                 </div>
                 <div>
-                    <p class="p-desc">A benchtop colorimetric instrument that automates rapid visual classification of environmental samples. A camera head on a stiff arm looks down on the sample bay under controlled light, while a Raspberry Pi 5 and a relay board inside the low, ribbed housing run the lighting, capture and classification. Built for repeated lab-bench use, with every board reachable by lifting the lid.</p>
-                    <dl class="spec"><div><dt>Imaging</dt><dd>Sony IMX708 camera module on an arm above the sample bay, two ambient light sensors</dd></div><div><dt>Electronics</dt><dd>Raspberry Pi 5 controller with an 8-channel relay board</dd></div><div><dt>Housing</dt><dd>Low ribbed benchtop enclosure, lift-off lid, open side ports</dd></div><div><dt>CMF</dt><dd>4 colourways for lab and studio settings</dd></div></dl>
+                    <p class="p-desc">A benchtop colorimetric instrument that automates rapid visual classification of environmental samples. A camera head on a stiff arm looks down on the sample bay under controlled light, while a Raspberry Pi 5 and a relay board under the ribbed acrylic lid run the lighting, capture and classification. The clear lid keeps every board visible on the bench and lifts off for service.</p>
+                    <dl class="spec"><div><dt>Imaging</dt><dd>Sony IMX708 camera module on an arm above the sample bay, two ambient light sensors</dd></div><div><dt>Electronics</dt><dd>Raspberry Pi 5 controller with an 8-channel relay board</dd></div><div><dt>Housing</dt><dd>Ribbed acrylic lift-off lid on a low black base, open side ports</dd></div><div><dt>CMF</dt><dd>4 acrylic lid finishes: clear, smoked, frosted, blue tint</dd></div></dl>
                     <div class="tags"><span class="tag">Instrumentation</span><span class="tag">Optical sensing</span><span class="tag">Mechatronics</span><span class="tag">Lab automation</span></div>
                 </div>
             </div>
             <h3 class="sub-title">In context</h3>
-            <div class="mosaic" data-group="colorbox-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/cb_pair_cb_charcoal_cb_lab.webp"><img loading="lazy" src="assets/image/design/v2/cb_pair_cb_charcoal_cb_lab.webp" alt="ColorBox — Benchtop Sample Identifier: Charcoal and lab white"></button><figcaption>Charcoal and lab white</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_desk_cb_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/cb_desk_cb_charcoal_th.webp" alt="ColorBox — Benchtop Sample Identifier: On a walnut bench"></button><figcaption>On a walnut bench</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_pastel_float_cb_cb_cb.webp"><img loading="lazy" src="assets/image/design/v2/cb_pastel_float_cb_cb_cb_th.webp" alt="ColorBox — Benchtop Sample Identifier: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_stripes_cb_lab.webp"><img loading="lazy" src="assets/image/design/v2/cb_stripes_cb_lab_th.webp" alt="ColorBox — Benchtop Sample Identifier: Lab white on pinstripe"></button><figcaption>Lab white on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_dark_cb_lab.webp"><img loading="lazy" src="assets/image/design/v2/cb_dark_cb_lab_th.webp" alt="ColorBox — Benchtop Sample Identifier: Dark studio"></button><figcaption>Dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/cb_lineup_colourways_th.webp" alt="ColorBox — Benchtop Sample Identifier: All four colourways"></button><figcaption>All four colourways</figcaption></figure></div>
+            <div class="mosaic" data-group="colorbox-scenes"><figure class="big"><button class="thumb" data-full="assets/image/design/v2/cb_pair_cb_clear_cb_smoke.webp"><img loading="lazy" src="assets/image/design/v2/cb_pair_cb_clear_cb_smoke.webp" alt="ColorBox — Benchtop Sample Identifier: Clear and smoked acrylic"></button><figcaption>Clear and smoked acrylic</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_desk_cb_clear.webp"><img loading="lazy" src="assets/image/design/v2/cb_desk_cb_clear_th.webp" alt="ColorBox — Benchtop Sample Identifier: On a walnut bench"></button><figcaption>On a walnut bench</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_pastel_float_cb_cb_cb.webp"><img loading="lazy" src="assets/image/design/v2/cb_pastel_float_cb_cb_cb_th.webp" alt="ColorBox — Benchtop Sample Identifier: Colour story"></button><figcaption>Colour story</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_stripes_cb_smoke.webp"><img loading="lazy" src="assets/image/design/v2/cb_stripes_cb_smoke_th.webp" alt="ColorBox — Benchtop Sample Identifier: Smoked acrylic on pinstripe"></button><figcaption>Smoked acrylic on pinstripe</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_dark_cb_clear.webp"><img loading="lazy" src="assets/image/design/v2/cb_dark_cb_clear_th.webp" alt="ColorBox — Benchtop Sample Identifier: Dark studio"></button><figcaption>Dark studio</figcaption></figure><figure class=""><button class="thumb" data-full="assets/image/design/v2/cb_lineup_colourways.webp"><img loading="lazy" src="assets/image/design/v2/cb_lineup_colourways_th.webp" alt="ColorBox — Benchtop Sample Identifier: All four lid finishes"></button><figcaption>All four lid finishes</figcaption></figure></div>
             <h3 class="sub-title">Engineering views</h3>
-            <div class="strip cols-3" data-group="colorbox-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/cb_exploded_cb_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/cb_exploded_cb_charcoal_th.webp" alt="ColorBox — Benchtop Sample Identifier: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/cb_knolling_cb_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/cb_knolling_cb_charcoal_th.webp" alt="ColorBox — Benchtop Sample Identifier: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/cb_detail_side_cb_charcoal.webp"><img loading="lazy" src="assets/image/design/v2/cb_detail_side_cb_charcoal_th.webp" alt="ColorBox — Benchtop Sample Identifier: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
-            <h3 class="sub-title">Earlier concept renders</h3>
-            <div class="strip cols-3" data-group="colorbox-concept">
-                <figure><button class="thumb contain white" data-full="assets/image/colorbox_detail1.jpg"><img loading="lazy" src="assets/image/colorbox_detail1.jpg" alt="ColorBox I/O and scanning head"></button><figcaption>I/O &amp; scanning head</figcaption></figure>
-                <figure><button class="thumb contain white" data-full="assets/image/colorbox_detail2.jpg"><img loading="lazy" src="assets/image/colorbox_detail2.jpg" alt="ColorBox linear rail mechanism"></button><figcaption>Linear rail mechanism</figcaption></figure>
-                <figure><button class="thumb contain white" data-full="assets/image/colorbox_detail3.jpg"><img loading="lazy" src="assets/image/colorbox_detail3.jpg" alt="ColorBox ridge-top housing"></button><figcaption>Ridge-top housing</figcaption></figure>
-            </div>
-
+            <div class="strip cols-3" data-group="colorbox-eng"><figure><button class="thumb contain" data-full="assets/image/design/v2/cb_exploded_cb_smoke.webp"><img loading="lazy" src="assets/image/design/v2/cb_exploded_cb_smoke_th.webp" alt="ColorBox — Benchtop Sample Identifier: Exploded, second colourway"></button><figcaption>Exploded, second colourway</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/cb_knolling_cb_clear.webp"><img loading="lazy" src="assets/image/design/v2/cb_knolling_cb_clear_th.webp" alt="ColorBox — Benchtop Sample Identifier: Every part, laid out"></button><figcaption>Every part, laid out</figcaption></figure><figure><button class="thumb contain" data-full="assets/image/design/v2/cb_detail_side_cb_clear.webp"><img loading="lazy" src="assets/image/design/v2/cb_detail_side_cb_clear_th.webp" alt="ColorBox — Benchtop Sample Identifier: Ports, buttons and side detail"></button><figcaption>Ports, buttons and side detail</figcaption></figure></div>
         </section>
 
         <!-- ============ 08 UAGV ============ -->
@@ -706,7 +773,7 @@
             <div class="p-grid">
                 <div class="frame white"><div class="panel on"><img src="assets/image/uagv.png" alt="UAGV prototype with rocker-bogie suspension" loading="lazy"></div></div>
                 <div>
-                    <p class="p-desc">For my M.Tech thesis, a compact rocker-bogie U.A.G.V. built from aluminium and 3D-printed parts as a stable, all-terrain tracking platform, well suited to remote environmental monitoring and inspection tasks.</p>
+                    <p class="p-desc">Developed as an M.Tech thesis project, a compact rocker-bogie U.A.G.V. built from aluminium and 3D-printed parts as a stable, all-terrain tracking platform, well suited to remote environmental monitoring and inspection tasks.</p>
                     <dl class="spec">
                         <div><dt>Suspension</dt><dd>Rocker-bogie, all-terrain</dd></div>
                         <div><dt>Build</dt><dd>Aluminium frame with 3D-printed parts, CNC machining</dd></div>
@@ -727,7 +794,6 @@
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c18.webp"><img loading="lazy" src="assets/image/design/cmf_c18_th.webp" alt="Family on stone plinths under museum spotlights" width="760" height="950"></button><figcaption>Museum spotlights</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c04.webp"><img loading="lazy" src="assets/image/design/cmf_c04_th.webp" alt="Family on travertine with leaf shadows" width="760" height="507"></button><figcaption>Travertine, sun through leaves</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c02.webp"><img loading="lazy" src="assets/image/design/cmf_c02_th.webp" alt="All-black family on black acrylic" width="760" height="507"></button><figcaption>Noir, black acrylic</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/cmf_c10.webp"><img loading="lazy" src="assets/image/design/cmf_c10_th.webp" alt="Flat lay on terrazzo" width="760" height="760"></button><figcaption>Flat lay, terrazzo</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c16.webp"><img loading="lazy" src="assets/image/design/cmf_c16_th.webp" alt="Metal finishes on marble" width="760" height="507"></button><figcaption>Metal finishes on marble</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c12.webp"><img loading="lazy" src="assets/image/design/cmf_c12_th.webp" alt="Blue and orange gel lighting" width="760" height="507"></button><figcaption>Dual colour gels</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c09.webp"><img loading="lazy" src="assets/image/design/cmf_c09_th.webp" alt="Flat lay on linen in sun" width="760" height="760"></button><figcaption>Flat lay, linen and sun</figcaption></figure>
@@ -737,9 +803,7 @@
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c03.webp"><img loading="lazy" src="assets/image/design/cmf_c03_th.webp" alt="Sage tone-on-tone" width="760" height="507"></button><figcaption>Sage tone-on-tone</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c08.webp"><img loading="lazy" src="assets/image/design/cmf_c08_th.webp" alt="Navy tone-on-tone" width="760" height="507"></button><figcaption>Navy tone-on-tone</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c22.webp"><img loading="lazy" src="assets/image/design/cmf_c22_th.webp" alt="Cream family with window shadows" width="760" height="507"></button><figcaption>Cream, window shadows</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/family_alt_dark.webp"><img loading="lazy" src="assets/image/design/family_alt_dark_th.webp" alt="Product family on a dark background" width="760" height="537"></button><figcaption>Family, dark key</figcaption></figure>
                 <figure><button class="thumb" data-full="assets/image/design/cmf_c36.webp"><img loading="lazy" src="assets/image/design/cmf_c36_th.webp" alt="Screens seen from above on linen" width="760" height="507"></button><figcaption>Screens from above</figcaption></figure>
-                <figure><button class="thumb" data-full="assets/image/design/family_alt_light.webp"><img loading="lazy" src="assets/image/design/family_alt_light_th.webp" alt="Product family on a light background" width="760" height="537"></button><figcaption>Family, light key</figcaption></figure>
             </div>
         </section>
     </div>
@@ -895,6 +959,80 @@
         });
     })();
 
+
+    /* ---- scroll-driven teardown: pre-rendered frames scrubbed by scroll ---- */
+    (function () {
+        var root = document.getElementById('sen6x-explode'); if (!root) return;
+        var D = JSON.parse(document.getElementById('xs-data').textContent);
+        var cv = root.querySelector('.xs__canvas'), ctx = cv.getContext('2d'), bar = root.querySelector('.xs__bar');
+        var N = D.frames, imgs = [], started = false, cur = -1, shown = -1;
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+        function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function tval(id, p) { return ease(clamp((p - (D.start + D.order.indexOf(id) * D.step)) / D.span)); }
+        function ok(im) { return im && im.complete && im.naturalWidth > 0; }
+        function draw(i) {
+            var im = imgs[i];
+            if (!ok(im)) { for (var d = 1; d < N; d++) { if (ok(imgs[i - d])) { im = imgs[i - d]; break; } if (ok(imgs[i + d])) { im = imgs[i + d]; break; } } }
+            if (!ok(im) || im === shown) return;
+            ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); shown = im;
+        }
+        function load() {
+            if (started) return; started = true;
+            // first and last frames first, then the rest
+            var order = [0, N - 1]; for (var i = 1; i < N - 1; i++) order.push(i);
+            order.forEach(function (i) {
+                var im = new Image(); im.decoding = 'async';
+                im.onload = function () { if (Math.abs(i - cur) <= 2 || shown === -1) { shown = null; draw(cur < 0 ? 0 : cur); } };
+                im.src = D.base + ('00' + i).slice(-3) + '.webp'; imgs[i] = im;
+            });
+        }
+        var tags = {}; [].forEach.call(root.querySelectorAll('.xs__tag'), function (t) { tags[t.dataset.id] = t; });
+        var btns = {}; [].forEach.call(root.querySelectorAll('.xs__list button'), function (b) { btns[b.dataset.id] = b; });
+        function topOffset() {
+            var nav = document.querySelector('.index-bar'), hdr = document.querySelector('header');
+            var t = hdr && getComputedStyle(hdr).position === 'sticky' ? hdr.offsetHeight : 0;
+            if (nav && getComputedStyle(nav).position === 'sticky') t = Math.max(t, (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight);
+            root.style.setProperty('--xs-top', t + 'px'); return t;
+        }
+        var TOP = topOffset();
+        function progress() {
+            if (reduce) return 1;
+            var r = root.getBoundingClientRect(), total = root.offsetHeight - (innerHeight - TOP);
+            return total > 0 ? clamp((TOP - r.top) / total) : 1;
+        }
+        function render() {
+            var p = progress(), f = Math.round(p * (N - 1));
+            bar.style.setProperty('--p', p);
+            if (f !== cur) { cur = f; draw(f); }
+            Object.keys(tags).forEach(function (id) {
+                var a = D.anchors[id][f], t = tval(id, p), el = tags[id];
+                el.style.left = ((el.classList.contains('left') && a.length > 2 ? a[2] : a[0]) * 100) + '%'; el.style.top = (a[1] * 100) + '%';
+                el.style.setProperty('--tag', clamp((t - .7) / .3));
+                if (btns[id]) btns[id].classList.toggle('is-out', t > .98);
+            });
+        }
+        var ticking = false;
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; render(); }); } }
+        Object.keys(btns).forEach(function (id) {
+            var b = btns[id], s = D.start + D.order.indexOf(id) * D.step;
+            b.addEventListener('click', function () {
+                if (reduce) return;
+                var total = root.offsetHeight - (innerHeight - TOP);
+                scrollTo({ top: root.getBoundingClientRect().top + scrollY - TOP + total * Math.min(1, s + D.span), behavior: 'smooth' });
+            });
+            b.addEventListener('mouseenter', function () { root.classList.add('is-focus'); tags[id].classList.add('is-on'); });
+            b.addEventListener('mouseleave', function () { root.classList.remove('is-focus'); tags[id].classList.remove('is-on'); });
+            b.addEventListener('focus', function () { root.classList.add('is-focus'); tags[id].classList.add('is-on'); });
+            b.addEventListener('blur', function () { root.classList.remove('is-focus'); tags[id].classList.remove('is-on'); });
+        });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) load(); }, { rootMargin: '1200px 0px' }).observe(root);
+        } else load();
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', function () { TOP = topOffset(); render(); });
+        render();
+    })();
     </script>
 </body>
 </html>
